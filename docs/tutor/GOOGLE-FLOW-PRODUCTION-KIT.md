@@ -1,51 +1,64 @@
-# Kit de Producción Silencioso — Google Flow ($0 / Créditos Diarios Gratuitos)
+# Rodaje de la pizarra de Gretel
 
-Este flujo aprovecha los **50 créditos diarios gratuitos de Google Flow** ([support.google.com/flow/answer/16526234](https://support.google.com/flow/answer/16526234)) usando el modo **Frames to Video (Inicio + Fin con el mismo fotograma maestro)** para generar giros y escritura de cuerpo completo 100 % naturales sin ninguna articulación recortada artificial.
+La cámara recoge desde el lazo hasta el torso. La repisa debe quedar a la vista cuando Gretel cambia de herramienta. La composición se comprueba tanto en la llamada como en Dividida, Rotafolio y Práctica. El audio de la llamada procede de las grabaciones aprobadas.
 
-> **Regla estricta de audio y apariencia:** Todo clip generado es silencioso (`No speaking, mouth gently closed, calm breathing`). La voz y la sincronía labial de Gretel siguen viniendo exclusivamente de las grabaciones aprobadas y sus archivos `.visemes.json` en la postura frontal.
+## Referencias para Flow
 
----
+| Referencia | Uso |
+| --- | --- |
+| [Retrato aprobado](../../public/cartilla/images/gretel/tutor/reference/gretel-tutor-portrait-call.jpg) | Identidad, lazo, ondas del pelo, bordado y expresión. |
+| [Gretel de frente](../../public/cartilla/images/gretel/tutor/classroom-review/conversation.webp) | Inicio y fin de la secuencia completa. |
+| [Tiza levantada](board-flow-refs/chalk-raised.png) | Fotograma 172 de la película de revisión, con la mano y la tiza originales. |
+| [Fieltro sobre la pizarra](board-flow-refs/felt-on-slate.png) | Fotograma 353 de la película de revisión, con la sujeción real del borrador. |
+| [Aula vacía](board-flow-refs/empty-classroom.png) | Referencia fija de iluminación. Se reconstruyó la parte tapada por Gretel con la madera y la pizarra del mismo plano. Solo se usa como referencia de rodaje. |
 
-## Fotograma Maestro Único (`flow-refs/ref-stage-master.png`, 1600×1000)
+Las tres referencias de rodaje miden 1280 × 720. Son materiales preparados a partir de las tomas existentes. La app añade el título manuscrito «Cartilla de Gretel» por separado.
 
-Archivo exacto listo para subir a Google Flow:
-`public/cartilla/images/gretel/tutor/hybrid-candidates/flow-refs/ref-stage-master.png`
+## Tomas pendientes y puntos de enlace
 
-Contiene en una sola imagen coherente:
-- La pizarra verde profunda con marco de roble vintage y tiza *"Cartilla de Gretel"*.
-- Los trazos de tiza y el borrador descansando en la repisa inferior.
-- El retrato frontal exacto de Gretel **apoyado detrás de la repisa** para evitar cortes flotantes.
+Para cada toma, pegar el párrafo común y a continuación la acción de la fila correspondiente. Usar fotogramas inicial y final de referencia cuando el proyecto lo permita. Exportar a 1280 × 720 o más, a 24 fps.
 
----
+> torso-up medium shot, camera locked, no zoom, no letters or chalk marks on the board, painted storybook style, same girl, red bow, orange-striped sleeves, blue embroidered pinafore, warm window light. Match the reference portrait, oak frame, chalk tray and deep-green slate. Preserve the entire working shoulder, elbow, hand and tool in frame. Silent performance with relaxed lips. Keep the reference framing and lighting from the first frame to the last.
 
-## Prompts exactos para **Frames to Video** (`Inicio: ref-stage-master.png` → `Fin: ref-stage-master.png`)
+| Toma | Acción que se añade al párrafo común |
+| --- | --- |
+| A · Giro y tiza | Start in the centered call pose. Turn toward the slate, pick up the white chalk from the tray and raise it in one relaxed movement. End at the chalk-raised reference. |
+| B · Escritura | Start with the chalk raised. Follow the supplied stroke guide in order, at the same scale and position. Make small coordinated shoulder, elbow, wrist and finger movements. Lift the chalk between strokes. Leave the surface clean. Hold the final contact for a beat. |
+| C · Subrayado | From the end of the writing take, touch down below the target, move the chalk tip left to right along the supplied underline, then lift it. Leave the slate clean. |
+| D · Cambio de herramienta | Put the chalk down on the tray, release it, grasp the wooden eraser and raise it with the felt facing the slate. Match the felt-on-slate grip. |
+| E · Borrado | Press the flat grey felt against the teaching area, sweep horizontally, and keep the full wooden handle and working wrist visible throughout contact. |
+| F · Regreso | Lower the eraser onto the tray. Turn back to the child and settle into the exact centered call portrait before speaking. |
 
-Usar exactamente la misma imagen al principio y al final permite que Gretel vuelva siempre a su pose exacta al terminar el movimiento, logrando transiciones invisibles con la malla 2D en vivo.
+Para B y C, preparar la guía con los trazos de `chalkStrokes(target)`, incluidos los acentos y los levantamientos de la tiza. Comprobar primero **e** y **ma**. El movimiento debe coincidir con el trazo en las coordenadas reales del vídeo. Una trayectoria fija no forma todas las letras. Registrar la punta en los fotogramas de contacto y descartar las tomas que requieran deformar la figura o muestren letras ya pintadas.
 
-### Clip 1 — Escucha natural (`natural-listening.mp4`)
-- **Imagen Inicio / Fin:** `flow-refs/ref-stage-master.png` → `flow-refs/ref-stage-master.png`
-- **Prompt exacto:**
-  `Keep the exact hand-painted storybook girl Gretel and exact green chalkboard room untouched. Gentle warm listening loop: calm relaxed breathing at shoulders, one slow soft eye blink, tiny reassuring head tilt and slight warm eyes-only smile, golden wavy curls resting softly. Mouth remains softly closed, zero talking, fixed camera, warm steady lighting.`
+## Montaje presente en la rama de revisión
 
-### Clip 2 — Giro natural, escritura en tiza y regreso (`turn-and-write.mp4`)
-- **Imagen Inicio / Fin:** `flow-refs/ref-stage-master.png` → `flow-refs/ref-stage-master.png`
-- **Prompt exacto:**
-  `Keep the exact painted character Gretel, red hair bow, orange striped shirt, floral blue overalls, and exact green chalkboard untouched. Seamless teacher action starting from her front pose: Gretel smoothly turns toward the green chalkboard on the left, gracefully lifts a single small stick of white chalk with one natural hand, writes a word across the slate in smooth gentle strokes, pauses warmly, lowers her arm behind the oak chalk ledge, and smoothly turns back into the exact ending front portrait. Natural shoulder anatomy, calm friendly pace, silent, fixed camera.`
+La película `classroom-review/board-performance-v1.webm` contiene dos exportaciones limpias de Flow, sin pista de sonido. Los índices siguientes comienzan en cero y son inclusivos.
 
-### Clip 3 — Giro natural, borrado con borrador escolar y regreso (`turn-and-erase.mp4`)
-- **Imagen Inicio / Fin:** `flow-refs/ref-stage-master.png` → `flow-refs/ref-stage-master.png`
-- **Prompt exacto:**
-  `Keep the exact painted character Gretel and vintage oak chalkboard identical. Seamless silent teaching clip: starting from the front pose, Gretel turns calmly toward the green chalkboard, picks up the wood-and-felt school eraser cleanly, wipes an upper chalk note horizontally with a tiny puff of fine white chalk dust, returns the eraser toward the tray, and smoothly turns back to face the student with a warm friendly expression matching the ending frame. Fixed static camera, natural smooth clothing folds, no dialogue.`
+| Fotogramas de la película | Exportación y fotogramas de origen |
+| --- | --- |
+| 0–172 | `Teacher_writing_on_chalkboard_1bd33b6c.mp4`, 0–172 |
+| 173–262 | Misma toma de tiza, 171–82 en sentido inverso |
+| 263–352 | `Gretel_erasing_classroom_chalkboard_4d9c7ab6.mp4`, 90–1 en sentido inverso |
+| 353–544 | Misma toma de borrado, 0–191 |
 
----
+La rama muestra el objetivo y después el subrayado como dos ejemplos fijos mientras faltan B y C. El atributo de diagnóstico `data-board-rendering="still-example"` identifica esas dos pausas. El giro, el cambio de herramienta, el borrado y el regreso reproducen fotogramas de vídeo.
 
-## Cómo probar y activar ($0)
+`board-performance-v1.felt.json` registra las cuatro esquinas interiores del fieltro, en píxeles de origen, desde el fotograma 296 hasta el 410. Incluye la ida y la vuelta. Al saltarse un fotograma de presentación, se aplican las huellas grabadas que han transcurrido. El caso de prueba cubre hasta los bordes del área de escritura. El paquete sin conexión incluye tanto la película como el registro de contacto.
 
-1. Genera los clips en Google Flow usando `ref-stage-master.png`.
-2. Para probarlos al instante en el navegador sin tocar código, haz clic en **"Probar clip Google Flow (.mp4)"** dentro de `http://127.0.0.1:5175/tutor-hybrid-preview.html`.
-3. Para dejarlos fijos de forma local y offline, guárdalos en:
-   - `public/cartilla/images/gretel/tutor/flow-clips/natural-listening.mp4`
-   - `public/cartilla/images/gretel/tutor/flow-clips/turn-and-write.mp4`
-   - `public/cartilla/images/gretel/tutor/flow-clips/turn-and-erase.mp4`
+Al sustituir una toma, asignar una nueva versión a los nombres de ambos archivos. Un alumno que ya descargó la película anterior puede abrir esta revisión sin perder su paquete. Si la descarga de la nueva toma se interrumpe, la pizarra fija muestra el objetivo y el turno continúa.
 
-El componente `TutorHybridStage` los detecta y reproduce automáticamente con fundido suave al entrar en cada fase.
+Al volver a cámara se reproduce el modelo grabado del objetivo cuando existe. Si falta ese modelo, se usa la respuesta grabada que corresponde al turno o la felicitación aprobada «¡Muy bien!». Es una respuesta al alumno. La muestra de pronunciación de la sílaba sigue pendiente cuando falta su grabación.
+
+Abrir `/cartilla/lecciones`, seleccionar **Aprender con Gretel**, elegir la lección y escribir en **Abrir transcripción**. Para reproducir la revisión de escritorio y teléfono:
+
+```sh
+node scripts/verify-tutor-exchange.mjs "$PREVIEW_URL"
+node scripts/verify-tutor-board-layouts.mjs "$PREVIEW_URL" "$PROOF_DIR"
+```
+
+### Estudio de escucha existente
+
+El estudio anterior de escucha permanece en `TutorHybridStage`. Sus nombres de archivo experimentales son `natural-listening.mp4`, `turn-and-write.mp4` y `turn-and-erase.mp4`. El flujo de revisión de la llamada utiliza la película y las referencias de esta página.
+
+En el estudio de escucha, usar la referencia frontal como inicio y fin. Añadir al párrafo común: “Gentle warm listening loop: calm relaxed breathing at shoulders, one slow soft eye blink, tiny reassuring head tilt and slight warm eyes-only smile, golden wavy curls resting softly. Mouth remains softly closed.” El ensayo local de `TutorHybridStage` admite esos tres nombres en `public/cartilla/images/gretel/tutor/flow-clips/`.

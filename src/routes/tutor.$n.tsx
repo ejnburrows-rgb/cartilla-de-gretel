@@ -226,7 +226,6 @@ function ValidTutorSessionScreen({
   const classroomEnabled = !search.previewRig && !search.previewHybrid;
   const startOnAbeja = lesson === 3 && search.previewClassroom === 1;
   const classroomVideo = useRef<HTMLVideoElement>(null);
-  const classroomStill = useRef<HTMLImageElement>(null);
   const chalkboardCanvas = useRef<HTMLCanvasElement>(null);
   const classroomRun = useRef<AbortController | null>(null);
   const [writingTarget, setWritingTarget] = useState<string | null>(null);
@@ -531,12 +530,12 @@ function ValidTutorSessionScreen({
     setSpokenText(target);
     let animated = false;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-        classroomVideo.current && chalkboardCanvas.current && classroomStill.current) {
+        classroomVideo.current && chalkboardCanvas.current) {
       const video = classroomVideo.current;
       if (video.readyState === 0) video.load();
       try {
         animated = await playClassroomWriting(
-          video, chalkboardCanvas.current, classroomStill.current, target, run.signal, setBoardPhase,
+          video, chalkboardCanvas.current, target, run.signal, setBoardPhase,
         );
       } catch {
         // Use the same target with a still board if a browser cannot draw the footage.
@@ -714,6 +713,15 @@ function ValidTutorSessionScreen({
     }
     const linePlaybacks: Promise<void>[] = [];
     const markWaiters: Promise<void>[] = [];
+    const boardItem = classroomEnabled && effects.some((effect) => effect.type === "markCorrect")
+      ? activeItemOf(state) : null;
+    const boardTarget = boardItem && teachingTarget(boardItem, catalogEntry);
+    const boardModel = boardTarget && boardItem ? modelDeliveryForItem(boardItem) : null;
+    // When the target has no recorded model, keep this answer's existing spoken
+    // acknowledgement for the return to camera. The smile still precedes the turn.
+    const returnReply = boardTarget && !boardModel?.isSpeech
+      ? effects.find((effect) => effect.type === "playLine" && resolveLineDelivery(effect.lineId)?.isSpeech)
+      : undefined;
     try {
       const respondingToAnswer = effects.some(
         (effect) => effect.type === "markCorrect" || effect.type === "markWrongErase",
@@ -727,6 +735,7 @@ function ValidTutorSessionScreen({
         if (!alive()) return;
         switch (effect.type) {
           case "playLine": {
+            if (effect === returnReply) break;
             const playback =
               linePlaybacks.length > 0
                 ? linePlaybacks[linePlaybacks.length - 1]
@@ -947,12 +956,11 @@ function ValidTutorSessionScreen({
       await Promise.all([...linePlaybacks, ...markWaiters]);
       if (!alive()) return;
 
-      const modeledItem = activeItemOf(state);
-      if (classroomEnabled && modeledItem && effects.some((effect) => effect.type === "markCorrect")) {
-        const target = teachingTarget(modeledItem, catalogEntry);
-        if (target && await teachOnBoard(target) && alive()) {
-          const delivery = modelDeliveryForItem(modeledItem);
-          if (delivery.lineId && delivery.isSpeech) await playLine(delivery.lineId);
+      if (boardTarget) {
+        if (await teachOnBoard(boardTarget) && alive()) {
+          if (boardModel?.lineId && boardModel.isSpeech) await playLine(boardModel.lineId);
+          else if (returnReply?.type === "playLine") await playLine(returnReply.lineId);
+          else await playLine("l0-praise-01");
         }
         if (!alive()) return;
       }
@@ -1517,7 +1525,7 @@ function ValidTutorSessionScreen({
                   className="tutor-classroom-camera"
                   data-classroom-camera={writingTarget ? "board" : "call"}
                 >
-                  <img ref={classroomStill} src={room + "/conversation.webp"} alt="Gretel en su aula"
+                  <img src={room + "/conversation.webp"} alt="Gretel en su aula"
                     decoding="sync" fetchPriority="high" className="block w-full" />
                   <span className="tutor-classroom-breath" aria-hidden="true" />
                   <ClassroomExpression
@@ -1529,7 +1537,7 @@ function ValidTutorSessionScreen({
                     <span aria-hidden="true" style={{position:"absolute",left:"28.046875%",top:"44.722222%",width:"7.65625%",height:"9.027778%",
                       backgroundImage: "url(" + room + "/speech.webp)", backgroundSize:"700% 100%", backgroundPosition: (mouthIndex * 100 / 6) + "% center"}} />
                   )}
-                  <video ref={classroomVideo} muted playsInline preload="none" hidden src={room + "/abeja.webm"} />
+                  <video ref={classroomVideo} muted playsInline preload="none" hidden src={room + "/board-performance-v1.webm"} />
                   <canvas
                     ref={chalkboardCanvas}
                     className="tutor-classroom-board-action"

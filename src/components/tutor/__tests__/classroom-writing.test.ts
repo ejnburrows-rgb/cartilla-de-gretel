@@ -1,8 +1,10 @@
+import { createCanvas } from "@napi-rs/canvas";
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CATALOG } from "@/lib/lesson-catalog";
 import { lessonGraphFor, type TutorItem } from "@/lib/tutor-content";
-import { letterStrokes, teachingTarget } from "../classroom-writing";
-import { animateClassroomFrame } from "../classroom-board-motion";
+import { boardField, letterStrokes, teachingTarget } from "../classroom-writing";
+import { eraseFilmedContact, playFilmedFrames } from "../classroom-board-motion";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -51,29 +53,51 @@ describe("classroom writing follows the curriculum", () => {
   });
 });
 
-describe("classroom frame timing", () => {
-  it("starts at zero when a frame timestamp predates the start of the stroke", async () => {
-    const frames: FrameRequestCallback[] = [];
-    vi.spyOn(performance, "now").mockReturnValue(100);
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
-    vi.stubGlobal("cancelAnimationFrame", vi.fn());
-    const paint = vi.fn();
-    const done = animateClassroomFrame(10, paint, new AbortController().signal);
-    frames.shift()!(95);
-    frames.shift()!(111);
-    await done;
-    expect(paint.mock.calls).toEqual([[0], [1]]);
+describe("filmed board contact", () => {
+  it("clears the entire writable field with the real felt track, including chalk at its edges", () => {
+    const track = JSON.parse(readFileSync(
+      "public/cartilla/images/gretel/tutor/classroom-review/board-performance-v1.felt.json", "utf8",
+    ));
+    const { x, y, width, height } = boardField;
+    const ink = createCanvas(1280, 720).getContext("2d");
+    ink.fillRect(x, y, width, height);
+    eraseFilmedContact(ink as unknown as CanvasRenderingContext2D, track, 0, 544);
+    const pixels = ink.getImageData(x, y, width, height).data;
+    expect(pixels.some((value, index) => index % 4 === 3 && value > 0)).toBe(false);
   });
 
-  it("settles after a drawing failure so the session can fall back to a still board", async () => {
-    const frames: FrameRequestCallback[] = [];
-    vi.spyOn(performance, "now").mockReturnValue(100);
-    vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => frames.push(callback));
-    vi.stubGlobal("cancelAnimationFrame", vi.fn());
-    const done = animateClassroomFrame(10, () => { throw new Error("unavailable canvas"); },
-      new AbortController().signal);
-    const outcome = expect(done).rejects.toThrow("unavailable canvas");
-    frames.shift()!(105);
-    await outcome;
+  it("applies every missed felt footprint once when playback skips frames", () => {
+    const ink = {
+      save: vi.fn(), restore: vi.fn(), beginPath: vi.fn(), moveTo: vi.fn(),
+      lineTo: vi.fn(), closePath: vi.fn(), fill: vi.fn(),
+    };
+    const track = {
+      firstFrame: 20,
+      footprints: [0, 4, 8].map((x) => [x, 0, x + 4, 0, x + 4, 4, x, 4]),
+    };
+    for (const [previous, current] of [[0, 19], [19, 20], [20, 24], [24, 24]]) {
+      eraseFilmedContact(ink as unknown as CanvasRenderingContext2D, track, previous, current);
+    }
+    expect(ink.moveTo.mock.calls).toEqual([[0, 0], [4, 0], [8, 0]]);
+    expect(ink.fill).toHaveBeenCalledTimes(3);
+  });
+
+  it("pauses the film and settles on interruption or drawing failure", async () => {
+    for (const interrupt of [true, false]) {
+      const video = document.createElement("video");
+      let next!: VideoFrameRequestCallback;
+      video.requestVideoFrameCallback = (callback) => { next = callback; return 1; };
+      video.cancelVideoFrameCallback = vi.fn();
+      video.play = vi.fn().mockResolvedValue(undefined);
+      video.pause = vi.fn();
+      const run = new AbortController();
+      const paint = vi.fn(() => { throw new Error("canvas unavailable"); });
+      const done = playFilmedFrames(video, 23, 1, paint, run.signal);
+      if (interrupt) run.abort();
+      else next(0, { mediaTime: 0.5 } as VideoFrameCallbackMetadata);
+      expect(await done).toBe(false);
+      expect(video.pause).toHaveBeenCalledOnce();
+      if (!interrupt) expect(paint).toHaveBeenCalledWith(12);
+    }
   });
 });

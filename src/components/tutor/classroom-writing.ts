@@ -58,26 +58,40 @@ export function letterStrokes(letter: string): readonly string[] | null {
 
 const svgNamespace = "http://www.w3.org/2000/svg";
 
+export const boardField = { x: 935, y: 355, width: 135, height: 55 };
+
 export function chalkStrokes(text: string): ChalkStroke[] {
   const letters = Array.from(text.normalize("NFC"));
   const glyphs = letters.map(letterStrokes);
   if (!glyphs.length || glyphs.some((glyph) => !glyph)) return [];
 
-  const scale = Math.min(1.5, 4.1 / letters.length);
-  const advance = 59 * scale;
-  const center = 864;
-  const left = center - (advance * glyphs.length) / 2;
-  const top = 285 - 14 * scale;
+  const advance = 56;
   const result = glyphs.flatMap((glyph, index) => glyph!.map((data) => {
     const path = document.createElementNS(svgNamespace, "path");
     path.setAttribute("d", data);
     const length = path.getTotalLength();
-    const points = Math.max(2, Math.ceil(length * scale / 3));
-    return Array.from({ length: points + 1 }, (_, step) => {
-      const point = path.getPointAtLength(length * step / points);
-      return { x: left + advance * index + point.x * scale, y: top + point.y * scale };
+    const samples = Math.max(2, Math.ceil(length / 2));
+    return Array.from({ length: samples + 1 }, (_, step) => {
+      const point = path.getPointAtLength(length * step / samples);
+      return { x: advance * index + point.x, y: point.y };
     });
   }));
-  result.push([{ x: left, y: top + 107 * scale }, { x: left + glyphs.length * advance - 5 * scale, y: top + 107 * scale }]);
-  return result;
+  const points = result.flat();
+  const top = Math.min(...points.map((point) => point.y));
+  const baseline = Math.max(...points.map((point) => point.y));
+  const underline = baseline + 11;
+  const width = letters.length * advance - 4;
+  result.push([{ x: 0, y: underline }, { x: width, y: underline }]);
+
+  // Include accent marks, descenders, the underline and its round caps in the
+  // part of the slate actually touched by the filmed felt, in source pixels.
+  const inset = 4;
+  const scale = Math.min(1.4, (boardField.width - 2 * inset) / width,
+    (boardField.height - 2 * inset) / (underline - top));
+  const xOrigin = boardField.x + (boardField.width - width * scale) / 2;
+  const yOrigin = boardField.y + (boardField.height - (underline - top) * scale) / 2;
+  return result.map((stroke) => stroke.map(({ x, y }) => ({
+    x: xOrigin + x * scale,
+    y: yOrigin + (y - top) * scale,
+  })));
 }

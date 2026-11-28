@@ -456,10 +456,14 @@
   transform: translateX(7.925%) scale(1.32);
 }
 
-/* Keep torso-up framing during board turns (shoulder, elbow, forearm, hand,
-   tool, unclipped bow, handwritten title, and dynamic chalk marks visible). */
+/* This film is already torso-up. Its bow and chalk tray sit near opposite
+   edges of the frame, so a second crop would hide the tool exchange. */
 .tutor-classroom-camera[data-classroom-camera="board"] {
-  transform: translate(-8.8%, 0%) scale(1.22);
+  transform: none;
+}
+
+.tutor-call-avatar-inner:has(.tutor-classroom-camera[data-classroom-camera="board"]) .tutor-live-caption {
+  visibility: hidden;
 }
 
 /* Extend the window into the narrow left edge with a reflection of the
@@ -1457,6 +1461,22 @@
     inset: 0;
     width: 100%;
     max-width: 100%;
+  }
+
+  /* Give the floating classroom and the answer drawer separate space. */
+  .tutor-call-shell:not([data-layout-mode="call"])
+    .tutor-call-workspace:has(.tutor-painted-classroom):has(.tutor-transcript-drawer) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .tutor-call-shell:not([data-layout-mode="call"])
+    .tutor-call-workspace:has(.tutor-painted-classroom) > .tutor-transcript-drawer {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    border-top: 1px solid var(--tutor-border);
+    border-left: 0;
   }
 
   /* Keep the painted lesson visible when a child answers by typing. */

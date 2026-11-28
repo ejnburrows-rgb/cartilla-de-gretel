@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { chromium, expect } from "@playwright/test";
 
+import { observeTeachingPhases } from "./tutor-board-observer.mjs";
+
 const [base] = process.argv.slice(2);
 if (!base) throw new Error("Usage: node scripts/verify-tutor-exchange.mjs <preview-url>");
 
@@ -39,6 +41,7 @@ try {
       ignoreHTTPSErrors: process.env.TUTOR_TEST_IGNORE_CERT_ERRORS === "1",
     });
     try {
+      await page.addInitScript(observeTeachingPhases);
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
       await page.goto(new URL("/cartilla/lecciones", base).href);
@@ -116,44 +119,26 @@ try {
       const phases = check.reducedMotion
         ? ["still"]
         : ["turning", "writing", "underlining", "taking-eraser", "erasing", "returning"];
-      for (const phase of phases) {
-        const board = page.locator(`[data-board-target="${check.target}"][data-board-phase="${phase}"]:visible`);
-        await expect(board).toBeVisible({ timeout: 24000 });
-        await expect(camera).toHaveAttribute("data-classroom-camera", "board");
-        await expect.poll(() => camera.evaluate((node) =>
-          node.getBoundingClientRect().width / node.parentElement.getBoundingClientRect().width,
-        )).toBeGreaterThanOrEqual(1.15);
-        await expect.poll(() => camera.evaluate((node) =>
-          node.getBoundingClientRect().width / node.parentElement.getBoundingClientRect().width,
-        )).toBeLessThanOrEqual(1.35);
-        if (check.checkDrawer) {
-          expect(await page.locator(".tutor-painted-classroom-frame").evaluate((frame) => {
-            const drawer = document.querySelector("[data-tutor-transcript-drawer]");
-            return drawer && drawer.getBoundingClientRect().top >= frame.getBoundingClientRect().bottom;
-          })).toBeTruthy();
-        }
-        if (check.target === "e" && phase === "taking-eraser") {
-          // The original classroom plate has both bright chalk and a green
-          // fringe here. These two pixels sit above the dynamic lowercase e.
-          await expect.poll(() => board.evaluate((node) => {
-            const still = node.parentElement.querySelector('img[alt="Gretel en su aula"]');
-            const reference = document.createElement("canvas");
-            reference.width = node.width;
-            reference.height = node.height;
-            const clean = reference.getContext("2d");
-            clean.drawImage(still, 0, 0, node.width, node.height);
-            const live = node.getContext("2d");
-            return Math.max(...[300, 305].flatMap((y) => {
-              const plate = clean.getImageData(822, y, 1, 1).data;
-              const result = live.getImageData(822, y, 1, 1).data;
-              return [0, 1, 2].map((channel) => Math.abs(plate[channel] - result[channel]));
-            }));
-          })).toBeLessThanOrEqual(2);
-        }
-        if (check.interrupt) {
-          await page.getByRole("button", { name: "Interrumpir a Gretel", exact: true }).click();
-          await expect(page.locator("[data-board-target]:visible")).toHaveCount(0);
-          break;
+      if (check.interrupt) {
+        await page.locator('[data-board-phase="turning"]:visible').waitFor({ timeout: 24000 });
+        await page.getByRole("button", { name: "Interrumpir a Gretel", exact: true }).click();
+        await expect(page.locator("[data-board-target]:visible")).toHaveCount(0);
+      } else {
+        await page.waitForFunction((last) => window.tutorBoardPhases.some((p) => p.phase === last && p.end),
+          phases.at(-1), { timeout: 45000 });
+        const history = await page.evaluate(() => window.tutorBoardPhases);
+        expect(history.map((p) => p.phase)).toEqual(phases);
+        for (const { phase, target, shot } of history) {
+          expect(target).toBe(check.target);
+          expect(shot?.camera, phase).toBe("board");
+          expect(shot.framed && shot.visible, phase + " face, tool and tray").toBe(true);
+          if (check.checkDrawer) expect(shot.drawerBelow, phase).toBe(true);
+          if (phase === "writing" || phase === "underlining") {
+            expect(shot.changedFacePixels, phase + " face pixels modified after filming").toBe(0);
+            console.log(JSON.stringify({ target, phase, facePixelsCompared: 159900,
+              different: shot.changedFacePixels, rendering: shot.rendering }));
+          }
+          if (target === "e" && phase === "taking-eraser") expect(shot.cleanSlate).toBe(true);
         }
       }
       await expect(prompt).toContainText(`«${check.next}»`, { timeout: 22000 });
