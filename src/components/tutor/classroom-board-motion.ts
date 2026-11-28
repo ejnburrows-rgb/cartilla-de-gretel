@@ -1,4 +1,6 @@
 import { boardField, chalkStrokes, type ChalkStroke } from "./classroom-writing";
+import { CHALK_WIDTH, drawChalkThroughFrame, readChalkTrack } from "./classroom-chalk-track";
+import { classroomWritingFiles, classroomWritingTakes } from "./classroom-writing-takes";
 
 const WIDTH = 1280;
 const HEIGHT = 720;
@@ -37,7 +39,7 @@ function seek(video: HTMLVideoElement, time: number, signal: AbortSignal): Promi
 }
 
 // A partially cached movie or contact file must release the teaching turn.
-async function loadBoardTake(video: HTMLVideoElement, signal: AbortSignal): Promise<FeltTrack | null> {
+async function loadTake(video: HTMLVideoElement, trackUrl: URL | string, signal: AbortSignal): Promise<unknown> {
   if (signal.aborted) return null;
   const pending = new AbortController();
   const cancel = () => pending.abort();
@@ -45,11 +47,11 @@ async function loadBoardTake(video: HTMLVideoElement, signal: AbortSignal): Prom
   const deadline = window.setTimeout(cancel, 8000);
   try {
     const [track, ready] = await Promise.all([
-      fetch(new URL("board-performance-v1.felt.json", video.src), { signal: pending.signal })
-        .then((response) => response.ok ? response.json() as Promise<FeltTrack> : null),
+      fetch(trackUrl, { signal: pending.signal })
+        .then((response) => response.ok ? response.json() as Promise<unknown> : null),
       seek(video, 0, pending.signal),
     ]);
-    return ready && track?.footprints?.length ? track : null;
+    return ready ? track : null;
   } catch {
     return null;
   } finally {
@@ -57,6 +59,39 @@ async function loadBoardTake(video: HTMLVideoElement, signal: AbortSignal): Prom
     signal.removeEventListener("abort", cancel);
     cancel();
   }
+}
+
+async function loadBoardTake(video: HTMLVideoElement, signal: AbortSignal) {
+  const url = new URL("board-performance-v1.felt.json", video.src);
+  const track = await loadTake(video, url, signal) as FeltTrack | null;
+  return track?.footprints?.length ? track : null;
+}
+
+function releaseWritingVideo(video: HTMLVideoElement) {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+}
+
+async function loadWritingTake(target: string, strokes: readonly ChalkStroke[], signal: AbortSignal) {
+  const take = classroomWritingTakes.get(target.normalize("NFC"));
+  if (!take || signal.aborted) return null;
+
+  const files = classroomWritingFiles(take.stem);
+  const video = document.createElement("video");
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "auto";
+  video.src = files.video;
+
+  const data = await loadTake(video, files.track, signal);
+  const track = readChalkTrack(data, strokes);
+  if (!track || signal.aborted || video.videoWidth !== WIDTH ||
+    video.videoHeight !== HEIGHT || Math.round(video.duration * FPS) !== track.length) {
+    releaseWritingVideo(video);
+    return null;
+  }
+  return { video, track };
 }
 
 // The media timestamp belongs to the decoded frame being painted. A display
@@ -83,8 +118,8 @@ export function playFilmedFrames(
     }
     function fail() { finish(false); }
     function end() {
-      if (through !== LAST_FRAME) return fail();
-      try { paint(LAST_FRAME); finish(true); } catch { fail(); }
+      if (through !== Math.round(video.duration * FPS) - 1) return fail();
+      try { paint(through); finish(true); } catch { fail(); }
     }
     function tick(_: number, { mediaTime }: VideoFrameCallbackMetadata) {
       const frame = Math.round(mediaTime * FPS);
@@ -176,50 +211,76 @@ export async function playClassroomWriting(
   const scene = output.getContext("2d", { willReadFrequently: true });
   if (!ink || !scene) return false;
 
-  const track = await loadBoardTake(video, signal);
-  if (!track || signal.aborted) return false;
-  output.width = WIDTH;
-  output.height = HEIGHT;
-  ink.translate(-boardField.x, -boardField.y);
-  ink.strokeStyle = "rgba(248, 240, 218, .95)";
-  ink.lineWidth = 4.5;
-  ink.lineJoin = "round";
-  ink.lineCap = "round";
+  const [track, writing] = await Promise.all([
+    loadBoardTake(video, signal),
+    loadWritingTake(target, strokes, signal),
+  ]);
+  try {
+    if (!track || signal.aborted) return false;
+    output.width = WIDTH;
+    output.height = HEIGHT;
+    ink.translate(-boardField.x, -boardField.y);
+    ink.strokeStyle = "rgba(248, 240, 218, .95)";
+    ink.fillStyle = ink.strokeStyle;
+    ink.lineWidth = CHALK_WIDTH;
+    ink.lineJoin = "round";
+    ink.lineCap = "round";
 
-  const film = () => scene.drawImage(video, 0, 0, WIDTH, HEIGHT);
-  film();
-  output.dataset.boardRendering = "film";
-  onPhase("turning");
-  if (!(await playFilmedFrames(video, CHALK_FRAME, 2.2, film, signal))) return false;
-  if (!(await seek(video, (CHALK_FRAME + 0.25) / FPS, signal))) return false;
-
-  // The clean take ends with raised chalk. Show two still examples until the
-  // matching filmed letter and underline takes are available.
-  output.dataset.boardRendering = "still-example";
-  for (const stroke of strokes.slice(0, -1)) addStroke(ink, stroke);
-  film();
-  showChalk(scene, ink);
-  onPhase("writing");
-  await holdExample(950, signal);
-  if (signal.aborted) return false;
-  addStroke(ink, strokes[strokes.length - 1]);
-  film();
-  showChalk(scene, ink);
-  onPhase("underlining");
-  await holdExample(750, signal);
-  if (signal.aborted) return false;
-
-  output.dataset.boardRendering = "film";
-  let phase = "taking-eraser";
-  onPhase(phase);
-  let previous = CHALK_FRAME;
-  return playFilmedFrames(video, LAST_FRAME, 1.65, (frame) => {
-    eraseFilmedContact(ink, track, previous, frame);
-    previous = frame;
+    const film = () => scene.drawImage(video, 0, 0, WIDTH, HEIGHT);
     film();
-    showChalk(scene, ink);
-    const next = frame < track.firstFrame ? "taking-eraser"
-      : frame < track.firstFrame + track.footprints.length ? "erasing" : "returning";
-    if (next !== phase) { phase = next; onPhase(phase); }
-  }, signal);
+    output.dataset.boardRendering = "film";
+    onPhase("turning");
+    if (!(await playFilmedFrames(video, CHALK_FRAME, 2.2, film, signal))) return false;
+    if (!(await seek(video, (CHALK_FRAME + 0.25) / FPS, signal))) return false;
+
+    if (writing) {
+      output.dataset.boardRendering = "tracked-writing";
+      onPhase("writing");
+      let previousFrame = -1;
+      let underlining = false;
+      const completed = await playFilmedFrames(writing.video, writing.track.length - 1, 1, (frame) => {
+        scene.drawImage(writing.video, 0, 0, WIDTH, HEIGHT);
+        const reachedUnderline = drawChalkThroughFrame(ink, strokes, writing.track, previousFrame, frame);
+        previousFrame = frame;
+        showChalk(scene, ink);
+        if (reachedUnderline && !underlining) {
+          underlining = true;
+          onPhase("underlining");
+        }
+      }, signal);
+      if (!completed) return false;
+    } else {
+      // The shared footage ends at raised chalk. Display the target as a still
+      // example whenever this lesson has no verified writing take.
+      output.dataset.boardRendering = "still-example";
+      for (const stroke of strokes.slice(0, -1)) addStroke(ink, stroke);
+      film();
+      showChalk(scene, ink);
+      onPhase("writing");
+      await holdExample(950, signal);
+      if (signal.aborted) return false;
+      addStroke(ink, strokes[strokes.length - 1]);
+      film();
+      showChalk(scene, ink);
+      onPhase("underlining");
+      await holdExample(750, signal);
+      if (signal.aborted) return false;
+    }
+
+    output.dataset.boardRendering = "film";
+    let phase = "taking-eraser";
+    onPhase(phase);
+    let previous = CHALK_FRAME;
+    return await playFilmedFrames(video, LAST_FRAME, 1.65, (frame) => {
+      eraseFilmedContact(ink, track, previous, frame);
+      previous = frame;
+      film();
+      showChalk(scene, ink);
+      const next = frame < track.firstFrame ? "taking-eraser"
+        : frame < track.firstFrame + track.footprints.length ? "erasing" : "returning";
+      if (next !== phase) { phase = next; onPhase(phase); }
+    }, signal);
+  } finally {
+    if (writing) releaseWritingVideo(writing.video);
+  }
 }

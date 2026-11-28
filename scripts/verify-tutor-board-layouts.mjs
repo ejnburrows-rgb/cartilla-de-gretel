@@ -7,8 +7,12 @@ import sharp from "sharp";
 
 import { observeTeachingPhases } from "./tutor-board-observer.mjs";
 
-const [base, proofDir, selectedLayout] = process.argv.slice(2);
-if (!base || !proofDir) throw new Error("Usage: node scripts/verify-tutor-board-layouts.mjs <url> <proof-folder>");
+const [base, proofDir, ...options] = process.argv.slice(2);
+const requireWriting = options.includes("--require-writing");
+const selectedLayout = options.find((option) => option !== "--require-writing");
+if (!base || !proofDir) throw new Error(
+  "Usage: node scripts/verify-tutor-board-layouts.mjs <url> <proof-folder> [layout] [--require-writing]",
+);
 const sizes = { desktop: { width: 1366, height: 768 }, phone: { width: 390, height: 844 } };
 const layouts = ["call", "split", "flipchart-pip", "practice"];
 const lessons = [{ n: 4, target: "e", next: "elefante" }, { n: 7, target: "ma", next: "me" }];
@@ -33,7 +37,12 @@ function observeBoard() {
       changed++;
       if (raw[i + 1] - raw[i] < 8 || raw[i + 1] - raw[i + 2] < 6 || raw[i + 1] > 145) offSlate++;
     }
-    window.boardSamples.push({ phase: this.canvas.dataset.boardPhase, changed, offSlate });
+    window.boardSamples.push({
+      phase: this.canvas.dataset.boardPhase,
+      rendering: this.canvas.dataset.boardRendering,
+      changed,
+      offSlate,
+    });
     return result;
   };
 }
@@ -111,7 +120,10 @@ async function check(browser, size, layout, lesson) {
     for (const { phase, target, start, end, shot } of history) {
       assert.equal(target, lesson.target);
       assert.ok(shot?.framed && shot.visible, size + " " + layout + " " + phase + ": face, slate and tray must be exposed");
-      if (phase === "writing" || phase === "underlining") assert.equal(shot.changedFacePixels, 0);
+      if (phase === "writing" || phase === "underlining") {
+        if (requireWriting) assert.equal(shot.rendering, "tracked-writing", phase + " requires a tracked take");
+        assert.equal(shot.changedFacePixels, 0);
+      }
       const presented = frames.filter((f) => f.at >= start && f.at < end);
       assert.ok(presented.length, "A presented screen frame is required for " + phase);
       const held = phase === "writing" || phase === "underlining";
@@ -129,6 +141,13 @@ async function check(browser, size, layout, lesson) {
     await page.waitForFunction((end) => window.tutorBoardSpeech.some((p) => p.at > end && p.camera === "call"),
       history.at(-1).end, { timeout: 8000 });
     const samples = await page.evaluate(() => window.boardSamples);
+    if (requireWriting) {
+      for (const phase of ["writing", "underlining"]) {
+        const ink = samples.filter((s) => s.phase === phase && s.rendering === "tracked-writing" && s.changed > 0);
+        assert.ok(ink.some((s, i) => s.changed < ink.at(-1)?.changed && i < ink.length - 1),
+          phase + " must build visible chalk over more than one frame");
+      }
+    }
     assert.ok(samples.some((s) => s.phase === "taking-eraser" && s.changed > 30), "Visible chalk before contact");
     assert.ok(samples.filter((s) => s.phase === "returning").length > 1, "Filmed return frames");
     assert.ok(samples.filter((s) => s.phase === "returning").every((s) => s.changed === 0), "Residual chalk after contact");

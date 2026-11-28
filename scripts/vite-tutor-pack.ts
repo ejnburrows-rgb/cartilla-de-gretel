@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
+import { classroomWritingFiles, classroomWritingTakes } from "../src/components/tutor/classroom-writing-takes";
 
 const hash = (value: string | Uint8Array) => createHash("sha256").update(value).digest("hex");
 
@@ -86,6 +87,10 @@ const TUTOR_PACK_VERSION = "v1.1.0";
 const classroomAssets = ["expressions.webp", "breathing.webp", "conversation.webp", "speech.webp", "board-performance-v1.webm", "board-performance-v1.felt.json"].map(
   (file) => "/cartilla/images/gretel/tutor/classroom-review/" + file,
 );
+const writingAssets = Array.from(classroomWritingTakes.values(), ({ stem, lessons }) => ({
+  lessons,
+  files: Object.values(classroomWritingFiles(stem)),
+}));
 
 const ALL_LESSONS = Array.from({ length: 24 }, (_, idx) => idx + 1);
 
@@ -104,6 +109,7 @@ export function tutorBuildId(): string {
   const lines = JSON.parse(readFileSync("src/content/tutor-lines.json", "utf8"));
   files.push(
     ...classroomAssets.map((url) => "public" + url),
+    ...writingAssets.flatMap((take) => take.files.map((url) => "public" + url)),
     "public/cartilla/images/gretel/gretel-approved-master.png",
     "public/cartilla/images/gretel/layers/manifest.json",
   );
@@ -206,6 +212,11 @@ export function tutorPackPlugin(buildId: string): Plugin {
       };
       const lessonAssetUrls = new Map<number, Set<string>>();
       for (const lesson of ALL_LESSONS) lessonAssetUrls.set(lesson, new Set<string>());
+      for (const take of writingAssets) {
+        for (const lesson of take.lessons) {
+          for (const url of take.files) lessonAssetUrls.get(lesson)?.add(url);
+        }
+      }
 
       const legacyByAudio = new Map<string, string[]>();
       for (const entry of lines.approved) {

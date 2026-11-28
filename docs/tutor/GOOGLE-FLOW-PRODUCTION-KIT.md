@@ -44,7 +44,15 @@ La película `classroom-review/board-performance-v1.webm` contiene dos exportaci
 | 263–352 | `Gretel_erasing_classroom_chalkboard_4d9c7ab6.mp4`, 90–1 en sentido inverso |
 | 353–544 | Misma toma de borrado, 0–191 |
 
-La rama muestra el objetivo y después el subrayado como dos ejemplos fijos mientras faltan B y C. El atributo de diagnóstico `data-board-rendering="still-example"` identifica esas dos pausas. El giro, el cambio de herramienta, el borrado y el regreso reproducen fotogramas de vídeo.
+Cuando falta una toma de escritura aprobada para el objetivo, la app muestra la letra y el subrayado como ejemplos fijos, identificados por `data-board-rendering="still-example"`. El giro, el cambio de herramienta, el borrado y el regreso usan la película compartida.
+
+### Incorporar una toma de escritura
+
+Grabar la escritura y el subrayado en un mismo plano. Entrar y salir en la pose de tiza levantada para empalmar con la película existente. Exportar la toma limpia como WebM VP9 de 1280 × 720 a 24 fps, sin sonido, con la tabla de búsqueda. Guardar el par con un nombre versionado, por ejemplo `e-v1.webm` y `e-v1.json`, en `classroom-review/writing/`.
+
+El JSON contiene una entrada por fotograma del WebM. Registrar `null` cuando la tiza esté levantada y `[trazo, punto, x, y]` cuando toque la pizarra. Los índices parten de cero. `trazo` selecciona una trayectoria de `chalkStrokes(target)`. `punto` selecciona un punto de la trayectoria y admite decimales entre dos puntos. Las coordenadas `x, y` son la punta observada en píxeles del vídeo. Cada trazo recorre su trayectoria de inicio a fin y termina con un levantamiento antes del siguiente. El último trazo es el subrayado.
+
+Registrar el nombre de la toma y los números de las lecciones que la usan en `classroom-writing-takes.ts`, con el texto exacto del objetivo como clave. La compilación añade el vídeo y el seguimiento a los paquetes de esas lecciones. En reproducción, `data-board-rendering="tracked-writing"` identifica el trazo sincronizado con la tiza.
 
 `board-performance-v1.felt.json` registra las cuatro esquinas interiores del fieltro, en píxeles de origen, desde el fotograma 296 hasta el 410. Incluye la ida y la vuelta. Al saltarse un fotograma de presentación, se aplican las huellas grabadas que han transcurrido. El caso de prueba cubre hasta los bordes del área de escritura. El paquete sin conexión incluye tanto la película como el registro de contacto.
 
@@ -56,7 +64,7 @@ Abrir `/cartilla/lecciones`, seleccionar **Aprender con Gretel**, elegir la lecc
 
 ```sh
 node scripts/verify-tutor-exchange.mjs "$PREVIEW_URL"
-node scripts/verify-tutor-board-layouts.mjs "$PREVIEW_URL" "$PROOF_DIR"
+node scripts/verify-tutor-board-layouts.mjs "$PREVIEW_URL" "$PROOF_DIR" --require-writing
 ```
 
 ### Estudio de escucha existente
