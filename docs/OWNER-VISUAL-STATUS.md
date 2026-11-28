@@ -1,5 +1,7 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+**Tutor draft · November 28, 2026.** On draft #1073, Gretel's filmed wipe and return are ready for Emilio to review. The letter and underline still appear as held examples pending the clean writing takes. The review includes both two-lesson recordings, all four layouts and the 152-row page ledger. [Board review](proofs/tutor-board-2026-11-28/README.md)
+
 **Repository:** `https://github.com/ejnburrows-rgb/cartilla-de-gretel`  
 **Authoritative Execution Issue:** [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877)  
 **Official Pencil Cursor Spec:** [PENCIL-CURSOR-SPEC.md](../PENCIL-CURSOR-SPEC.md) (Approved 2026-11-18, locked 2026-11-21)  

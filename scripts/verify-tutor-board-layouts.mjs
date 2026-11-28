@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { chromium, expect } from "@playwright/test";
+import sharp from "sharp";
 
 import { observeTeachingPhases } from "./tutor-board-observer.mjs";
 
@@ -24,6 +25,7 @@ function observeBoard() {
     const raw = this.getImageData(x, y, image.width, image.height).data;
     const result = put.call(this, image, x, y, ...rest);
     const drawn = this.getImageData(x, y, image.width, image.height).data;
+    window.tutorInkField = { x, y, width: image.width, height: image.height };
     let changed = 0;
     let offSlate = 0;
     for (let i = 0; i < raw.length; i += 4) {
@@ -34,6 +36,24 @@ function observeBoard() {
     window.boardSamples.push({ phase: this.canvas.dataset.boardPhase, changed, offSlate });
     return result;
   };
+}
+
+// A screencast timestamp can fall just after a DOM update while its pixels
+// still show the previous presentation. Check the ink in the screen image.
+async function heldScreenshot(frames, phase, rect, field) {
+  const left = Math.round(rect.left + rect.width * field.x / 1280);
+  const top = Math.round(rect.top + rect.height * field.y / 720);
+  const width = Math.round(rect.left + rect.width * (field.x + field.width) / 1280) - left;
+  const height = Math.round(rect.top + rect.height * (field.y + field.height) / 720) - top;
+  for (const frame of frames) {
+    const pixels = await sharp(Buffer.from(frame.data, "base64")).extract({ left, top, width, height })
+      .greyscale().raw().toBuffer();
+    const split = Math.floor(height * 0.8) * width;
+    const letter = pixels.subarray(0, split).some((value) => value > 135);
+    const underline = pixels.subarray(split).some((value) => value > 135);
+    if (letter && underline === (phase === "underlining")) return frame;
+  }
+  throw new Error("No presented screen frame shows the expected chalk for " + phase);
 }
 
 async function check(browser, size, layout, lesson) {
@@ -83,7 +103,9 @@ async function check(browser, size, layout, lesson) {
     await page.waitForFunction(() => window.tutorBoardPhases.some((p) => p.phase === "returning" && p.end),
       undefined, { timeout: 45000 });
     await cdp.send("Page.stopScreencast");
-    const history = await page.evaluate(() => window.tutorBoardPhases);
+    const { history, field } = await page.evaluate(() => ({
+      history: window.tutorBoardPhases, field: window.tutorInkField,
+    }));
     assert.deepEqual(history.map((p) => p.phase), ["turning", "writing", "underlining", "taking-eraser", "erasing", "returning"]);
     const shots = [];
     for (const { phase, target, start, end, shot } of history) {
@@ -92,7 +114,10 @@ async function check(browser, size, layout, lesson) {
       if (phase === "writing" || phase === "underlining") assert.equal(shot.changedFacePixels, 0);
       const presented = frames.filter((f) => f.at >= start && f.at < end);
       assert.ok(presented.length, "A presented screen frame is required for " + phase);
-      const nearest = presented.reduce((best, f) => Math.abs(f.at - shot.at) < Math.abs(best.at - shot.at) ? f : best);
+      const held = phase === "writing" || phase === "underlining";
+      const when = held ? (start + end) / 2 : shot.at;
+      presented.sort((a, b) => Math.abs(a.at - when) - Math.abs(b.at - when));
+      const nearest = held ? await heldScreenshot(presented, phase, shot.rect, field) : presented[0];
       await writeFile(path.join(dir, phase + ".jpg"), Buffer.from(nearest.data, "base64"));
       shots.push({ ...shot, presentedAt: nearest.at });
     }

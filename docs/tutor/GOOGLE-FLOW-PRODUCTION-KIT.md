@@ -31,6 +31,8 @@ Para cada toma, pegar el párrafo común y a continuación la acción de la fila
 
 Para B y C, preparar la guía con los trazos de `chalkStrokes(target)`, incluidos los acentos y los levantamientos de la tiza. Comprobar primero **e** y **ma**. El movimiento debe coincidir con el trazo en las coordenadas reales del vídeo. Una trayectoria fija no forma todas las letras. Registrar la punta en los fotogramas de contacto y descartar las tomas que requieran deformar la figura o muestren letras ya pintadas.
 
+Las guías de [e](board-flow-refs/e-stroke-guide.jpg) y [ma](board-flow-refs/ma-stroke-guide.jpg) sitúan los trazos en las coordenadas que usa la aplicación. El azul marca la letra, el amarillo el subrayado y cada punto claro el inicio de un trazo. Usar estas dos imágenes solo como guía de movimiento. Para la composición final, condicionar la toma con las referencias limpias.
+
 ## Montaje presente en la rama de revisión
 
 La película `classroom-review/board-performance-v1.webm` contiene dos exportaciones limpias de Flow, sin pista de sonido. Los índices siguientes comienzan en cero y son inclusivos.
