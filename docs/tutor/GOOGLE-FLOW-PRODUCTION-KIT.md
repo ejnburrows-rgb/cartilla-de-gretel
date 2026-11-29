@@ -33,6 +33,15 @@ Para B y C, preparar la guía con los trazos de `chalkStrokes(target)`, incluido
 
 Las guías de [e](board-flow-refs/e-stroke-guide.jpg) y [ma](board-flow-refs/ma-stroke-guide.jpg) sitúan los trazos en las coordenadas que usa la aplicación. El azul marca la letra, el amarillo el subrayado y cada punto claro el inicio de un trazo. Usar estas dos imágenes solo como guía de movimiento. Para la composición final, condicionar la toma con las referencias limpias.
 
+Las dos guías de movimiento duran 8 segundos a 24 fotogramas por segundo. El punto lleno indica contacto y el aro hueco, tiza levantada. El trazo azul sigue la letra y el amarillo recorre el subrayado de izquierda a derecha. Para que Gretel escriba, la punta de **su propia tiza blanca** debe seguir el punto con el movimiento de hombro, codo y muñeca. En la toma de Gretel la pizarra queda limpia y el fotograma inicial y final corresponden a la referencia de tiza levantada.
+
+| Guía de movimiento | Acción de la mano |
+| --- | --- |
+| [Lección 4 · e](board-flow-refs/e-motion-guide.mp4) | A partir de 1,17 s, hacer la barra de la e hacia la derecha, rodear el bucle por arriba y terminar la curva inferior. Levantar a 4,92 s. Subrayar de 5,17 a 6,71 s y volver a la pose inicial. |
+| [Lección 7 · ma](board-flow-refs/ma-motion-guide.mp4) | A partir de 1,17 s, trazar el palo y los dos arcos de la m, levantando la tiza entre ellos. Pasar a la a a 3,75 s, trazar la curva y después el palo. Levantar a 5,46 s, subrayar de 5,71 a 6,71 s y volver a la pose inicial. |
+
+Al revisar la exportación, registrar la posición de la punta que se ve en cada fotograma de **esa exportación**. Los puntos de las guías indican el movimiento solicitado. Medir cualquier diferencia en el vídeo de Gretel antes de añadirlo al registro de la aplicación.
+
 ## Montaje presente en la rama de revisión
 
 La película `classroom-review/board-performance-v1.webm` contiene dos exportaciones limpias de Flow, sin pista de sonido. Los índices siguientes comienzan en cero y son inclusivos.
