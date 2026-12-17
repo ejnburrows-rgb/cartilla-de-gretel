@@ -149,7 +149,7 @@ function PracticeMiniGames() {
   const letter = entry.kind === "consonant" ? entry.letter : entry.kind === "vowel" ? entry.vowel : "";
 
   return (
-    <section className="mt-8 kid-card space-y-4 p-5" aria-label="Minijuegos de la cartilla">
+    <section className="mt-8 kid-card text-card-foreground space-y-4 p-5" aria-label="Minijuegos de la cartilla">
       <div>
         <h2 className="text-xl font-black">Minijuegos de la cartilla</h2>
         <p className="mt-1 text-sm text-foreground">Practica con sílabas y palabras auténticas de una lección.</p>
@@ -157,7 +157,7 @@ function PracticeMiniGames() {
       <label className="flex flex-wrap items-center gap-3 text-sm font-bold">
         Lección
         <select aria-label="Lección para los minijuegos" value={lessonNumber} onChange={(event) => setLessonNumber(Number(event.currentTarget.value))}
-          className="min-h-11 rounded-xl border border-foreground/20 bg-white px-3 py-2">
+          className="min-h-11 max-w-full rounded-xl border border-foreground/20 bg-background text-foreground px-3 py-2">
           {CATALOG.map((lesson) => <option key={lesson.n} value={lesson.n}>Lección {lesson.n}: {lesson.title}</option>)}
         </select>
       </label>
@@ -304,28 +304,28 @@ export function Practica() {
   if (pianoMode) return <PianoLessonPicker />;
 
   return (
-    <main className="min-h-screen px-4 py-6 max-w-2xl mx-auto relative">
+    <main className="min-h-screen px-4 py-6 max-w-2xl mx-auto relative text-stone-900">
       <GardenBackdrop variant="soft" />
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <Link
             to="/cartilla"
-            className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-foreground"
+            className="inline-flex items-center gap-2 text-sm font-bold text-stone-700 hover:text-stone-900"
           >
             <ArrowLeft className="w-4 h-4" /> {t.cartilla[lang]}
           </Link>
         </div>
 
         <header className="mt-6 text-center">
-          <div className="inline-flex items-center gap-2 text-sm font-bold text-vowel-o bg-vowel-o/10 px-3 py-1 rounded-full">
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">
             <Zap className="w-4 h-4" /> {t.practicaRapida[lang]}
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold mt-3">{t.drillSilabas[lang]}</h1>
-          <p className="text-foreground mt-1">{t.escuchaToca[lang]}</p>
+          <p className="text-stone-700 mt-1">{t.escuchaToca[lang]}</p>
         </header>
 
         {phase === "setup" && (
-          <section className="mt-8 kid-card p-5 space-y-4">
+          <section className="mt-8 kid-card text-card-foreground p-5 space-y-4">
             <div>
               <div className="text-sm font-bold mb-2">{t.duracion[lang]}</div>
               <div className="flex gap-2">
@@ -379,7 +379,7 @@ export function Practica() {
         {phase === "playing" && current && (
           <section className="mt-6">
             <div className="flex items-center justify-between mb-3 text-sm font-bold">
-              <span className="text-foreground">{t.tiempo[lang]}</span>
+              <span className="text-stone-700">{t.tiempo[lang]}</span>
               <span
                 className={`text-2xl font-bold ${secondsLeft <= 10 ? "text-destructive animate-pulse" : ""}`}
               >
@@ -398,7 +398,7 @@ export function Practica() {
             </div>
 
             <div
-              className={`kid-card p-8 text-center transition ${
+              className={`kid-card text-card-foreground p-8 text-center transition ${
                 feedback === "ok"
                   ? "ring-4 ring-success/40"
                   : feedback === "no"
@@ -438,7 +438,7 @@ export function Practica() {
         )}
 
         {phase === "done" && (
-          <section className="mt-8 kid-card p-6 text-center space-y-4">
+          <section className="mt-8 kid-card text-card-foreground p-6 text-center space-y-4">
             <Trophy className="w-12 h-12 mx-auto text-vowel-o" />
             <h2 className="text-2xl font-bold">{t.tiempoHecho[lang]}</h2>
             <div className="grid grid-cols-3 gap-3 text-sm">

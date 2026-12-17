@@ -92,14 +92,13 @@ describe("book fidelity — Lessons 1–7 (pages 1–22)", () => {
           const grid = r[1];
           const rows = f.rows as Pair[][];
           expect(grid.columns).toBe(rows[0].length);
-          // Owner replaced only p7's printed eye pair with a single eye
-          // (WhatsApp Oct 19 23:54, retained approved lesson-3 source).
-          // Keep the printed transcription intact and constrain this one override.
+          // Owner-approved single-eye artwork uses the singular label on p1 and p7.
+          // Keep printed transcriptions intact; apply only the approved label and art override.
           const expected = rows.flat().map(([caption, correct]) =>
-            [n === 7 && caption === "ojos" ? "ojo" : caption, correct],
+            [(n === 1 || n === 7) && caption === "ojos" ? "ojo" : caption, correct],
           );
           expect((grid.cells ?? []).map((c) => [c.caption, c.correct])).toEqual(expected);
-          if (n === 7) {
+          if (n === 1 || n === 7) {
             expect(grid.cells?.find((c) => c.caption === "ojo")?.illustrationSrc)
               .toBe("/cartilla/art/approved/lesson-3/ojo.png");
           }
