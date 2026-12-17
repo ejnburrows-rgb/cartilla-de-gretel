@@ -5,24 +5,35 @@
 **Official Pencil Cursor Spec:** [PENCIL-CURSOR-SPEC.md](../PENCIL-CURSOR-SPEC.md) (Approved 2026-11-18, locked 2026-11-21)  
 **Production URL (Live):** [https://cartilla-de-gretel-psi.vercel.app](https://cartilla-de-gretel-psi.vercel.app)  
 **Production Alias:** [https://cartilla-de-gretel-ejn.vercel.app](https://cartilla-de-gretel-ejn.vercel.app)  
-**Last Checked Date:** 2026-11-21  
-**Canonical Main Branch:** `main` (`3c559eea` — PRs `#1316`, `#1317`, `#1318`, `#1319`)  
-**Live Vercel Production:** `dpl_2mPdaWjZvBsypz61U6KCk5gej8Uh` (`READY`, `main` `3c559eea`, all 244/244 Vitest test files passed; `vercel.json` keeps `git.deploymentEnabled: false`).  
-**Ledger Note:** `docs/COMPLETION_LEDGER.csv` does not exist on `main`; this document and `public/review/owner-decisions-locked-b.json` are the active status records.
+- **Last Checked Date:** 2026-12-17 (this session's code changes and viewport evidence; full release state not rechecked)
+- **Canonical Main Branch:** `main` (`5e1c8378`; base of the current review change)
+- **Latest Production Evidence:** The exact currently served revision is **NOT TESTED**. The older recorded value `3c559eea` is historical and does not prove today's production alignment. No deployment was made for this work.
+- **Current Review Change:** [Commit `df2a2ba1`](https://github.com/ejnburrows-rgb/cartilla-de-gretel/commit/df2a2ba19cf00abf401b19f311d13978f43ec78f) on `fix/teacher-ojo-practice-20261217`; pushed, not merged.
+- **Branch Check:** `main` and the active review branch are known. Other active-development, awaiting-review, approved, blocked, and obsolete branch groups are `NOT TESTED`; GitHub returned 100 branch records and 93 open pull requests, not a complete inventory.
+- **Authoritative Status Record:** [Issue #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877); this document mirrors verified facts, not historical assumptions.
 
 ---
 
 ## 1. Complete Repository & Release Map
 
-```mermaid
-flowchart TD
-    SPEC["OFFICIAL SOURCE OF TRUTH (Locked in AGENTS.md §8a + verify:policy)<br/>Cursor: Nov 1 @image1 photo + seamless edge barrel (zero gap)<br/>Eraser: Macro rotated pink eraser + silver ferrule + same photo barrel (zero gap)<br/>Page 7: Full 16-picture 4x4 page (no 8+8 split)"]
-    FC["TEACHER FLIP CHART — OWNER DECISION 'A FOR ALL'<br/>Candidate A (2000ms 5-stop top-spiral) Locked Default<br/>Review-only Candidate B via ?flip=b&sheets=4,5,6,7"]
-    LIVE["main (3c559eea) = Live Vercel Production (READY)<br/>Verified live on Desktop 1366x768 & Phone 390x844"]
-
-    SPEC --> LIVE
-    FC --> LIVE
+```text
+PROJECT → main 5e1c8378 → Workbook | Flip Chart | art/audio | games | website
+          └─ review branch df2a2ba1 (pushed; not merged)
+Active review: `fix/teacher-ojo-practice-20261217`; other branch purposes/statuses: NOT TESTED
+Other groups (active development, awaiting review, approved, blocked, obsolete): NOT TESTED; 100 branch records/93 open PRs returned, not a complete inventory
+⚠ Production alignment: NOT TESTED. The last recorded revision `3c559eea` predates `main` `5e1c8378`; the exact currently served revision is unknown.
 ```
+
+**BOARD 2 — This session's work map**
+
+```text
+Request → teacher guidance + approved “ojo” label/art + practice text contrast
+        → isolated review branch → focused tests and worker checks passed
+        → mobile/desktop screenshots and #877 checkpoint saved
+        → merge/deployment: not performed; full live-site behavior NOT TESTED
+```
+
+- **Proof:** [#877 checkpoint](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877#issuecomment-7807437460) · workbook/practice [mobile 390×844](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/fix/teacher-ojo-practice-20261217/docs/proofs/practice-ojo-mobile-final-390x844.png) and [desktop 1366×768](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/fix/teacher-ojo-practice-20261217/docs/proofs/practice-ojo-desktop-1366x768.png) · teacher guidance [mobile](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/fix/teacher-ojo-practice-20261217/docs/proofs/teacher-ojo-practice-20261217/teacher-guidance-mobile-summary.png) and [desktop](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/fix/teacher-ojo-practice-20261217/docs/proofs/teacher-ojo-practice-20261217/teacher-guidance-desktop-summary.png).
 
 ---
 
@@ -37,18 +48,18 @@ flowchart TD
 
 ## 3. Seven Product Areas Status
 
-1. **Book Cover & Opening:** `DONE and live` (Verified on production `3c559eea`).
-2. **Student Workbook (90 pages, Lessons 1–24):** `DONE and live` (Live on `3c559eea`: full 16-picture Page 7, locked `@image1` photo writing pencil + macro rotated pink eraser, Option A `curl=a` default, Desktop/Tablet/Mobile/Projector layout clearance, `page-turn-soft.mp3` + mute stop + rapid-tap audio fix; pages `86–87` remain permanently `SOURCE_BLOCKED`).
-3. **Teacher Flip Chart (62 HD sheets):** `DONE and live` (Live on `3c559eea`: Candidate A `2000 ms` 5-stop top-spiral turn locked as production default; review-only Candidate B via `?flip=b&sheets=4,5,6,7` with per-sheet lesson labels).
-4. **Artwork & Motion:** `WAITING` (90-page `/revision#art` circled audit showing replacement candidates alongside current art is `DONE and live`; waiting on owner's Nov 19 Windows PC artwork folder + rebuilding 3 stale `*-alive.svg` animations: `wb-p1/abeja`, `p006-elefante`, `vocal-a/abeja`; 3 Page 16 crops `pez`/`traje`/`arco` pending layout wiring).
-5. **Gretel Voice & Tutor:** `WAITING` (`AUDIO_POLICY.allowTts: false`; Tutor `#1073` untouched; waiting on 59 human voice clips + 24 lesson narrations + 1 Gretel welcome MP4).
-6. **Games & Activities (12 games):** `DONE and live` (11/12 live and working on desktop and phone; `Mariposas` untouched; `completar-palabras` stays `WAITING` on owner answer keys).
-7. **Website & Publication:** `DONE and live` (`main` `3c559eea` = live Vercel `dpl_2mPdaWjZvBsypz61U6KCk5gej8Uh`, verified live on Desktop `1366×768` and Phone `390×844` with 0 errors and 0 horizontal overflow).
+1. **Book Cover & Opening:** `NOT TESTED` in this session; no changes.
+2. **Student Workbook:** `DONE but not live` — the two approved single-eye positions use the owner-approved `ojo` label and `ojo.png`. Pages `86–87` remain excluded. Broader workbook behavior was not retested.
+3. **Teacher Flip Chart:** `NOT TESTED` in this session; no changes.
+4. **Artwork & Motion:** `NOT TESTED` beyond the approved `ojo.png` reference; broader page-by-page fidelity and motion were not checked.
+5. **Gretel Voice & Tutor:** `DONE but not live` for the teacher-guidance text only — the methodology now follows the lesson sequence and Payaso Chano lists M, P, S. Live voice and Tutor behavior are `NOT TESTED`.
+6. **Games & Activities:** `DONE but not live` for practice text contrast. The mobile screenshot shows game controls partly clipped at the right edge; this separate layout issue was left out of scope. Full gameplay is `NOT TESTED`.
+7. **Website & Publication:** `WAITING` — the review branch is pushed but not merged or deployed. Exact production revision and current live behavior are `NOT TESTED`.
 
 ---
 
 ## 4. Next Milestones (Authoritative Queue on [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877))
 
-1. **Rebuild 3 Stale Living-Motion Files:** Re-check coordinates and rebuild `wb-p1/abeja.svg`, `p006-elefante.png`, and `vocal-a/abeja.webp` via `scripts/living-motion/` and present on `/revision`.
-2. **Integrate Owner Nov 19 PC Artwork Folder & Page 16 Crops (`pez`, `traje`, `arco`):** Place all replacement candidates on `/revision#art` for owner A/B approval before going live.
-3. **Incorporate Owner Human Voice & Gretel Welcome Video Drops:** 59 human voice MP3s + 24 lesson narrations + 1 Gretel welcome MP4 loop (zero TTS).
+1. Obtain independent technical review of the exact review-branch commit before considering integration.
+2. Keep the requested corrections unmerged and undeployed until the owner separately authorizes those actions.
+3. Continue the remaining product acceptance checks from current #877 evidence; use live screenshots or recordings before changing any area to `DONE and live`.
