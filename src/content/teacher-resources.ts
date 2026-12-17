@@ -124,7 +124,7 @@ TEACHER_RESOURCES.push({
     es: "Que el estudiante practique la combinación de sílabas para formar palabras completas, reforzando la conciencia silábica y la lectura de palabras sencillas en español.",
     en: "Students practice combining syllables to form complete words, strengthening syllable awareness and early Spanish word reading.",
   },
-  lessonRange: "Lecciones iniciales de sílabas con s, m, p",
+  lessonRange: "Lecciones iniciales de sílabas con m, p, s",
   skills: ["sílabas", "phonological awareness", "decoding"],
   whenToUse: {
     es: [
