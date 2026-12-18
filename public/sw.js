@@ -15,12 +15,37 @@ const PRECACHE_URLS = [
   "/icons/app-512.png",
 ];
 
-// A missing build file must never be cached as HTML under a script/style URL:
-// after a release that would leave the old tab stuck on a blank screen.
+// A missing build/audio/book file must never be cached as HTML (200 SPA fallback)
+// or as a 206 partial response: that either breaks Cache.put or poisons the cache.
 function isCacheableAsset(response) {
-  if (!response.ok) return false;
-  const type = response.headers.get("content-type") || "";
+  if (!response || response.status !== 200) return false;
+  if (
+    response.type &&
+    response.type !== "basic" &&
+    response.type !== "cors" &&
+    response.type !== "default"
+  ) {
+    return false;
+  }
+  const type = (response.headers.get("content-type") || "").toLowerCase();
   return !type.includes("text/html");
+}
+
+function isCacheableHtml(response) {
+  if (!response || response.status !== 200) return false;
+  const type = (response.headers.get("content-type") || "").toLowerCase();
+  return type === "" || type.includes("text/html");
+}
+
+// Safely persist a cloned response so quota or aborted-stream rejections never surface as unhandled.
+function safeCachePut(cache, request, response) {
+  try {
+    return Promise.resolve(cache.put(request, response.clone())).catch(
+      () => undefined,
+    );
+  } catch {
+    return Promise.resolve(undefined);
+  }
 }
 
 // Helper to determine if a cached response has expired (in milliseconds)
@@ -40,8 +65,8 @@ self.addEventListener("install", (event) => {
           PRECACHE_URLS.map((url) =>
             fetch(url, { cache: "reload" })
               .then((res) => {
-                if (res.ok) {
-                  return cache.put(url, res);
+                if (res && res.status === 200) {
+                  return safeCachePut(cache, url, res);
                 }
                 return null;
               })
@@ -64,6 +89,7 @@ self.addEventListener("activate", (event) => {
             if (!activeCaches.includes(key)) {
               return caches.delete(key);
             }
+            return undefined;
           }),
         );
       })
@@ -90,9 +116,14 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (isCacheableHtml(response)) {
             const copy = response.clone();
-            caches.open(CACHE_NAMES.appShell).then((cache) => cache.put(request, copy));
+            event.waitUntil(
+              caches
+                .open(CACHE_NAMES.appShell)
+                .then((cache) => cache.put(request, copy))
+                .catch(() => undefined),
+            );
           }
           return response;
         })
@@ -119,7 +150,9 @@ self.addEventListener("fetch", (event) => {
         return cache.match(request).then((cached) => {
           if (cached) return cached;
           return fetch(request).then((fresh) => {
-            if (fresh.ok) cache.put(request, fresh.clone());
+            if (isCacheableAsset(fresh)) {
+              event.waitUntil(safeCachePut(cache, request, fresh));
+            }
             return fresh;
           });
         });
@@ -128,14 +161,16 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 3. PDF Strategy: Cache-first, never expire (book cache name)
+  // 3. PDF/Book Strategy: Cache-first, never expire (book cache name)
   if (path.startsWith("/book/")) {
     event.respondWith(
       caches.open(CACHE_NAMES.book).then((cache) => {
         return cache.match(request).then((cached) => {
           if (cached) return cached;
           return fetch(request).then((fresh) => {
-            if (fresh.ok) cache.put(request, fresh.clone());
+            if (isCacheableAsset(fresh)) {
+              event.waitUntil(safeCachePut(cache, request, fresh));
+            }
             return fresh;
           });
         });
@@ -145,14 +180,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   // 4. JS/CSS Strategy: Cache-first, stale-while-revalidate in background
-  const isJsCss = path.endsWith(".js") || path.endsWith(".css") || path.includes("/assets/");
+  const isJsCss =
+    path.endsWith(".js") || path.endsWith(".css") || path.includes("/assets/");
   if (isJsCss) {
     event.respondWith(
       caches.open(CACHE_NAMES.assets).then((cache) => {
         return cache.match(request).then((cached) => {
           const fetchPromise = fetch(request)
             .then((fresh) => {
-              if (isCacheableAsset(fresh)) cache.put(request, fresh.clone());
+              if (isCacheableAsset(fresh)) {
+                event.waitUntil(safeCachePut(cache, request, fresh));
+              }
               return fresh;
             })
             .catch(() => null);
@@ -180,7 +218,9 @@ self.addEventListener("fetch", (event) => {
           }
           return fetch(request)
             .then((fresh) => {
-              if (isCacheableAsset(fresh)) cache.put(request, fresh.clone());
+              if (isCacheableAsset(fresh)) {
+                event.waitUntil(safeCachePut(cache, request, fresh));
+              }
               return fresh;
             })
             .catch(() => cached);
@@ -196,7 +236,9 @@ self.addEventListener("fetch", (event) => {
       return cache.match(request).then((cached) => {
         const fetchPromise = fetch(request)
           .then((fresh) => {
-            if (isCacheableAsset(fresh)) cache.put(request, fresh.clone());
+            if (isCacheableAsset(fresh)) {
+              event.waitUntil(safeCachePut(cache, request, fresh));
+            }
             return fresh;
           })
           .catch(() => null);
