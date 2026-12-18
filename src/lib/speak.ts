@@ -1,5 +1,5 @@
+import { AUDIO_POLICY } from "@/content/audio-manifest";
 import { claimSpeech, releaseSpeech, registerSpeechCleanup, speechIsCurrent } from "./speech-playback";
-import { AUDIO_POLICY } from "../content/audio-manifest";
 // Free Spanish TTS using the browser's SpeechSynthesis API.
 let cachedVoice: SpeechSynthesisVoice | null = null;
 let voicesReady: Promise<void> | null = null;
@@ -208,4 +208,19 @@ export async function speakVowel(v: string): Promise<void> {
       resolve();
     }
   });
+}
+
+export async function speakSpanish(text: string): Promise<void> {
+  if (!AUDIO_POLICY.allowTts) return;
+  return speak(text);
+}
+
+export async function speakSlow(text: string): Promise<void> {
+  if (!AUDIO_POLICY.allowTts) return;
+  return speak(text);
+}
+
+export async function speakWord(word: string): Promise<void> {
+  if (!AUDIO_POLICY.allowTts) return;
+  return speak(word);
 }

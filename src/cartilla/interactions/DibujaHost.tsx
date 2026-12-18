@@ -17,6 +17,7 @@ import { defaultDibujaMode, type InputModeDefault } from "@/lib/pointer-policy";
 import { useActivityEvents, useActivityState } from "@/lib/activity-events";
 import { playCorrectChord, playWrongBuzz } from "@/lib/piano-audio";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { holdManualEraser } from "@/lib/pencil-contract";
 import { LivingIllustration } from "@/components/living/LivingIllustration";
 import "@/styles/activity-mechanics.css";
 
@@ -62,7 +63,7 @@ export function DibujaHost({
   const drawingRef = useRef(false);
   const lastRef = useRef<{ x: number; y: number } | null>(null);
   const pointsRef = useRef(0);
-  const undoStackRef = useRef<ImageData[]>([]);
+  const undoStackRef = useRef<{ image: ImageData; points: number }[]>([]);
   const [color, setColor] = useActivityState<string>("drawColor", BOOK_DRAW_SWATCHES[0]);
   const [erasing, setErasing] = useActivityState("drawErasing", false);
   const [strokePoints, setStrokePoints] = useActivityState("drawPoints", 0);
@@ -86,6 +87,11 @@ export function DibujaHost({
   }, [pickOptions]);
 
   useEffect(() => { if (drawDone || pickDone) gretelEvent("activity:complete", { restored: true }); }, [drawDone, pickDone, gretelEvent]);
+
+  useEffect(() => {
+    if (mode !== "draw" || !erasing || drawDone) return;
+    return holdManualEraser();
+  }, [mode, erasing, drawDone]);
 
   const resize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -147,8 +153,17 @@ export function DibujaHost({
   }, [pageKey, mode]);
 
   const getPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    const canvas = e.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const logicalW = canvas.width / dpr;
+    const logicalH = canvas.height / dpr;
+    const scaleX = rect.width > 0 && logicalW > 0 ? logicalW / rect.width : 1;
+    const scaleY = rect.height > 0 && logicalH > 0 ? logicalH / rect.height : 1;
+    return {
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
+    };
   };
 
   const pushUndo = () => {
@@ -156,7 +171,7 @@ export function DibujaHost({
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     try {
-      undoStackRef.current.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      undoStackRef.current.push({ image: ctx.getImageData(0, 0, canvas.width, canvas.height), points: pointsRef.current });
       if (undoStackRef.current.length > 12) undoStackRef.current.shift();
     } catch {
       /* ignore */
@@ -211,7 +226,7 @@ export function DibujaHost({
     }
     ctx.globalAlpha = 1;
     lastRef.current = next;
-    pointsRef.current += 1;
+    if (!erasing) pointsRef.current += 1;
     // Throttle React updates so we re-enable Listo without thrashing every move
     if (
       pointsRef.current === 3 ||
@@ -223,7 +238,21 @@ export function DibujaHost({
   };
 
   const onPointerUp = () => {
-    if (drawingRef.current) { setStrokePoints(pointsRef.current); persistDraw(); }
+    if (drawingRef.current) {
+      // Erasing must not leave an invisible drawing eligible for completion.
+      const canvas = canvasRef.current;
+      const ctx = canvas?.getContext("2d");
+      if (erasing && canvas && ctx) {
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        if (!pixels.some((alpha, index) => index % 4 === 3 && alpha > 0)) {
+          pointsRef.current = 0;
+          setDrawDone(false);
+          gretelEvent("activity:retry", { reason: "work-cleared" });
+        }
+      }
+      setStrokePoints(pointsRef.current);
+      persistDraw();
+    }
     drawingRef.current = false;
     lastRef.current = null;
   };
@@ -233,8 +262,8 @@ export function DibujaHost({
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     pushUndo();
-    const rect = canvas.getBoundingClientRect();
-    ctx.clearRect(0, 0, rect.width, rect.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
     clearCanvasSnapshot(`dibuja:${pageKey}`);
     setDrawDone(false);
     gretelEvent("activity:retry", { reason: "work-cleared" });
@@ -247,7 +276,13 @@ export function DibujaHost({
     const ctx = canvas?.getContext("2d");
     const snap = undoStackRef.current.pop();
     if (!canvas || !ctx || !snap) return;
-    ctx.putImageData(snap, 0, 0);
+    ctx.putImageData(snap.image, 0, 0);
+    pointsRef.current = snap.points;
+    setStrokePoints(snap.points);
+    if (snap.points < MIN_STROKE_POINTS) {
+      setDrawDone(false);
+      gretelEvent("activity:retry", { reason: "work-cleared" });
+    }
     persistDraw();
   };
 

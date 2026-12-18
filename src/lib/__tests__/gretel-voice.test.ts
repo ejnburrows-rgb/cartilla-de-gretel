@@ -61,7 +61,7 @@ describe("provider config seam & speech abstraction", () => {
     } = await import("../gretel-voice");
 
     const initial = getGretelVoiceProviderConfig();
-    expect(initial.type).toBe("browser-tts");
+    expect(initial.type).toBe("recorded-audio");
 
     setGretelVoiceProviderConfig({
       type: "cloud-tts",
@@ -75,7 +75,7 @@ describe("provider config seam & speech abstraction", () => {
 
     resetGretelVoiceProviderConfig();
     const reset = getGretelVoiceProviderConfig();
-    expect(reset.type).toBe("browser-tts");
+    expect(reset.type).toBe("recorded-audio");
   });
 
   it("keeps custom voice providers silent under the owner audio policy", async () => {
@@ -190,10 +190,14 @@ describe("reduced-motion policy (presence CSS companion)", () => {
 });
 
 describe("fallback and error behavior", () => {
-  it("does not invoke native speech and ends the line silently", async () => {
-    const { speakAsGretel, resetGretelVoiceProviderConfig, setGretelVoiceMuted } =
+  it("does not invoke native speech and ends the line silently even if browser-tts is configured", async () => {
+    const { speakAsGretel, setGretelVoiceProviderConfig, resetGretelVoiceProviderConfig, setGretelVoiceMuted } =
       await import("../gretel-voice");
     resetGretelVoiceProviderConfig();
+    setGretelVoiceProviderConfig({
+      type: "browser-tts",
+      name: "Browser SpeechSynthesis",
+    });
     setGretelVoiceMuted(false);
 
     const originalSpeechSynthesis = window.speechSynthesis;
@@ -254,5 +258,6 @@ describe("fallback and error behavior", () => {
         value: originalUtterance,
       });
     }
+    resetGretelVoiceProviderConfig();
   });
 });
