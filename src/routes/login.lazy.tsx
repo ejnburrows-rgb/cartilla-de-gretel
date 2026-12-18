@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { GraduationCap, ArrowLeft, Loader2 } from "lucide-react";
 import { supabase, isSupabaseConfigured } from "@/integrations/supabase/client";
 import { setStudentSession } from "@/lib/student-session";
+import { isTeacherSignupEnabled } from "@/lib/pilot-gate";
 import { signInSeedTeacher, startTeacherReview } from "@/lib/seed-data";
 import {
   checkNewPassword,
@@ -67,6 +68,11 @@ function LoginPage() {
       }
 
       if (mode === "signup") {
+        if (!isTeacherSignupEnabled()) {
+          throw new Error(
+            "El registro de maestros está desactivado en el modo piloto.",
+          );
+        }
         const strength = checkNewPassword(password, { email, fullName });
         if (!strength.ok) throw new Error(strength.message);
 
@@ -215,17 +221,19 @@ function LoginPage() {
           </button>
         </form>
 
-        <button
-          onClick={() => {
-            setError(null);
-            setMode((m) => (m === "login" ? "signup" : "login"));
-          }}
-          className="mt-4 w-full text-sm font-bold text-[var(--tc-ink-soft)] hover:text-[var(--tc-ink)] transition-colors"
-        >
-          {mode === "login"
-            ? "¿No tienes cuenta? Crear una"
-            : "¿Ya tienes cuenta? Entrar"}
-        </button>
+        {isTeacherSignupEnabled() && (
+          <button
+            onClick={() => {
+              setError(null);
+              setMode((m) => (m === "login" ? "signup" : "login"));
+            }}
+            className="mt-4 w-full text-sm font-bold text-[var(--tc-ink-soft)] hover:text-[var(--tc-ink)] transition-colors"
+          >
+            {mode === "login"
+              ? "¿No tienes cuenta? Crear una"
+              : "¿Ya tienes cuenta? Entrar"}
+          </button>
+        )}
 
         <p className="mt-8 text-center text-xs font-bold text-[var(--tc-ink-faint)]">
           ¿Eres estudiante?{" "}
