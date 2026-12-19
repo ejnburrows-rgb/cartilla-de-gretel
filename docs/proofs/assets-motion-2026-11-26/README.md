@@ -14,8 +14,8 @@ production preview https://cartilla-de-gretel-psi.vercel.app (main `3c559eea` / 
 
 Each round's evidence was executed at the head named in its row. Commits that only add proof files
 do not re-test anything; a later head does not inherit earlier recordings. App code changed after
-`1471c828` only in `31a4c615` (Chano: one line in the ball press handler, below), so round 3 still
-covers the other games, whose files have not changed since.
+`1471c828` only in Chano: `31a4c615` (round 4), the owner-account `79a3b87f` and `2f8937f9` (both
+round 5). Round 3 still covers the other games, whose files have not changed since.
 
 Correction to round 1: the elephant is on Flip Chart **sheet (lámina) 6**, shown in Lesson 4
 (`/cartilla/presentar/4`), not "sheet 4".
