@@ -10,6 +10,7 @@ production preview https://cartilla-de-gretel-psi.vercel.app (main `3c559eea` / 
 | 2 (owner "continue", items 1–5) | cow `d4f4cb8`, Chano `0b59012`, elephant `c925073` | `round2/` |
 | 3 (complete rounds of every game) | `1471c828` | `round3-1471c828/` |
 | **4 (Chano touch drag / wrong / clear / restart / reduced motion, cow measurements, raw test output)** | **`64c3c312`** | **`round4-64c3c312/`** |
+| 5 (Chano touch-tap fix; owner's completion fix `79a3b87f` included) | `2f8937f9` | `round5-2f8937f9/` |
 
 Each round's evidence was executed at the head named in its row. Commits that only add proof files
 do not re-test anything; a later head does not inherit earlier recordings. App code changed after
@@ -18,6 +19,32 @@ covers the other games, whose files have not changed since.
 
 Correction to round 1: the elephant is on Flip Chart **sheet (lámina) 6**, shown in Lesson 4
 (`/cartilla/presentar/4`), not "sheet 4".
+
+---
+
+## Round 5 at `2f8937f9` (2026-12-19)
+
+The head now also carries the owner-account commit `79a3b87f` (Chano awards the finished round only
+after every word is solved; a skipped word sends the child back to it).
+
+**Intermittent touch-tap bug found and fixed (`2f8937f9`).** Rerunning `tests/e2e/chano-touch-drag.spec.ts`
+on this head failed about 1 run in 6. An event log over 12 runs showed that in the failing runs the
+browser delivered the press and release of the tap but **never fired the click**, and Chano placed
+balls only on click, so the tap did nothing. Phone browsers can drop that click. Touch and pen taps
+now place the ball on release; a click that still follows within 0.7 s is skipped, so nothing is placed
+twice. Mouse and keyboard still use click.
+
+After the fix at `2f8937f9`:
+- Same 12-run event-log check: 0 failures.
+- `chano-touch-drag.spec.ts`: 10/10 repeated runs pass.
+- `chano-earned-completion.spec.ts` (the owner's test, phone / landscape / desktop / projector): 4/4.
+- Chano unit tests: 15/15. Typecheck passes.
+- Complete Chano rounds (`scripts/chano-full-rounds.mjs`, same steps as round 4): phone touch, phone
+  landscape touch, desktop mouse, phone reduced motion, desktop reduced motion — all 5 pass.
+  Raw: `round5-2f8937f9/chano-full-rounds.json` (records head `2f8937f9…`); recording `chano-full-phone.webm`.
+
+Not re-run at this head: the other games (their files are unchanged since round 3) and the cow
+(unchanged since round 4).
 
 ---
 
