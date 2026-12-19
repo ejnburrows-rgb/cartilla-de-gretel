@@ -63,6 +63,7 @@ Every coding session must present two visual boards directly inside the chat rep
 - Explain all concepts in everyday words. Avoid technical jargon (e.g. say "Two changes overlap. The coding agent needs to combine them safely" instead of "PR conflicts require rebasing").
 - Do not ask Emilio to choose technical implementation methods unless the decision affects functionality, cost, safety, ownership, or the visible result.
 - Present answers and visual proof first, keeping technical evidence accessible behind optional links or details.
+- **PR Check-Flow Plain-English Rule**: Every check flow, delivery flow, or visual diagram that mentions a PR number MUST explain what each PR number is for in plain English (for example, a short bullet point or label right alongside the PR number explaining what it does—never show bare PR numbers without explaining their purpose).
 
 ---
 
