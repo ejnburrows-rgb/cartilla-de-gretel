@@ -1,0 +1,17 @@
+Tested source revision	Width	Height	Device	Layout	Lesson	Target	Phases observed	Composited frames sampled	Changed face pixels (letter)	Changed face pixels (underline)	Max changed non-slate pixels	Max residual chalk pixels on return	Performance
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	call	4	e	6	197	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	call	7	ma	6	200	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	call	4	e	6	225	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	call	7	ma	6	243	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	split	4	e	6	246	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	split	7	ma	6	289	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	split	4	e	6	224	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	split	7	ma	6	374	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	flipchart-pip	4	e	6	198	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	flipchart-pip	7	ma	6	213	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	flipchart-pip	4	e	6	258	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	flipchart-pip	7	ma	6	233	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	practice	4	e	6	291	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	1366	768	desktop	practice	7	ma	6	233	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	practice	4	e	6	202	0	0	0	0	held letter and underline; filmed erasure
+070f18d1aede462db807ba8bbaf03f3ca39dacc0	390	844	phone	practice	7	ma	6	229	0	0	0	0	held letter and underline; filmed erasure
