@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useServerFn } from "@/lib/useServerFn";
 import { ArrowLeft, Loader2, LogOut, KeyRound } from "lucide-react";
 import { joinClass } from "@/lib/student.functions";
+import { isLiveClassesEnabled } from "@/lib/pilot-gate";
 import { setStudentSession, useStudentSession } from "@/lib/student-session";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,7 +13,7 @@ import "@/styles/interactive-exercises.css";
 
 export const Route = createFileRoute("/cartilla/unirse")({
   beforeLoad: () => {
-    if (import.meta.env.VITE_CRM_REVIEW === "true") {
+    if (!isLiveClassesEnabled()) {
       throw redirect({ to: "/cartilla/lecciones" });
     }
   },
