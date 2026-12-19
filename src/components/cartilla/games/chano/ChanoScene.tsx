@@ -32,6 +32,9 @@ import "./chano.css";
 /** A placed ball is drawn a little smaller so it sits inside its chalkboard slot. */
 const SLOT_BALL_SCALE = 0.8;
 
+/** How long after a handled touch tap or drag a follow-up click is ignored. */
+const CLICK_AFTER_POINTER_MS = 700;
+
 type Mark = "ok" | "bad" | null;
 type Drag = {
   syllable: string;
@@ -79,7 +82,7 @@ export function ChanoScene({ content }: { content: GameContent }) {
   const [finished, setFinished] = useState(false);
   const [showWord, setShowWord] = useState(false);
   const [drag, setDrag] = useState<Drag | null>(null);
-  const suppressClick = useRef(false);
+  const suppressClickUntil = useRef(0);
   const clearTimer = useRef<number | null>(null);
   const word = CHANO_WORDS[index];
 
@@ -353,9 +356,6 @@ export function ChanoScene({ content }: { content: GameContent }) {
 
   const onBallPointerDown = (syllable: string) => (e: React.PointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    // A touch drag ends without a click, so the "skip the click after a drag" flag would
-    // otherwise swallow the child's next tap. Every new press starts fresh.
-    suppressClick.current = false;
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = toScene(e.clientX, e.clientY);
     setDrag({
@@ -377,18 +377,26 @@ export function ChanoScene({ content }: { content: GameContent }) {
   const onBallPointerUp = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (!drag || drag.pointerId !== e.pointerId) return;
     if (drag.moved) {
-      suppressClick.current = true;
+      // A drag must not also count as a tap if the browser sends a click afterwards.
+      suppressClickUntil.current = performance.now() + CLICK_AFTER_POINTER_MS;
       const p = toScene(e.clientX, e.clientY);
       const hit = SLOTS.findIndex(
         (s) => p.x >= s.x - 30 && p.x <= s.x + s.w + 30 && p.y >= s.y - 30 && p.y <= s.y + s.h + 30,
       );
       if (hit >= 0) place(drag.syllable, hit);
+    } else if (e.pointerType !== "mouse") {
+      // Touch/pen tap: place on release. Mobile browsers sometimes drop the click that
+      // should follow a tap, which left the child's tap doing nothing.
+      suppressClickUntil.current = performance.now() + CLICK_AFTER_POINTER_MS;
+      place(drag.syllable);
     }
     setDrag(null);
   };
+  // Mouse clicks and keyboard (Enter/Space) arrive here; a click that follows a touch tap
+  // or a drag already handled on release is skipped.
   const onBallClick = (syllable: string) => () => {
-    if (suppressClick.current) {
-      suppressClick.current = false;
+    if (performance.now() < suppressClickUntil.current) {
+      suppressClickUntil.current = 0;
       return;
     }
     place(syllable);
