@@ -1,0 +1,998 @@
+{
+  "count": 124,
+  "min_longest_side": 3072,
+  "files": [
+    {
+      "file": "public/cartilla/art/masters-3072/abrigo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 324874
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/alas-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 562180
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/anillo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1104398
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/casa-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1060604
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/dulce-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 495046
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/espejo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 450276
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc004_oto-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 709174
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc005_ana-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 697088
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc006_ema-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 725528
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc007_indio-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 389410
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc007_irma-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 725054
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc009_amo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 787046
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc009_meme-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 480330
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc009_mima-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1067160
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc009_mumi-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 626344
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc012_papa-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 634664
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc012_pepe-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 446744
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc012_puma-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 685742
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc012_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 849026
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc014_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 720850
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc015_pisa-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 321538
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc015_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1203178
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc015_susi-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 590796
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc017_scene-3072.webp",
+      "width": 2304,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 805244
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc018_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 980820
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc018_tipi-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 739736
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc018_tuto-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 807798
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc020_scene-3072.webp",
+      "width": 3072,
+      "height": 2304,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 2532732
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc021_dados-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1003118
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc021_dedo-3072.webp",
+      "width": 2304,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 459360
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc021_dunia-3072.webp",
+      "width": 3072,
+      "height": 2304,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1041556
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc021_scene-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 518356
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc023_scene-3072.webp",
+      "width": 2457,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1492886
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc024_scene-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 678480
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc026_scene-3072.webp",
+      "width": 3072,
+      "height": 2457,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 927892
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc027_mono-3072.webp",
+      "width": 1728,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 471356
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc027_napi-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 619544
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc027_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1182030
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc027_tenedor-3072.webp",
+      "width": 1728,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 203816
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc029_scene-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 937710
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_mene-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1600956
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_mono_bow-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 833006
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_ninito-3072.webp",
+      "width": 2378,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 305328
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_nuno-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 555760
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_pinata-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 638942
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc030_scene-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1450398
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc032_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1111920
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc033_bate-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 414180
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc033_bebita-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 596152
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc033_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 877302
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc035_scene-3072.webp",
+      "width": 3072,
+      "height": 2048,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 504170
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc036_pavo-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 825418
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc036_vuli-3072.webp",
+      "width": 3072,
+      "height": 2048,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1050270
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc038_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 781182
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc039_rita-3072.webp",
+      "width": 3072,
+      "height": 2455,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 756842
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc039_rosa-3072.webp",
+      "width": 2304,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 791828
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc039_rueda-3072.webp",
+      "width": 3072,
+      "height": 2455,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 821318
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc039_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 723498
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc041_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 862798
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc044_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1150102
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc045_goloso-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1040348
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc045_mago-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 815282
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc045_scene-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 847270
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc047_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1010940
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc048_familia-3072.webp",
+      "width": 1728,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1042914
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc048_felo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 813450
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc048_funda-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 716280
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc048_scene-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 858820
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc050_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1110572
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc051_jarra-3072.webp",
+      "width": 2304,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1258690
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc051_jesus-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 523332
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc051_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 975478
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc053_scene-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1016540
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc054_casa-3072.webp",
+      "width": 3072,
+      "height": 2455,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 718368
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc054_catalina-3072.webp",
+      "width": 1728,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1368190
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc054_conejo-3072.webp",
+      "width": 2048,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 655824
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc054_cubo-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 571924
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc054_scene-3072.webp",
+      "width": 3072,
+      "height": 2455,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1057332
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc057_mayuscula-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 750308
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc057_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 892326
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc057_yoyo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 587990
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc059_scene-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1289050
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc060_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1360952
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc060_zepelin-3072.webp",
+      "width": 3072,
+      "height": 2455,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 699912
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc060_zigzag-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 504414
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc060_zorro-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1173584
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/fc062_scene-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 887246
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/globo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 199626
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/ocho-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 845470
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/olla-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1280130
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/oreja-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 686282
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/oso-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 620268
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/papa-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 778802
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/una-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 298910
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/unicornio-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 410760
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/uno-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 289450
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb007_abrigo-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 805638
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb007_aro-3072.webp",
+      "width": 2408,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 119028
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb007_elefante-3072.webp",
+      "width": 3072,
+      "height": 2924,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 178742
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb007_iman-3072.webp",
+      "width": 3072,
+      "height": 2460,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 125702
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_arbol-3072.webp",
+      "width": 2455,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 673642
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_aro-3072.webp",
+      "width": 3072,
+      "height": 2737,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 167054
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_carro-3072.webp",
+      "width": 3072,
+      "height": 2144,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 161888
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_dulce-3072.webp",
+      "width": 3072,
+      "height": 2713,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 148604
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_escuela-3072.webp",
+      "width": 3072,
+      "height": 2844,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 200224
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_manzana-3072.webp",
+      "width": 2773,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 139852
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_pajaro-3072.webp",
+      "width": 2940,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 134432
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_pera-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 489822
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb008_taza-3072.webp",
+      "width": 3072,
+      "height": 2470,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 89794
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb009_escoba-3072.webp",
+      "width": 2060,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 155276
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb009_iglesia-3072.webp",
+      "width": 3072,
+      "height": 3011,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 234062
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb010_ala-3072.webp",
+      "width": 3072,
+      "height": 2875,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 146728
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb010_ojos-3072.webp",
+      "width": 3072,
+      "height": 2304,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 280480
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb010_ola-3072.webp",
+      "width": 2905,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 190246
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb010_uva-3072.webp",
+      "width": 3072,
+      "height": 3036,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 176950
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb011_ala-3072.webp",
+      "width": 3072,
+      "height": 2374,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 125898
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb013_aguja-3072.webp",
+      "width": 3072,
+      "height": 2949,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 100806
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb013_ardilla-3072.webp",
+      "width": 3072,
+      "height": 2760,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 175118
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb013_oruga-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 737536
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb016_espejo-3072.webp",
+      "width": 3037,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 156808
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb019_igual-3072.webp",
+      "width": 3072,
+      "height": 2009,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 48930
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb019_iguana-3072.webp",
+      "width": 3072,
+      "height": 2234,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 190624
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/wb019_invierno-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 1041326
+    },
+    {
+      "file": "public/cartilla/art/masters-3072/zorro-3072.webp",
+      "width": 3072,
+      "height": 3072,
+      "longest_side": 3072,
+      "transparent_rgba": true,
+      "bytes": 433052
+    }
+  ]
+}
