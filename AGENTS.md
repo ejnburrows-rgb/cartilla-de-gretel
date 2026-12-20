@@ -63,6 +63,7 @@ Every coding session must present two visual boards directly inside the chat rep
 - Explain all concepts in everyday words. Avoid technical jargon (e.g. say "Two changes overlap. The coding agent needs to combine them safely" instead of "PR conflicts require rebasing").
 - Do not ask Emilio to choose technical implementation methods unless the decision affects functionality, cost, safety, ownership, or the visible result.
 - Present answers and visual proof first, keeping technical evidence accessible behind optional links or details.
+- **PR Check-Flow Plain-English Rule**: Every check flow, delivery flow, or visual diagram that mentions a PR number MUST explain what each PR number is for in plain English (for example, a short bullet point or label right alongside the PR number explaining what it does—never show bare PR numbers without explaining their purpose).
 
 ---
 
@@ -83,6 +84,7 @@ One active assignment = one bounded deliverable. Reuse original branches, PRs, s
 Continue the next independent eligible authorized task in the same available session when one step is held. Persist until authorized work is complete or an actual access, safety or owner-decision gate prevents it. Never stop merely because one deliverable is finished. For connection/access failure, try three distinct permitted methods before reporting the limitation. Never bypass access controls or invent background work. Save an exact checkpoint in #877 when a real limit prevents continuation.
 
 ## 5. Ask once for consequential actions
+- **Ask Once Up Front:** Ask for approval once up front when proposing a plan or when Emilio gives a prompt that entails merging—then execute straight through without stopping at every small step. Pause mid-flight only for big visual/design changes, spending/billing, Supabase/Stripe, or deleting unique approved assets.
 Before changing code, merging, publishing, spending, sending a message, signing up, sharing data or changing access, explain the concrete action in three short lines and wait for the owner's yes, unless that exact action is already authorized in chat. Existing authorization persists; do not ask again. Never delete, overwrite or reorganize work without approval. Do not repeat accepted routine A–E decisions. Ask only for genuine product, access, children’s-data, money, release, final art/voice or other consequential decisions.
 
 ## 6. Review and merge
@@ -128,6 +130,7 @@ Every final Cartilla reply and completion handback must begin with an actual mob
 Use only the owner's status labels: **DONE and live / DONE but not live / WAITING / NOT TESTED**. DONE and live requires verified published behavior; DONE but not live requires completed implementation and relevant proof; WAITING names the specific blocker; NOT TESTED means evidence is insufficient. Describe observed work underway in plain words without introducing another status label. Keep mixed subfeature conditions separate; never color a whole area green from one working feature.
 
 For each area show what exists, what is missing, what happens next, actual ownership if verified, dependencies and proof date. Show real screenshots, playable recordings or accessible previews for visual/interactive claims; a GitHub code link alone is insufficient. Distinguish candidate changes, integrated source, successful publication and verified live behavior. Never invent percentages, agents, deadlines or releases. Translate failures into their practical consequences.
+- **Mandatory Visual Screenshot Proof:** In addition to visual charts/flowcharts and timelines, every agent report must include real screenshots matching the task: a **Before (current-state) screenshot** for inspection or read-only checks, and **both Before and After screenshots** for any task that makes visual, UI, layout, or live-page changes.
 
 Required compact report: LA CARTILLA — PROJECT STATUS; OVERALL; VISUAL MAP; WHAT I CAN USE; WHAT IS READY BUT NOT LIVE; WHAT IS CURRENTLY HAPPENING (observed only); WHAT IS BLOCKED; NEXT THREE ACTIONS; MY DECISIONS; PROOF / LAST VERIFIED. Keep technical detail behind links or expandable evidence. Present the actual result in chat before asking approval; visible work needs visible proof and a simple Yes/No that states exactly what it authorizes.
 
