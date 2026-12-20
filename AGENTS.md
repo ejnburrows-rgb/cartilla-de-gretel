@@ -84,6 +84,7 @@ One active assignment = one bounded deliverable. Reuse original branches, PRs, s
 Continue the next independent eligible authorized task in the same available session when one step is held. Persist until authorized work is complete or an actual access, safety or owner-decision gate prevents it. Never stop merely because one deliverable is finished. For connection/access failure, try three distinct permitted methods before reporting the limitation. Never bypass access controls or invent background work. Save an exact checkpoint in #877 when a real limit prevents continuation.
 
 ## 5. Ask once for consequential actions
+- **Ask Once Up Front:** Ask for approval once up front when proposing a plan or when Emilio gives a prompt that entails merging—then execute straight through without stopping at every small step. Pause mid-flight only for big visual/design changes, spending/billing, Supabase/Stripe, or deleting unique approved assets.
 Before changing code, merging, publishing, spending, sending a message, signing up, sharing data or changing access, explain the concrete action in three short lines and wait for the owner's yes, unless that exact action is already authorized in chat. Existing authorization persists; do not ask again. Never delete, overwrite or reorganize work without approval. Do not repeat accepted routine A–E decisions. Ask only for genuine product, access, children’s-data, money, release, final art/voice or other consequential decisions.
 
 ## 6. Review and merge
