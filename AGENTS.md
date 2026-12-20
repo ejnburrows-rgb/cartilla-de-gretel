@@ -12,7 +12,8 @@ This is the **single universal rulebook** for all AI assistants and coding agent
 - **Merging and deploying are separate approvals.** Passing tests, code reviews, or visual preview approvals are **not** permission to merge or deploy.
 - **Production Deploy Gate:** **Never deploy to production unless Emilio explicitly says exact `"deploy it"`** for that specific release. Keep `vercel.json` `"git": { "deploymentEnabled": false }` unchanged.
 - **Protected Systems:** Never modify **Supabase**, authentication/RLS, billing, paid services, or real student data without explicit owner authorization. Demo/pilot builds must use non-real student data only.
-
+- **Ask Once Up Front:** Ask for approval once up front when proposing a plan or when Emilio gives a prompt that entails merging—then execute straight through without stopping at every small step. Pause mid-flight only for big visual/design changes, spending/billing, Supabase/Stripe, or deleting unique approved assets.
+  
 ## 3. Protected Product Fidelity (Permanent Locks)
 - **Authentic Sources Only:** Never invent artwork, voice clips, or curriculum content.
   - **Workbook & Flip Chart:** Both Student Workbook (24 lessons, pages 1–88; **pages 86–87 permanently `SOURCE_BLOCKED`**) and Teacher Flip Chart (62 sheets / 60 numbered) are required.
