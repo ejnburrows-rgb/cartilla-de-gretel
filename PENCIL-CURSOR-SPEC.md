@@ -54,9 +54,9 @@
 | :--- | :--- |
 | Photographic `74ccee59` head & seamless barrel tile assets | [ownerPencilPhotoAssets.ts](src/components/StudentBook/ownerPencilPhotoAssets.ts) |
 | Shared unclipped extended SVG renderer (`74ccee59` photo + seamless barrel + vector shadow) | [OwnerPhotoPencilSvg.tsx](src/components/StudentBook/OwnerPhotoPencilSvg.tsx) |
-| Single pointer-following & flight-choreography host (writing photo + Oct 11 `PencilShape` eraser) | [ContractPencilCursor.tsx](src/components/StudentBook/ContractPencilCursor.tsx) |
+| Single pointer-following & flight-choreography host (writing photo + `OwnerPhotoEraserSvg`) | [ContractPencilCursor.tsx](src/components/StudentBook/ContractPencilCursor.tsx) |
 | Legacy `?cursor=tip` pointer renderer | [PencilTipCursor.tsx](src/components/StudentBook/PencilTipCursor.tsx) |
-| Synchronized `butt`-capped reveal mask, Oct 11 `PencilShape` eraser & loop geometry | [WorkbookPencilMark.tsx](src/components/cartilla/WorkbookPencilMark.tsx) |
+| Synchronized `butt`-capped reveal mask, `OwnerPhotoEraserSvg` & loop geometry | [WorkbookPencilMark.tsx](src/components/cartilla/WorkbookPencilMark.tsx) |
 | Shared timing, easing & flight coordinates (`PENCIL_CONTRACT`) | [pencil-contract.ts](src/lib/pencil-contract.ts) |
 | Default cursor mode (`contract`) & head dimensions (`toolSize`) | [cursor-mode.ts](src/lib/cursor-mode.ts) |
 | Cursor layer styles & system pointer hiding rules | [workbook-pencil.css](src/styles/workbook-pencil.css) |
