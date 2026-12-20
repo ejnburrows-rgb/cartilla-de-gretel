@@ -1,4 +1,5 @@
 import { DemoStudentBanner } from "@/components/cartilla/DemoStudentBanner";
+import { DemoControlCenter } from "@/components/cartilla/DemoControlCenter";
 import { getDemoStudentSession } from "@/lib/demo-student-session";
 import { listSeedStudentAssignments } from "@/lib/seed-data";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -33,6 +34,14 @@ import { GardenScene } from "@/components/cartilla/GardenScene";
 import "@/styles/interactive-exercises.css";
 import "@/styles/gretel.css";
 
+function readInitialLessonTab(): "book" | "piano" | "review" {
+  if (typeof window === "undefined") return "book";
+  const modo = new URLSearchParams(window.location.search).get("modo");
+  if (modo === "piano") return "piano";
+  if (modo === "review" || modo === "repaso") return "review";
+  return "book";
+}
+
 export function Leccion() {
   const { lang } = useLanguage();
   const t = sCopy;
@@ -40,7 +49,7 @@ export function Leccion() {
   const navigate = useNavigate();
   const n = Number(nParam);
   const [showIntro, setShowIntro] = useState(false);
-  const [lessonTab, setLessonTab] = useState<"book" | "piano" | "review">("book");
+  const [lessonTab, setLessonTab] = useState<"book" | "piano" | "review">(readInitialLessonTab);
   const [reviewStarted, setReviewStarted] = useState(false);
   const [completionCinematic, setCompletionCinematic] = useState<GretelCinematicSpec | null>(null);
   useLessonProgress();
@@ -142,7 +151,7 @@ export function Leccion() {
 
   useEffect(() => { if (progressReady && !storedPianoBookmarkUnavailable) saveLearnerResume(n, initialPage, pages[initialPage]?.pageNumber, pages[initialPage]?.id); }, [scope, n, progressReady, initialPage, pages, storedPianoBookmarkUnavailable]);
   useEffect(() => {
-    setLessonTab("book");
+    setLessonTab(readInitialLessonTab());
     setReviewStarted(false);
   }, [n]);
   // Laptop full screen (owner decision 2026-10-12). Opening a lesson from the
@@ -249,14 +258,35 @@ export function Leccion() {
   return (
     <div className={`lc-lesson-shell lc-lesson-shell--fit ${n === 16 ? "lc-lesson-16" : ""} min-h-screen flex flex-col`}>
       <DemoStudentBanner />
-      <header className="lc-lesson-header">
+      <header className="lc-lesson-header flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/cartilla/lecciones"
           className="lc-lesson-header__back"
         >
           <ArrowLeft className="w-5 h-5" /> Mis lecciones
         </Link>
+        <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
+          <span>Ir a lección:</span>
+          <select
+            aria-label="Cambiar de lección"
+            value={String(n)}
+            onChange={(e) => {
+              const targetN = e.target.value;
+              if (targetN) {
+                navigate({ to: "/cartilla/leccion/$n", params: { n: targetN } });
+              }
+            }}
+            className="rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 shadow-2xs"
+          >
+            {CATALOG.map((item) => (
+              <option key={item.n} value={String(item.n)}>
+                Lección {item.n} — {item.title}
+              </option>
+            ))}
+          </select>
+        </label>
       </header>
+      <DemoControlCenter currentLesson={n} floating />
       {saveFailed && <p role="alert" className="mx-3 rounded-xl bg-amber-100 p-3 text-amber-950">No se pudo guardar tu trabajo. Mantén esta página abierta y libera espacio en este navegador antes de salir.</p>}
       <main className="lc-lesson-main flex-1 px-3 pb-6 max-w-7xl w-full mx-auto flex flex-col items-center">
         <div className="lc-lesson-main__intro w-full max-w-3xl text-left mb-4">
@@ -265,34 +295,41 @@ export function Leccion() {
           </div>
         </div>
 
-        {(PIANO_LESSONS.has(n) || reviewStarted) && (
-          <nav className="mb-4 flex w-full max-w-3xl gap-2" aria-label="Vista de la lección">
+        <nav className="mb-4 flex w-full max-w-3xl gap-2 flex-wrap" aria-label="Vista de la lección">
+          <button
+            type="button"
+            aria-pressed={lessonTab === "book"}
+            onClick={() => setLessonTab("book")}
+            className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition ${lessonTab === "book" ? "border-amber-700 bg-amber-50 text-amber-950 shadow-xs" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"}`}
+          >
+            Páginas del Cuaderno
+          </button>
+          {PIANO_LESSONS.has(n) ? (
             <button
-              type="button"
-              aria-pressed={lessonTab === "book"}
-              onClick={() => setLessonTab("book")}
-              className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold ${lessonTab === "book" ? "border-amber-700 bg-amber-50 text-amber-950" : "border-stone-300 bg-white text-stone-700"}`}
-            >
-              Vista Página Oficial
-            </button>
-            {PIANO_LESSONS.has(n) && <button
               type="button"
               aria-pressed={lessonTab === "piano"}
               onClick={() => setLessonTab("piano")}
-              className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold ${lessonTab === "piano" ? "border-amber-700 bg-amber-50 text-amber-950" : "border-stone-300 bg-white text-stone-700"}`}
+              className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition ${lessonTab === "piano" ? "border-amber-700 bg-amber-50 text-amber-950 shadow-xs" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"}`}
             >
               Cancionero / Piano
-            </button>}
-            {reviewStarted && <button
-              type="button"
-              aria-pressed={lessonTab === "review"}
-              onClick={() => setLessonTab("review")}
-              className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold ${lessonTab === "review" ? "border-amber-700 bg-amber-50 text-amber-950" : "border-stone-300 bg-white text-stone-700"}`}
+            </button>
+          ) : (
+            <a
+              href={`/cartilla/practica?modo=piano&lesson=${n}`}
+              className="min-h-11 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-bold text-stone-700 hover:bg-stone-50 text-center flex items-center justify-center"
             >
-              Repaso final
-            </button>}
-          </nav>
-        )}
+              Piano de la lección
+            </a>
+          )}
+          <button
+            type="button"
+            aria-pressed={lessonTab === "review"}
+            onClick={() => setLessonTab("review")}
+            className={`min-h-11 flex-1 rounded-xl border px-3 py-2 text-sm font-bold transition ${lessonTab === "review" ? "border-amber-700 bg-amber-50 text-amber-950 shadow-xs" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"}`}
+          >
+            Práctica y Actividades
+          </button>
+        </nav>
 
         {/* Native workbook pages remain in the canonical lesson order. */}
         <div className="w-full">
