@@ -65,11 +65,11 @@ it('obeys the current recorded-only policy and never substitutes TTS or silent.m
   expect(playPictureName(oso)).toBe('missing-recording');
   expect(FakeAudio.instances).toHaveLength(0); expect(speech.speak).not.toHaveBeenCalled();
 });
-it('supports missing-recording TTS only when the audio policy explicitly permits it; taps never queue speech', () => {
-  (AUDIO_POLICY as { allowTts: boolean }).allowTts = true; // Future approved-policy fixture, not production configuration.
-  expect(playPictureName(oso)).toBe('tts'); expect(playPictureName(olla)).toBe('tts');
-  expect(speech.cancel).toHaveBeenCalled();
-  expect(speech.speak.mock.calls.map(([utterance]) => utterance.text.toLowerCase())).toEqual(['oso', 'olla']);
+it('stays silent on missing recordings even if allowTts is toggled in a fixture; never calls speechSynthesis', () => {
+  (AUDIO_POLICY as { allowTts: boolean }).allowTts = true;
+  expect(playPictureName(oso)).toBe('missing-recording'); expect(playPictureName(olla)).toBe('missing-recording');
+  expect(speech.cancel).not.toHaveBeenCalled();
+  expect(speech.speak).not.toHaveBeenCalled();
 });
 it('Gretel interrupts a recording and a picture invalidates delayed Gretel speech', async () => {
   setGretelVoiceProviderConfig({

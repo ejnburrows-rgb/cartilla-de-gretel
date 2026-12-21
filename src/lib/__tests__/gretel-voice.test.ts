@@ -190,7 +190,7 @@ describe("reduced-motion policy (presence CSS companion)", () => {
 });
 
 describe("fallback and error behavior", () => {
-  it("handles native speech API throw gracefully", async () => {
+  it("stays silent and never calls speechSynthesis even if browser-tts is configured", async () => {
     const { speakAsGretel, setGretelVoiceProviderConfig, resetGretelVoiceProviderConfig, setGretelVoiceMuted } =
       await import("../gretel-voice");
     resetGretelVoiceProviderConfig();
@@ -235,7 +235,7 @@ describe("fallback and error behavior", () => {
 
     await expect(speakAsGretel("Native error", { onEnd })).resolves.toBeUndefined();
 
-    expect(window.speechSynthesis.speak).toHaveBeenCalled();
+    expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
     expect(onEnd).toHaveBeenCalled();
     expect(stopListener).toHaveBeenCalled();
 

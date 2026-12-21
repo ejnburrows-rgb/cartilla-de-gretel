@@ -2,7 +2,6 @@ import { isGretelVoiceMuted } from "./gretel-voice";
 import { AUDIO_POLICY } from '@/content/audio-manifest';
 import { approvedPictureRecording, resolvePictureName, type VerifiedPictureName } from './picture-vocabulary';
 import { audioEngine } from './audio-engine';
-import { getVoice } from './speak';
 import { claimSpeech, registerSpeechCleanup, releaseSpeech, speechIsCurrent, stopSpeech } from './speech-playback';
 
 export type PictureAudioStatus = 'recorded' | 'tts' | 'missing-recording' | 'muted' | 'unverified' | 'failed' | 'stopped';
@@ -35,19 +34,6 @@ export function playPictureName(entry: VerifiedPictureName): PictureAudioStatus 
       audio.onerror = () => { if (!speechIsCurrent(token)) return; finish(); releaseSpeech(token); status('failed'); };
       void audio.play().catch((err: any) => { if (!speechIsCurrent(token)) return; if (err?.name === 'AbortError') { releaseSpeech(token); return; } finish(); releaseSpeech(token); status('failed'); });
       return status('recorded');
-    } catch { releaseSpeech(token); return status('failed'); }
-  }
-  // Explicitly obey the active policy. No recording is silently substituted.
-  if (AUDIO_POLICY.allowTts && 'speechSynthesis' in window) {
-    try {
-      const utterance = new SpeechSynthesisUtterance(entry.name);
-      const voice = getVoice();
-      if (voice) utterance.voice = voice;
-      utterance.lang = voice?.lang ?? 'es-MX'; utterance.rate = .94; utterance.pitch = 1; utterance.volume = audioEngine.getVolume();
-      utterance.onend = utterance.onerror = () => releaseSpeech(token);
-      registerSpeechCleanup(token, () => { utterance.onend = null; utterance.onerror = null; });
-      window.speechSynthesis.speak(utterance);
-      return status('tts');
     } catch { releaseSpeech(token); return status('failed'); }
   }
   releaseSpeech(token);
