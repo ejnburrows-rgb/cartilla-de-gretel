@@ -1,8 +1,8 @@
 import { claimSpeech, registerSpeechCleanup, releaseSpeech, speechIsCurrent, stopSpeech } from "./speech-playback";
 
 /**
- * Gretel voice — neutral, child-friendly Spanish browser TTS with pluggable provider architecture.
- * Web Speech API only by default: free/offline when the device exposes a local voice.
+ * Gretel voice — authentic recorded-audio only with pluggable provider architecture.
+ * Browser/device TTS is permanently removed; missing recordings stay silent.
  */
 export type GretelVoiceHandlers = { onStart?: () => void; onEnd?: () => void };
 
@@ -35,8 +35,6 @@ const DEFAULT_PROVIDER_CONFIG: GretelVoiceProviderConfig = {
 };
 
 let activeProviderConfig: GretelVoiceProviderConfig = { ...DEFAULT_PROVIDER_CONFIG };
-let cachedVoice: SpeechSynthesisVoice | null = null;
-let voicesReady: Promise<void> | null = null;
 let lastSpokenVoiceName = "none";
 let mutedMemory = false;
 
@@ -46,12 +44,10 @@ export function getGretelVoiceProviderConfig(): GretelVoiceProviderConfig {
 
 export function setGretelVoiceProviderConfig(config: GretelVoiceProviderConfig): void {
   activeProviderConfig = { ...config };
-  cachedVoice = null;
 }
 
 export function resetGretelVoiceProviderConfig(): void {
   activeProviderConfig = { ...DEFAULT_PROVIDER_CONFIG };
-  cachedVoice = null;
 }
 
 export function scoreVoice(voice: SpeechSynthesisVoice): number {
@@ -75,43 +71,11 @@ export function scoreVoice(voice: SpeechSynthesisVoice): number {
 }
 
 export function pickVoice(): SpeechSynthesisVoice | null {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-  const ranked = window.speechSynthesis.getVoices()
-    .map((voice) => ({ voice, score: scoreVoice(voice) }))
-    .filter((item) => item.score >= 0)
-    .sort((a, b) => b.score - a.score);
-  return ranked[0]?.voice ?? null;
+  return null;
 }
 
 export function getAvailableGretelVoices(): SpeechSynthesisVoice[] {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return [];
-  return window.speechSynthesis.getVoices()
-    .map((voice) => ({ voice, score: scoreVoice(voice) }))
-    .filter((item) => item.score >= 0)
-    .sort((a, b) => b.score - a.score)
-    .map((item) => item.voice);
-}
-
-function ensureVoices(): Promise<void> {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return Promise.resolve();
-  if (voicesReady) return voicesReady;
-  voicesReady = new Promise((resolve) => {
-    const tryPick = () => {
-      cachedVoice = pickVoice();
-      if (cachedVoice) resolve();
-    };
-    tryPick();
-    if (cachedVoice) return;
-    const synth = window.speechSynthesis;
-    const once = () => {
-      tryPick();
-      synth.removeEventListener("voiceschanged", once);
-      resolve();
-    };
-    synth.addEventListener("voiceschanged", once);
-    setTimeout(resolve, 1200);
-  });
-  return voicesReady;
+  return [];
 }
 
 export function isGretelVoiceMuted(): boolean {
@@ -153,7 +117,7 @@ export async function speakAsGretel(text: string, handlers: GretelVoiceHandlers 
     return;
   }
 
-  if (activeProviderConfig.type !== "browser-tts") {
+  if (activeProviderConfig.type === "recorded-audio" || activeProviderConfig.type === "custom" || activeProviderConfig.speakFn) {
     if (activeProviderConfig.speakFn) {
       const token = claimSpeech("gretel");
       let started = false;
@@ -183,71 +147,14 @@ export async function speakAsGretel(text: string, handlers: GretelVoiceHandlers 
       }
       return;
     }
-    // Per authentic audio policy: unrecorded audio lines remain completely silent.
-    // When provider is recorded-audio or custom and no recording/speakFn is available,
-    // NEVER fall through to browser-tts or device speech synthesis.
-    handlers.onEnd?.();
-    return;
   }
 
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-    handlers.onEnd?.();
-    return;
-  }
-
-  const token = claimSpeech("gretel");
-  await ensureVoices();
-  if (!speechIsCurrent(token) || isGretelVoiceMuted()) {
-    handlers.onEnd?.();
-    return;
-  }
-
-  return new Promise((resolve) => {
-    try {
-      const synth = window.speechSynthesis;
-      const utterance = new SpeechSynthesisUtterance(text.trim());
-      const voice = cachedVoice ?? pickVoice();
-      cachedVoice = voice;
-      if (voice) {
-        utterance.voice = voice;
-        utterance.lang = voice.lang || "es-MX";
-        lastSpokenVoiceName = `${voice.name} (${voice.lang})`;
-      } else {
-        utterance.lang = "es-MX";
-        lastSpokenVoiceName = "es-MX lang-hint (no voice object)";
-      }
-
-      utterance.pitch = activeProviderConfig.pitch ?? 1.1;
-      utterance.rate = activeProviderConfig.rate ?? 0.94;
-      utterance.volume = 1;
-
-      utterance.onstart = () => {
-        if (!speechIsCurrent(token)) return;
-        window.dispatchEvent(new CustomEvent("gretel:speak_start"));
-        handlers.onStart?.();
-      };
-
-      let finished = false;
-      const finish = () => {
-        if (finished) return;
-        finished = true;
-        releaseSpeech(token);
-        window.dispatchEvent(new CustomEvent("gretel:speak_stop"));
-        handlers.onEnd?.();
-        resolve();
-      };
-
-      utterance.onend = finish;
-      utterance.onerror = finish;
-      registerSpeechCleanup(token, finish);
-      synth.speak(utterance);
-    } catch {
-      releaseSpeech(token);
-      window.dispatchEvent(new CustomEvent("gretel:speak_stop"));
-      handlers.onEnd?.();
-      resolve();
-    }
-  });
+  // Per authentic audio policy: unrecorded lines and legacy browser-tts configs
+  // remain completely silent (zero device/robot speech synthesis).
+  stopSpeech();
+  lastSpokenVoiceName = "none";
+  if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("gretel:speak_stop"));
+  handlers.onEnd?.();
 }
 
 export const speak = speakAsGretel;

@@ -2,14 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, act, waitFor, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { Practica } from "../src/routes/cartilla/-practica-view";
-import * as SpeakMod from "../src/lib/speak";
 import { LanguageProvider } from "../src/context/LanguageContext";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RouterProvider, createRouter, createRootRoute, createRoute, createMemoryHistory, Outlet } from '@tanstack/react-router';
-
-vi.mock("../src/lib/speak", () => ({
-  speak: vi.fn(),
-}));
 
 const PracticaComponent = Practica;
 
@@ -21,6 +16,7 @@ describe("Practica route", () => {
     window.history.replaceState({}, "", "/");
     vi.useFakeTimers();
     vi.clearAllMocks();
+    Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: { speak: vi.fn(), cancel: vi.fn(), getVoices: () => [] } });
     queryClient = new QueryClient({
         defaultOptions: {
             queries: {
@@ -71,7 +67,7 @@ describe("Practica route", () => {
     expect(screen.getAllByRole("button").filter((button) => /^[a-záéíóú]+$/i.test(button.textContent ?? "")).length).toBeGreaterThan(0);
     fireEvent.click(screen.getAllByRole("button").find((button) => /^[a-záéíóú]+$/i.test(button.textContent ?? ""))!);
     act(() => { vi.advanceTimersByTime(800); });
-    expect(SpeakMod.speak).not.toHaveBeenCalled();
+    expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
     
     vi.clearAllTimers();
     vi.useRealTimers();
@@ -91,7 +87,7 @@ describe("Practica route", () => {
     fireEvent.click(screen.getByRole("button", { name: syllable, exact: true }));
     expect(screen.getByText(/✓ 1/)).toBeVisible();
     expect(screen.getByText(/✗ 0/)).toBeVisible();
-    expect(SpeakMod.speak).not.toHaveBeenCalled();
+    expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
 
     vi.clearAllTimers();
     vi.useRealTimers();
@@ -102,7 +98,7 @@ describe("Practica route", () => {
     renderComponent();
     expect(screen.getByRole("heading", { name: "Cancionero / Piano" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Lección 7:/ })).toHaveAttribute("href", "/cartilla/practica?modo=piano&lesson=7");
-    expect(SpeakMod.speak).not.toHaveBeenCalled();
+    expect(window.speechSynthesis.speak).not.toHaveBeenCalled();
   });
 
   it("calculates time remaining accurately even if timer is delayed", async () => {
