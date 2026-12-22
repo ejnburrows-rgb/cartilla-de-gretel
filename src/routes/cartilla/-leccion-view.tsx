@@ -356,6 +356,7 @@ export function Leccion() {
                 onPageChange={handlePageChange}
                 onFinish={goNext}
                 lessonNumber={n}
+                gated={false}
                 autoTurn
                 swipe
               />

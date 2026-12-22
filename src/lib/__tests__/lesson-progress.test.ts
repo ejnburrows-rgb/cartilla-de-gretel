@@ -25,22 +25,15 @@ describe("lesson-progress", () => {
     expect(isLessonCompleted(3)).toBe(true);
   });
 
-  describe("isLessonUnlocked — sequential unlock", () => {
+  describe("isLessonUnlocked — free switching", () => {
     it("always unlocks lesson 1", () => {
       expect(isLessonUnlocked(1)).toBe(true);
     });
 
-    it("locks lesson N until N-1 is completed", () => {
-      expect(isLessonUnlocked(2)).toBe(false);
-      markLessonCompleted(1);
+    it("unlocks every lesson without completion", () => {
       expect(isLessonUnlocked(2)).toBe(true);
-    });
-
-    it("does not unlock N from a non-adjacent completion", () => {
-      markLessonCompleted(1); // unlocks 2, not 5
-      expect(isLessonUnlocked(5)).toBe(false);
-      markLessonCompleted(4);
       expect(isLessonUnlocked(5)).toBe(true);
+      expect(isLessonUnlocked(24)).toBe(true);
     });
   });
 
@@ -60,7 +53,7 @@ describe("lesson-progress", () => {
     markLessonCompleted(2);
     resetProgress();
     expect(isLessonCompleted(1)).toBe(false);
-    expect(isLessonUnlocked(2)).toBe(false);
+    expect(isLessonUnlocked(2)).toBe(true);
   });
 
   describe("page activity completion with malformed data", () => {

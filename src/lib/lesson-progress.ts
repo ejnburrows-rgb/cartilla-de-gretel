@@ -53,17 +53,10 @@ export function setDemoSkipEnabled(enabled: boolean) {
   }
 }
 
-/** Open access exposes every lesson; otherwise preserve the sequential rule. */
-export function isLessonUnlocked(n: number): boolean {
-  if (
-    import.meta.env.VITE_CRM_REVIEW === "true" &&
-    import.meta.env.MODE !== "test"
-  ) {
-    return true;
-  }
-  if (isDemoSkipEnabled()) return true;
-  if (n <= 1) return true;
-  return read().has(n - 1);
+/** Every lesson is unlocked: free switching, no completion gate. */
+export function isLessonUnlocked(_n: number): boolean {
+  // Owner order Dec 22, 2026: free page/lesson switching, no completion gate.
+  return true;
 }
 
 export function hydrateLessonProgress(completedLessons: number[]) {

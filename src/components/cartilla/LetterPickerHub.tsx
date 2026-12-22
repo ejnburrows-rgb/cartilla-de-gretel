@@ -53,17 +53,9 @@ export function cartillaLetters(): LetterPickerLetter[] {
   }));
 }
 
-/**
- * Default unlock rule: the first letter is always unlocked (Mm); each next
- * letter unlocks when the previous letter's lesson is completed.
- *
- * The picker deliberately does NOT inherit the workspace-wide open-access
- * flag from lesson-progress: the owner locked this entrance screen to
- * "Mm first, other letters visible but locked". Hosts that need open access
- * can pass every letter id in `unlockedLetters`.
- */
-export function isLetterUnlockedAt(index: number, isPreviousCompleted: boolean): boolean {
-  return index === 0 || isPreviousCompleted;
+/** Owner order Dec 22, 2026: every letter unlocked, free switching. Hosts may still pass an explicit `unlockedLetters` set. */
+export function isLetterUnlockedAt(_index: number, _isPreviousCompleted: boolean): boolean {
+  return true;
 }
 
 export function LetterPickerHub({
@@ -72,7 +64,7 @@ export function LetterPickerHub({
   activity,
   onPickLetter,
   title = "Elige una letra",
-  subtitle = "Completa una letra para desbloquear la siguiente.",
+  subtitle = "Elige cualquier letra para empezar.",
 }: LetterPickerHubProps) {
   const { isCompleted } = useLessonProgress();
   const navigate = useNavigate();

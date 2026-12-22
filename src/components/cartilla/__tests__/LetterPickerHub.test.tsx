@@ -62,22 +62,13 @@ describe("LetterPickerHub — shared letter entrance", () => {
     ]);
   });
 
-  it("fresh learner: only Mm is unlocked; the other letters stay visible but locked", () => {
-    render(<LetterPickerHub onPickLetter={() => {}} />);
-    expect(TILE("m").disabled).toBe(false);
-    expect(TILE("p").disabled).toBe(true);
-    expect(TILE("s").disabled).toBe(true);
-    expect(TILE("z").disabled).toBe(true);
-    // Locked letters remain visible with a lock marker, not hidden.
-    expect(document.querySelectorAll(".lc-letras__tile.is-locked")).toHaveLength(17);
-  });
-
-  it("completing the previous letter's lesson unlocks the next letter", () => {
-    markLessonCompleted(7); // Mm lesson done → Pp unlocks
+  it("fresh learner: every letter is unlocked for free switching", () => {
     render(<LetterPickerHub onPickLetter={() => {}} />);
     expect(TILE("m").disabled).toBe(false);
     expect(TILE("p").disabled).toBe(false);
-    expect(TILE("s").disabled).toBe(true);
+    expect(TILE("s").disabled).toBe(false);
+    expect(TILE("z").disabled).toBe(false);
+    expect(document.querySelectorAll(".lc-letras__tile.is-locked")).toHaveLength(0);
   });
 
   it("reports the picked letter to the host activity", () => {
