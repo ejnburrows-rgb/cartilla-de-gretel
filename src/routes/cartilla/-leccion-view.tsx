@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@/lib/useServerFn";
 import { ArrowLeft } from "lucide-react";
 import { CATALOG, TOTAL_LESSONS, type CatalogEntry } from "@/lib/lesson-catalog";
-import { useLessonProgress, isLessonUnlocked, markLessonCompleted } from "@/lib/lesson-progress";
+import { useLessonProgress, isLessonCompleted, isLessonUnlocked, markLessonCompleted } from "@/lib/lesson-progress";
 import { recordEvent, useStudentSession } from "@/lib/student-session";
 import { listMyAssignments } from "@/lib/assignments.functions";
 import { getMyProgress, saveLastPage } from "@/lib/student.functions";
@@ -233,8 +233,9 @@ export function Leccion() {
   const reviewLetter = entry.kind === "consonant" ? entry.letter : entry.kind === "vowel" ? entry.vowel : "";
 
   const advanceAfterCompletion = () => {
+    const bookFinished = completionCinematic?.kind === "final";
     setCompletionCinematic(null);
-    if (isLast) navigate({ to: "/cartilla/lecciones" });
+    if (isLast || bookFinished) navigate({ to: "/cartilla/lecciones" });
     else navigate({ to: "/cartilla/leccion/$n", params: { n: String(n + 1) } });
   };
 
@@ -244,10 +245,11 @@ export function Leccion() {
       setLessonTab("review");
       return;
     }
+    // Read the saved progress before this lesson joins it.
+    const cinematic = getCompletionCinematic(n, isLessonCompleted);
     markLessonCompleted(n);
     recordEvent({ lessonId: String(n), kind: "lesson_completed" });
     gretelEvent("lesson:complete");
-    const cinematic = getCompletionCinematic(n);
     if (cinematic) {
       setCompletionCinematic(cinematic);
       return;
