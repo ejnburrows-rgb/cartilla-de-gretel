@@ -3,14 +3,14 @@
 //   MODE=before|after-default|after-gated BASE=http://127.0.0.1:5172 node docs/proofs/fix-open-browsing-20261223/verify-open-browsing.mjs
 import fs from "node:fs";
 import path from "node:path";
+import assert from "node:assert/strict";
 import { launch, newPage } from "../../review-2026-12-23/scripts/lib.mjs";
 
 const mode = process.env.MODE;
 const base = process.env.BASE || "http://127.0.0.1:5172";
-const out = path.resolve("docs/proofs/fix-open-browsing-20261223");
-const videoTmp = "/tmp/cartilla-workers/w2-videos";
+const out = path.resolve(process.env.PROOF_DIR || "work/open-browsing-replay");
 fs.mkdirSync(out, { recursive: true });
-fs.mkdirSync(videoTmp, { recursive: true });
+const videoTmp = fs.mkdtempSync(path.join(out, "video-"));
 
 if (!["before", "after-default", "after-gated"].includes(mode || "")) {
   throw new Error("MODE must be before, after-default, or after-gated");
@@ -32,6 +32,12 @@ const credited = (p) =>
       Object.entries(localStorage).filter(([k]) =>
         k.startsWith("cartilla.lesson-progress.v1"),
       ),
+    ),
+  );
+const bookmarks = (p) =>
+  p.evaluate(() =>
+    Object.fromEntries(
+      Object.entries(localStorage).filter(([key]) => key.startsWith("cartilla.learner-resume.v1")),
     ),
   );
 const circledCount = (p) =>
@@ -139,6 +145,7 @@ try {
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(out, `${prefix}-l1-${size}.png`) });
 
+    const resumeBefore = await bookmarks(page);
     await page.goto(`${base}/cartilla/leccion/21`, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(3500);
     const lesson21Path = new URL(page.url()).pathname;
@@ -160,6 +167,7 @@ try {
       lessonJumperVisible,
       lesson21: lesson21Page ? `opens on page ${lesson21Page}` : `redirected to ${lesson21Path}`,
       sessionPreserved,
+      bookmarkPreserved: JSON.stringify(resumeBefore) === JSON.stringify(await bookmarks(page)),
     });
     await saveVideo(page, `${prefix}-${size}`);
   }
@@ -351,3 +359,52 @@ try {
 }
 
 fs.writeFileSync(path.join(out, `replay-${mode}.json`), JSON.stringify(rows, null, 2));
+assert.equal(rows.length, { before: 2, "after-default": 10, "after-gated": 4 }[mode]);
+for (const row of rows) {
+  if (mode === "before") {
+    assert.equal(row.page1Arrow, "1 -> 2");
+    assert.equal(row.lesson21, "opens on page 75");
+    continue;
+  }
+  switch (row.case) {
+    case "signed-in student":
+      assert.equal(row.page1Arrow, "1: arrow locked");
+      assert.equal(row.lesson21, "redirected to /cartilla/lecciones");
+      assert.equal(row.demoButtonVisible, false);
+      assert.equal(row.lessonJumperVisible, false);
+      assert.equal(row.sessionPreserved, true);
+      assert.equal(row.bookmarkPreserved, true);
+      break;
+    case "demo visitor L21":
+      assert.equal(row.toPage76, "75 -> 76");
+      assert.equal(row.toPage77, "76 -> 77");
+      assert.equal(row.backTo76, "77 -> 76");
+      assert.equal(row.wordsAfterBack, 1);
+      assert.equal(row.afterRefresh, "page 76, 1 words circled");
+      assert.deepEqual(row.creditBefore, {});
+      assert.deepEqual(row.creditAfterTerminar, {});
+      assert.equal(row.urlAfter, "/cartilla/leccion/22");
+      assert.deepEqual(row.instructionRecordingsRequested, []);
+      break;
+    case "demo visitor L24 zero pages":
+      assert.deepEqual(row.credit, {});
+      assert.equal(row.url, "/cartilla/lecciones");
+      break;
+    case "demo visitor Rotafolio":
+      assert.equal(row.flipchartUrl, "/cartilla/teacher/flipchart?lesson=21");
+      assert.equal(row.presentarUrl, "/cartilla/presentar/21");
+      break;
+    case "explicit demo student":
+      assert.equal(row.toPage76, "75 -> 76");
+      assert.match(row.bannerText, /Alumno de demostración/);
+      assert.equal(row.realSessionStillIntact, true);
+      break;
+    case "unsigned visitor (VITE_CRM_REVIEW=false)":
+      assert.equal(row.page1Arrow, "1 -> 2");
+      assert.equal(row.lesson21, "opens on page 75");
+      break;
+    default:
+      assert.fail(`Unexpected browser scenario: ${row.case}`);
+  }
+}
+console.log(`Verified ${rows.length} browser scenarios for ${mode}.`);
