@@ -71,9 +71,11 @@ function useSafeRouter() {
 export function DemoControlCenter({
   currentLesson,
   floating = false,
+  placement = "overlay",
 }: {
   currentLesson?: number;
   floating?: boolean;
+  placement?: "overlay" | "docked";
 } = {}) {
   if (typeof process !== "undefined" && process.env.NODE_ENV === "test") {
     return null;
@@ -81,6 +83,8 @@ export function DemoControlCenter({
   const { navigate, location } = useSafeRouter();
   const [expanded, setExpanded] = useState(false);
   const [floatingOpen, setFloatingOpen] = useState(false);
+  const isCollapsible = floating || placement === "docked";
+  const isDocked = placement === "docked";
   const [, setTick] = useState(0);
   const [newStudentName, setNewStudentName] = useState("");
   const [newTeacherName, setNewTeacherName] = useState("");
@@ -234,7 +238,28 @@ export function DemoControlCenter({
     }
   };
 
-  if (floating && !floatingOpen) {
+  if (isCollapsible && !floatingOpen) {
+    if (isDocked) {
+      return (
+        <div
+          className="no-print relative z-20 flex shrink-0 items-center justify-between gap-2 border-b border-amber-200/80 bg-amber-50/90 px-3 py-1"
+          data-demo-placement="docked"
+          data-demo-collapsed="true"
+        >
+          <span className="truncate text-[11px] font-bold text-amber-950/80">
+            Modo demo · fuera de la lámina
+          </span>
+          <button
+            type="button"
+            onClick={() => setFloatingOpen(true)}
+            aria-label="Abrir Panel de Control de Demostración"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-amber-300/90 bg-amber-950 px-3 py-1 text-[11px] font-extrabold text-amber-50 shadow-xs transition hover:bg-amber-900"
+          >
+            <FastForward size={12} /> Demo · L{activeLessonNum}
+          </button>
+        </div>
+      );
+    }
     return (
       <div className="no-print fixed bottom-2.5 left-2.5 z-50">
         <button
@@ -252,12 +277,15 @@ export function DemoControlCenter({
   return (
     <section
       className={
-        floating
-          ? // Above the lesson's round page arrows (z 50) and header (z 60). At the same
-            // level the arrows covered "Cerrar" on phones and turned the page instead.
-            "no-print fixed inset-x-3 bottom-3 z-[70] mx-auto max-h-[82dvh] w-auto max-w-[1120px] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-[#fffdf7] px-4 py-3 shadow-2xl"
-          : "no-print mx-auto mb-4 w-full max-w-[1160px] rounded-2xl border-2 border-amber-300/90 bg-gradient-to-r from-amber-50 via-[#fffdf7] to-amber-50/80 px-4 py-3 shadow-sm"
+        isDocked
+          ? "no-print relative z-20 shrink-0 max-h-[34dvh] w-full overflow-y-auto border-b-2 border-amber-400 bg-[#fffdf7] px-4 py-2.5 shadow-sm"
+          : floating
+            ? // Above the lesson's round page arrows (z 50) and header (z 60). At the same
+              // level the arrows covered "Cerrar" on phones and turned the page instead.
+              "no-print fixed inset-x-3 bottom-3 z-[70] mx-auto max-h-[82dvh] w-auto max-w-[1120px] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-[#fffdf7] px-4 py-3 shadow-2xl"
+            : "no-print mx-auto mb-4 w-full max-w-[1160px] rounded-2xl border-2 border-amber-300/90 bg-gradient-to-r from-amber-50 via-[#fffdf7] to-amber-50/80 px-4 py-3 shadow-sm"
       }
+      data-demo-placement={placement}
       aria-label="Panel de Control de Demostración"
     >
       {/* Top compact bar */}
@@ -357,7 +385,7 @@ export function DemoControlCenter({
             {expanded ? "Ocultar Gestor" : "Gestionar Alumnos y Maestros"}
             {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
-          {floating && (
+          {isCollapsible && (
             <button
               type="button"
               onClick={() => setFloatingOpen(false)}
