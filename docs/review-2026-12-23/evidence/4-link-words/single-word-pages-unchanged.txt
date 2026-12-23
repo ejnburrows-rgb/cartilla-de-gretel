@@ -1,0 +1,14 @@
+page 21 at 390: 0 of 3949920 colour values differ
+page 21 at 1366: 0 of 3147264 colour values differ
+page 25 at 390: 0 of 3949920 colour values differ
+page 25 at 1366: 0 of 3147264 colour values differ
+page 41 at 390: 0 of 3949920 colour values differ
+page 41 at 1366: 0 of 3147264 colour values differ
+page 49 at 390: 0 of 3949920 colour values differ
+page 49 at 1366: 0 of 3147264 colour values differ
+page 61 at 390: 0 of 3949920 colour values differ
+page 61 at 1366: 0 of 3147264 colour values differ
+page 73 at 390: 0 of 3949920 colour values differ
+page 73 at 1366: 0 of 3147264 colour values differ
+page 57 at 390: 0 of 3949920 colour values differ
+page 57 at 1366: 0 of 3147264 colour values differ

@@ -698,7 +698,18 @@ export function DirectPencilConnector({
         {/* SVG Direct Pencil Lines Layer */}
         <svg className="am-direct-pencil__svg-layer" aria-hidden="true">
           <defs>
-            <filter id={shadowUid} x="-20%" y="-20%" width="140%" height="140%">
+            {/* The area is measured on the whole board, not on each line. A perfectly
+             * straight line has a box with no height or no width, and the default
+             * box-based area then makes the browser skip the line entirely. The wide
+             * margin keeps a line visible while it is dragged outside the board. */}
+            <filter
+              id={shadowUid}
+              filterUnits="userSpaceOnUse"
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
+            >
               <feDropShadow dx="1" dy="2" stdDeviation="1.5" floodColor="#0f766e" floodOpacity="0.25" />
             </filter>
             <linearGradient id={`${shadowUid}-grad`} x1="0%" y1="0%" x2="100%" y2="100%">

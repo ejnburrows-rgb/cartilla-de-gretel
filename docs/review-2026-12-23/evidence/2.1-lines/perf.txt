@@ -1,0 +1,7 @@
+Drawing on page 8 with 4 lines already on the board, processor slowed 4x, two rounds each.
+                 median ms/frame   95th percentile
+390  before       16.7 / 16.7       33.4 / 33.3
+390  after        16.7 / 16.7       33.3 / 33.3
+1366 before       16.7 / 16.7       16.7 / 16.7
+1366 after        16.7 / 16.7       16.8 / 16.7
+No measurable slowdown.

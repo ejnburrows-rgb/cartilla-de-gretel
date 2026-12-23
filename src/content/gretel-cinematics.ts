@@ -110,9 +110,22 @@ export function getCinematicById(id: string): GretelCinematic | null {
   return GRETEL_CINEMATICS.find((item) => item.id === id) ?? null;
 }
 
-export function getCompletionCinematic(lesson: number): GretelCinematic | null {
-  if (lesson === 24) {
+/**
+ * Scene to show when a lesson is finished. The final celebration belongs to the
+ * whole book, not to Lesson 24: it opens only when this lesson completes all 24,
+ * in whatever order the child did them.
+ * `wasDone` answers for the moment before this lesson is marked as finished.
+ */
+export function getCompletionCinematic(
+  lesson: number,
+  wasDone: (lesson: number) => boolean,
+): GretelCinematic | null {
+  const lastLesson = CATALOG.length;
+  const bookFinished = CATALOG.every((entry) => entry.n === lesson || wasDone(entry.n));
+  if (bookFinished && (lesson === lastLesson || !wasDone(lesson))) {
     return GRETEL_CINEMATICS.find((item) => item.id === "cartilla-final") ?? null;
   }
+  // The Lesson 24 milestone text says all 24 are finished, so it never opens early.
+  if (lesson === lastLesson) return null;
   return GRETEL_CINEMATICS.find((item) => item.kind === "milestone" && item.lesson === lesson) ?? null;
 }

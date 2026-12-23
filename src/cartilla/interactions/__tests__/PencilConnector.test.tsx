@@ -75,6 +75,29 @@ describe("Approved wooden pencil connector — line and pair matching", () => {
     expect(container.querySelector(".am-direct-pencil__line-group")).toBeNull();
   });
 
+  it("measures the line shadow on the board, so straight lines are not skipped by the browser", async () => {
+    const { container } = render(
+      <DirectPencilConnector
+        pageKey="p17-straight-lines"
+        targets={p17Targets}
+        mode="mark"
+        centerLabel="Uu"
+        lessonId="6"
+        reducedMotion
+      />,
+    );
+
+    // "uno" sits exactly above the vowel: its line has no width.
+    fireEvent.click(screen.getByRole("button", { name: "uno" }));
+    await flushAnim(300);
+
+    const line = container.querySelector(".am-direct-pencil__line-group line");
+    const filterId = line?.getAttribute("filter")?.match(/^url\(#(.+)\)$/)?.[1];
+    expect(filterId).toBeTruthy();
+    const filter = [...container.querySelectorAll("filter")].find((f) => f.id === filterId);
+    expect(filter?.getAttribute("filterUnits")).toBe("userSpaceOnUse");
+  });
+
   it("tapping correct target (uniforme) connects line and plays correct chord", async () => {
     render(
       <DirectPencilConnector

@@ -1,0 +1,53 @@
+Existing browser checks that touch the same screens (learner-persistence, single-workbook-pencil, workbook-final-regression, book-pages7-8)
+
+THIS BRANCH: 13 passed, 10 failed
+  ✓   1 [chromium] › tests/e2e/book-pages7-8.spec.ts:7:1 › page7 renders the full 16-picture page together without splitting into two sections
+  ✓   2 [chromium] › tests/e2e/book-pages7-8.spec.ts:18:1 › page8 wider workbook preserves8targets, example and held draw, not two clicks
+  ✓   3 [chromium] › tests/e2e/book-pages7-8.spec.ts:33:1 › page8 release outside cancels, hovering cannot restart, keyboard remains usable
+  ✓   4 [chromium] › tests/e2e/book-pages7-8.spec.ts:42:1 › page8 touch release reaches original target in phone layout
+  ✘   5 [chromium] › tests/e2e/learner-persistence.spec.ts:33:1 › lesson 3 resumes A on page 2, B on page 1, refresh and anonymous stay separate
+  ✓   6 [chromium] › tests/e2e/learner-persistence.spec.ts:86:1 › phone book saves 85→88 and restores after reload, return, A→B→A and anonymous switching
+  ✓   7 [chromium] › tests/e2e/learner-persistence.spec.ts:128:3 › desktop book is one native page, keeps 85→88 gap, keyboard, buttons and restore (reduced motion false)
+  ✓   8 [chromium] › tests/e2e/learner-persistence.spec.ts:128:3 › desktop book is one native page, keeps 85→88 gap, keyboard, buttons and restore (reduced motion true)
+  ✘   9 [chromium] › tests/e2e/learner-persistence.spec.ts:152:1 › handwriting completion tracks remaining ink, interrupted reload and independent learners
+  ✓  10 [chromium] › tests/e2e/single-workbook-pencil.spec.ts:62:3 › phone › real Lesson 2 page 4 X has one pencil across both strokes
+  ✓  11 [chromium] › tests/e2e/single-workbook-pencil.spec.ts:62:3 › desktop › real Lesson 2 page 4 X has one pencil across both strokes
+  ✘  12 [chromium] › tests/e2e/workbook-final-regression.spec.ts:48:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 1. Real Workbook Mark & Pencil Retry Mechanics › Page 1: Correct selection draws green mark and emits success; wrong selection triggers Pencil Retry and Gretel cue
+  ✘  13 [chromium] › tests/e2e/workbook-final-regression.spec.ts:84:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 1. Real Workbook Mark & Pencil Retry Mechanics › Pencil Line matching (Page 3 & Page 5): direct pencil line active, no lasso/rope layer
+  ✘  14 [chromium] › tests/e2e/workbook-final-regression.spec.ts:116:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 2. Completion Gating & Page Advancement (#470 Integration) › Incomplete page blocks Siguiente advancement and shows refusal hint
+  ✓  15 [chromium] › tests/e2e/workbook-final-regression.spec.ts:148:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 2. Completion Gating & Page Advancement (#470 Integration) › Forward & Reverse page turns with keyboard, corner interaction, and rapid-click protection
+  ✘  16 [chromium] › tests/e2e/workbook-final-regression.spec.ts:185:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 3. Learner Progress Save & Restore › Learner state is persisted in localStorage and restored cleanly after reload
+  ✓  17 [chromium] › tests/e2e/workbook-final-regression.spec.ts:212:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 4. Audio, Gretel, & Reduced Motion › Reduced motion replaces 3D page curl/zoom with immediate transition
+  ✓  18 [chromium] › tests/e2e/workbook-final-regression.spec.ts:230:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 4. Audio, Gretel, & Reduced Motion › One Gretel only; no continuous distracting motion during active exercise
+  ✘  19 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on phone (390x844)
+  ✘  20 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on tablet (820x1180)
+  ✘  21 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on laptop (1280x800)
+  ✘  22 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on projector (1920x1080)
+  ✓  23 [chromium] › tests/e2e/workbook-final-regression.spec.ts:284:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 6. Source-Blocked Pages 86–87 Exception › Pages 86–87 carry no invented activities or mandatory completion gating
+
+UNTOUCHED MAIN 20cd250b, same machine: 12 passed, 11 failed
+  ✓   1 [chromium] › tests/e2e/book-pages7-8.spec.ts:7:1 › page7 renders the full 16-picture page together without splitting into two sections
+  ✓   2 [chromium] › tests/e2e/book-pages7-8.spec.ts:18:1 › page8 wider workbook preserves8targets, example and held draw, not two clicks
+  ✓   3 [chromium] › tests/e2e/book-pages7-8.spec.ts:33:1 › page8 release outside cancels, hovering cannot restart, keyboard remains usable
+  ✓   4 [chromium] › tests/e2e/book-pages7-8.spec.ts:42:1 › page8 touch release reaches original target in phone layout
+  ✘   5 [chromium] › tests/e2e/learner-persistence.spec.ts:33:1 › lesson 3 resumes A on page 2, B on page 1, refresh and anonymous stay separate
+  ✓   6 [chromium] › tests/e2e/learner-persistence.spec.ts:86:1 › phone book saves 85→88 and restores after reload, return, A→B→A and anonymous switching
+  ✓   7 [chromium] › tests/e2e/learner-persistence.spec.ts:128:3 › desktop book is one native page, keeps 85→88 gap, keyboard, buttons and restore (reduced motion false)
+  ✓   8 [chromium] › tests/e2e/learner-persistence.spec.ts:128:3 › desktop book is one native page, keeps 85→88 gap, keyboard, buttons and restore (reduced motion true)
+  ✘   9 [chromium] › tests/e2e/learner-persistence.spec.ts:152:1 › handwriting completion tracks remaining ink, interrupted reload and independent learners
+  ✓  10 [chromium] › tests/e2e/single-workbook-pencil.spec.ts:62:3 › phone › real Lesson 2 page 4 X has one pencil across both strokes
+  ✓  11 [chromium] › tests/e2e/single-workbook-pencil.spec.ts:62:3 › desktop › real Lesson 2 page 4 X has one pencil across both strokes
+  ✘  12 [chromium] › tests/e2e/workbook-final-regression.spec.ts:48:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 1. Real Workbook Mark & Pencil Retry Mechanics › Page 1: Correct selection draws green mark and emits success; wrong selection triggers Pencil Retry and Gretel cue
+  ✘  13 [chromium] › tests/e2e/workbook-final-regression.spec.ts:84:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 1. Real Workbook Mark & Pencil Retry Mechanics › Pencil Line matching (Page 3 & Page 5): direct pencil line active, no lasso/rope layer
+  ✘  14 [chromium] › tests/e2e/workbook-final-regression.spec.ts:116:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 2. Completion Gating & Page Advancement (#470 Integration) › Incomplete page blocks Siguiente advancement and shows refusal hint
+  ✘  15 [chromium] › tests/e2e/workbook-final-regression.spec.ts:148:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 2. Completion Gating & Page Advancement (#470 Integration) › Forward & Reverse page turns with keyboard, corner interaction, and rapid-click protection
+  ✘  16 [chromium] › tests/e2e/workbook-final-regression.spec.ts:185:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 3. Learner Progress Save & Restore › Learner state is persisted in localStorage and restored cleanly after reload
+  ✓  17 [chromium] › tests/e2e/workbook-final-regression.spec.ts:212:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 4. Audio, Gretel, & Reduced Motion › Reduced motion replaces 3D page curl/zoom with immediate transition
+  ✓  18 [chromium] › tests/e2e/workbook-final-regression.spec.ts:230:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 4. Audio, Gretel, & Reduced Motion › One Gretel only; no continuous distracting motion during active exercise
+  ✘  19 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on phone (390x844)
+  ✘  20 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on tablet (820x1180)
+  ✘  21 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on laptop (1280x800)
+  ✘  22 [chromium] › tests/e2e/workbook-final-regression.spec.ts:256:7 › Workbook Final Student Activity Regression & Fit Suite (#450) › 5. Device Viewport Matrix & Surface Fidelity › Viewport fit on projector (1920x1080)
+  ✓  23 [chromium] › tests/e2e/workbook-final-regression.spec.ts:284:5 › Workbook Final Student Activity Regression & Fit Suite (#450) › 6. Source-Blocked Pages 86–87 Exception › Pages 86–87 carry no invented activities or mandatory completion gating
+
+All 10 failures on this branch also fail on untouched main. The test browser here crashed in at least 5 of them (it cannot run speech recognition). The cause of the others was not looked into.

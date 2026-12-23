@@ -103,11 +103,16 @@ function vowelEntry(v: VowelLesson): CatalogEntry {
 const LECCION_1_ACTIVITIES: ActivityId[] = ["silabas", "palabras", "sonido", "espejo"];
 
 /**
- * Card title letter display: "Mm", "Pp", … "Rr".
- * First letter capitalised; single letters repeat ("Mm"), digraphs keep both ("Rr").
+ * A consonant the way the book prints it: "Mm", "Pp", … "Rr".
+ * The double "rr" of Lesson 18 never starts a word, so the book prints it only
+ * in small letters. That also keeps it apart from Lesson 17, "Rr".
  */
+export function consonantPrintedLetter(letter: string): string {
+  return letter.length > 1 ? letter : `${letter.toUpperCase()}${letter}`;
+}
+
 function consonantCardLetter(letter: string): string {
-  return `La consonante ${letter.charAt(0).toUpperCase()}${letter.slice(1) || letter}`;
+  return `La consonante ${consonantPrintedLetter(letter)}`;
 }
 
 export const CATALOG: CatalogEntry[] = [

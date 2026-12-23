@@ -1,0 +1,118 @@
+[
+ {
+  "size": 390,
+  "code": "today",
+  "visitor": "not signed in",
+  "opens": "75",
+  "toPage76": "75: arrow locked",
+  "creditBefore": {},
+  "creditAfterTerminar": {
+   "cartilla.lesson-progress.v1": "[21]"
+  },
+  "urlAfter": "/cartilla/leccion/22",
+  "instructionRecordingsRequested": []
+ },
+ {
+  "size": 390,
+  "code": "pr1325",
+  "visitor": "not signed in",
+  "opens": "75",
+  "toPage76": "75 -> 76",
+  "wordsCircled": 1,
+  "wrongOrder": "76 -> 77",
+  "back": "77 -> 76",
+  "wordsAfterBack": 1,
+  "afterRefresh": "page 76, 1 words still circled",
+  "creditBefore": {},
+  "creditAfterTerminar": {},
+  "urlAfter": "/cartilla/leccion/22",
+  "instructionRecordingsRequested": []
+ },
+ {
+  "size": 1366,
+  "code": "today",
+  "visitor": "not signed in",
+  "opens": "75",
+  "toPage76": "75: arrow locked",
+  "creditBefore": {},
+  "creditAfterTerminar": {
+   "cartilla.lesson-progress.v1": "[21]"
+  },
+  "urlAfter": "/cartilla/leccion/22",
+  "instructionRecordingsRequested": []
+ },
+ {
+  "size": 1366,
+  "code": "pr1325",
+  "visitor": "not signed in",
+  "opens": "75",
+  "toPage76": "75 -> 76",
+  "wordsCircled": 1,
+  "wrongOrder": "76 -> 77",
+  "back": "77 -> 76",
+  "wordsAfterBack": 1,
+  "afterRefresh": "page 76, 1 words still circled",
+  "creditBefore": {},
+  "creditAfterTerminar": {},
+  "urlAfter": "/cartilla/leccion/22",
+  "instructionRecordingsRequested": []
+ },
+ {
+  "size": 390,
+  "code": "today",
+  "case": "Lesson 24, zero pages, Práctica -> Terminar lección",
+  "credit": {
+   "cartilla.lesson-progress.v1": "[24]"
+  },
+  "url": "/cartilla/lecciones"
+ },
+ {
+  "size": 390,
+  "code": "pr1325",
+  "case": "Lesson 24, zero pages, Práctica -> Terminar lección",
+  "credit": {},
+  "url": "/cartilla/lecciones"
+ },
+ {
+  "size": 390,
+  "code": "pr1325",
+  "case": "signed-in, sign-in active (VITE_CRM_REVIEW=false)",
+  "page1Arrow": "1: arrow locked",
+  "lesson21": "sent back to /cartilla/lecciones"
+ },
+ {
+  "size": 1366,
+  "code": "pr1325",
+  "case": "signed-in, sign-in active (VITE_CRM_REVIEW=false)",
+  "page1Arrow": "1: arrow locked",
+  "lesson21": "sent back to /cartilla/lecciones"
+ },
+ {
+  "size": 390,
+  "code": "pr1325",
+  "case": "signed-in, shipped default (VITE_CRM_REVIEW=true)",
+  "page1Arrow": "1 -> 2",
+  "lesson21": "opens on page 75"
+ },
+ {
+  "size": 1366,
+  "code": "pr1325",
+  "case": "signed-in, shipped default (VITE_CRM_REVIEW=true)",
+  "page1Arrow": "1 -> 2",
+  "lesson21": "opens on page 75"
+ },
+ {
+  "size": 390,
+  "code": "pr1325",
+  "case": "not signed in, sign-in active (VITE_CRM_REVIEW=false)",
+  "page1Arrow": "1 -> 2",
+  "lesson21": "opens on page 75"
+ },
+ {
+  "size": 1366,
+  "code": "pr1325",
+  "case": "not signed in, sign-in active (VITE_CRM_REVIEW=false)",
+  "page1Arrow": "1 -> 2",
+  "lesson21": "opens on page 75"
+ }
+]

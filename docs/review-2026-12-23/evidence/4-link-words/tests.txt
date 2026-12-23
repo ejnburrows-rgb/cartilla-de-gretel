@@ -1,0 +1,4 @@
+src/components/cartilla/__tests__/link-words.test.tsx, "shows each printed word on its own" + "keeps its single word"
+BEFORE the fix: 5 failed (pages 29, 33, 37, 45, 53), 6 passed (single-word pages)
+AFTER the fix: 11 passed
+Whole src/components and src/lib/__tests__ folders after this fix and the empty-frame fix: 173 files, 1847 tests passed, 0 failed

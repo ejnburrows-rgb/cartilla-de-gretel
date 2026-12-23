@@ -1,0 +1,38 @@
+[
+ {
+  "size": 360,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ },
+ {
+  "size": 390,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ },
+ {
+  "size": 430,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ },
+ {
+  "size": 1366,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ }
+]

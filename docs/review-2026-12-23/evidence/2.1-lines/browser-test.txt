@@ -1,0 +1,18 @@
+BEFORE the fix (main 20cd250b)
+    Received:   0
+  12 failed
+
+AFTER the fix
+  ✓   1 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px › page 11 keeps its straight lines (9.3s)
+  ✓   2 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px › page 14 keeps its straight lines (5.5s)
+  ✓   3 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px › page 17 keeps its straight lines (5.7s)
+  ✓   4 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px enlarged › page 11 keeps its straight lines (4.1s)
+  ✓   5 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px enlarged › page 14 keeps its straight lines (3.8s)
+  ✓   6 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 390px enlarged › page 17 keeps its straight lines (4.2s)
+  ✓   7 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px › page 11 keeps its straight lines (6.2s)
+  ✓   8 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px › page 14 keeps its straight lines (5.2s)
+  ✓   9 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px › page 17 keeps its straight lines (5.6s)
+  ✓  10 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px enlarged › page 11 keeps its straight lines (4.0s)
+  ✓  11 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px enlarged › page 14 keeps its straight lines (3.5s)
+  ✓  12 [chromium] › tests/e2e/pencil-straight-lines.spec.ts:70:9 › 1366px enlarged › page 17 keeps its straight lines (4.0s)
+  12 passed (1.1m)

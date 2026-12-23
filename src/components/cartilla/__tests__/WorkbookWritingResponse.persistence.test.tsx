@@ -147,6 +147,18 @@ describe("remaining handwriting and completion", () => {
     fireEvent.click(screen.getByRole("button", { name: "Limpiar trazo" }));
     expect(screen.getByRole("button", { name: "Listo" })).toBeDisabled();
   });
+  it("Limpiar puts the pencil back so the next stroke writes", async () => {
+    mount();
+    await freehand();
+    stroke();
+    fireEvent.click(screen.getByRole("button", { name: "Borrador de goma" }));
+    fireEvent.click(screen.getByRole("button", { name: "Limpiar trazo" }));
+    expect(screen.getByRole("button", { name: "Borrador de goma" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Listo" })).toBeDisabled();
+    stroke();
+    expect(screen.getByRole("button", { name: "Listo" })).toBeEnabled();
+  });
+
   it("sufficient typed writing keeps completion after ink is cleared", async () => {
     mount();
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "Mi oración" } });

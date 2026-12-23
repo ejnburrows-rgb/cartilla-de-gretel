@@ -1,0 +1,30 @@
+BEFORE the fix
+     × Limpiar puts the pencil back so the next stroke writes 65ms
+     × Limpiar puts the pencil back, and a reopened page never starts with the eraser 30ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 22 passed (24)
+  ✘  1 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 390px › page 51: Limpiar gives the pencil back (10.5s)
+  ✘  2 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 390px › page 78: Limpiar gives the pencil back (7.6s)
+  ✘  3 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 1366px › page 51: Limpiar gives the pencil back (7.2s)
+  ✘  4 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 1366px › page 78: Limpiar gives the pencil back (7.8s)
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "false"
+    Received: "true"
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "false"
+    Received: "true"
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "false"
+    Received: "true"
+    Error: expect(locator).toHaveAttribute(expected) failed
+    Expected: "false"
+    Received: "true"
+  4 failed
+
+AFTER the fix
+      Tests  24 passed (24)
+  ✓  1 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 390px › page 51: Limpiar gives the pencil back (7.5s)
+  ✓  2 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 390px › page 78: Limpiar gives the pencil back (5.0s)
+  ✓  3 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 1366px › page 51: Limpiar gives the pencil back (3.3s)
+  ✓  4 [chromium] › tests/e2e/limpiar-restores-pencil.spec.ts:32:7 › 1366px › page 78: Limpiar gives the pencil back (4.0s)
+  4 passed (22.7s)

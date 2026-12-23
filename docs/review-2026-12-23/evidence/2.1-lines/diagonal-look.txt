@@ -1,0 +1,4 @@
+p.8 390px diagonal to avión: 0 of 1457676 colour values differ, largest difference 0/255
+p.14 390px diagonal to imán: 0 of 1457676 colour values differ, largest difference 0/255
+p.8 1366px diagonal to avión: 0 of 1389792 colour values differ, largest difference 0/255
+p.14 1366px diagonal to imán: 0 of 1389792 colour values differ, largest difference 0/255

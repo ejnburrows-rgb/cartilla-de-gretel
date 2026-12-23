@@ -253,7 +253,9 @@ export function DemoControlCenter({
     <section
       className={
         floating
-          ? "no-print fixed inset-x-3 bottom-3 z-50 mx-auto max-h-[82dvh] w-auto max-w-[1120px] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-[#fffdf7] px-4 py-3 shadow-2xl"
+          ? // Above the lesson's round page arrows (z 50) and header (z 60). At the same
+            // level the arrows covered "Cerrar" on phones and turned the page instead.
+            "no-print fixed inset-x-3 bottom-3 z-[70] mx-auto max-h-[82dvh] w-auto max-w-[1120px] overflow-y-auto rounded-2xl border-2 border-amber-400 bg-[#fffdf7] px-4 py-3 shadow-2xl"
           : "no-print mx-auto mb-4 w-full max-w-[1160px] rounded-2xl border-2 border-amber-300/90 bg-gradient-to-r from-amber-50 via-[#fffdf7] to-amber-50/80 px-4 py-3 shadow-sm"
       }
       aria-label="Panel de Control de Demostración"

@@ -1,0 +1,98 @@
+[
+ {
+  "size": 390,
+  "case": "lesson 24 alone (0 of 24 before)",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 1 de 24"
+ },
+ {
+  "size": 390,
+  "case": "20 of 24 after finishing lesson 24",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 20 de 24"
+ },
+ {
+  "size": 390,
+  "case": "24 of 24, finishing with lesson 24",
+  "finalCelebration": true,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 390,
+  "case": "24 of 24, finishing with lesson 5 last",
+  "finalCelebration": true,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 390,
+  "case": "repeat lesson 5 with the book already finished",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/leccion/6",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 390,
+  "case": "lesson 6 with 5 done (existing milestone)",
+  "finalCelebration": false,
+  "milestone": true,
+  "landsOn": "/cartilla/leccion/7",
+  "progress": "Llevas 6 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "lesson 24 alone (0 of 24 before)",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 1 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "20 of 24 after finishing lesson 24",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 20 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "24 of 24, finishing with lesson 24",
+  "finalCelebration": true,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "24 of 24, finishing with lesson 5 last",
+  "finalCelebration": true,
+  "milestone": false,
+  "landsOn": "/cartilla/lecciones",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "repeat lesson 5 with the book already finished",
+  "finalCelebration": false,
+  "milestone": false,
+  "landsOn": "/cartilla/leccion/6",
+  "progress": "Llevas 24 de 24"
+ },
+ {
+  "size": 1366,
+  "case": "lesson 6 with 5 done (existing milestone)",
+  "finalCelebration": false,
+  "milestone": true,
+  "landsOn": "/cartilla/leccion/7",
+  "progress": "Llevas 6 de 24"
+ }
+]

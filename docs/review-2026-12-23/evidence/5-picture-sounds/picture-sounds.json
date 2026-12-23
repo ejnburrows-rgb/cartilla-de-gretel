@@ -1,0 +1,1898 @@
+[
+ {
+  "size": 390,
+  "page": 8,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "alas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "aguja",
+  "src": "aguja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "aguja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "maíz",
+  "src": "maiz.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "maíz.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "avión",
+  "src": "pez.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "avión.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 8,
+  "name": "aro",
+  "src": "aro.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "aro.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "elefante",
+  "src": "elefante.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "elefante.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "abeja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "erizo",
+  "src": "erizo.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "erizo.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "maíz",
+  "src": "maiz.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "maíz.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "escalera",
+  "src": "escalera.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "estrella",
+  "src": "estrella.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "estrella.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 11,
+  "name": "abrigo",
+  "src": "abrigo.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "iglú",
+  "alt": "iglú",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "iglú",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "avión",
+  "src": "pez.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "avión",
+  "alt": "avión",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "avión.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "iguana",
+  "alt": "iguana",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "iguana.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "iguana",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "abanico",
+  "src": "abanico-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "abanico",
+  "alt": "abanico",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "abanico.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "oso",
+  "src": "oso-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "oso",
+  "alt": "oso",
+  "hidden": false,
+  "onTop": "undefined.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "indio",
+  "alt": "indio",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "indio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "indio",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "alas",
+  "alt": "alas",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "alas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "alas",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "invierno",
+  "src": "invierno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "invierno",
+  "alt": "invierno",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "invierno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "invierno",
+  "src": "invierno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "invierno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "ola",
+  "src": "ola.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "ola",
+  "alt": "ola",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "ola.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "ola",
+  "src": "ola.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "ola",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "imán",
+  "src": "iman-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "imán",
+  "alt": "imán",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "uno",
+  "alt": "uno",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "uno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "isla",
+  "src": "isla.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "isla",
+  "alt": "isla",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "isla.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "isla",
+  "src": "isla.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "isla",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "uña",
+  "alt": "uña",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "uña.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uña",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "igual",
+  "alt": "igual",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "igual.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "igual",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "insecto",
+  "src": "insecto.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "insecto",
+  "alt": "insecto",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "insecto.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "insecto",
+  "src": "insecto.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "insecto",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "SECTION.native-lesson-viewer is-turning turn-pha",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "imán",
+  "src": "iman.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "igual.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "indio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uña.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 14,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "abeja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "uniforme",
+  "src": "traje.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uniforme.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "oso",
+  "src": "oso-blink.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "status:missing-recording"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "uvas",
+  "src": "uvas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uvas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "unicornio",
+  "src": "unicornio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "unicornio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "estrella",
+  "src": "estrella.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "estrella.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 390,
+  "page": 17,
+  "name": "imán",
+  "src": "iman.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "alas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "aguja",
+  "src": "aguja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "aguja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "maíz",
+  "src": "maiz.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "maíz.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "avión",
+  "src": "pez.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "avión.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 8,
+  "name": "aro",
+  "src": "aro.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "aro.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "elefante",
+  "src": "elefante.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "elefante.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "abeja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "erizo",
+  "src": "erizo.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "erizo.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "maíz",
+  "src": "maiz.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "maíz.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "escalera",
+  "src": "escalera.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "estrella",
+  "src": "estrella.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "estrella.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 11,
+  "name": "abrigo",
+  "src": "abrigo.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "iglú",
+  "alt": "iglú",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "iglú",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "avión",
+  "src": "pez.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "avión",
+  "alt": "avión",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "avión.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "iguana",
+  "alt": "iguana",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "iguana.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "iguana",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "abanico",
+  "src": "abanico-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "abanico",
+  "alt": "abanico",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "abanico.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "oso",
+  "src": "oso-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "oso",
+  "alt": "oso",
+  "hidden": false,
+  "onTop": "undefined.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "indio",
+  "alt": "indio",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "indio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "indio",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "alas",
+  "alt": "alas",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "alas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "alas",
+  "src": "alas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "alas",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "invierno",
+  "src": "invierno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "invierno",
+  "alt": "invierno",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "invierno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "invierno",
+  "src": "invierno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "invierno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "ola",
+  "src": "ola.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "ola",
+  "alt": "ola",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "ola.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "ola",
+  "src": "ola.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "ola",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "imán",
+  "src": "iman-alive.svg",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "imán",
+  "alt": "imán",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "uno",
+  "alt": "uno",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "uno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "isla",
+  "src": "isla.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "isla",
+  "alt": "isla",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "isla.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "isla",
+  "src": "isla.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "isla",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "uña",
+  "alt": "uña",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "uña.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uña",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "igual",
+  "alt": "igual",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "igual.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "igual",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "insecto",
+  "src": "insecto.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": "insecto",
+  "alt": "insecto",
+  "hidden": false,
+  "onTop": "IMG.living-illustration__art",
+  "heard": [
+   "insecto.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "insecto",
+  "src": "insecto.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "insecto",
+  "alt": "",
+  "hidden": true,
+  "onTop": "IMG.living-illustration__art",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 13,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": "uno",
+  "alt": "",
+  "hidden": true,
+  "onTop": "SECTION.native-lesson-viewer is-turning turn-pha",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "imán",
+  "src": "iman.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "oso",
+  "src": "oso.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.living-runtime-art living-runtime-art--b",
+  "heard": [
+   "oso.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "iglú",
+  "src": "iglu.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "iglú.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "igual",
+  "src": "igual.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "igual.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "indio",
+  "src": "indio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "indio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uña.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "iguana",
+  "src": "iguana.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 14,
+  "name": "abeja",
+  "src": "abeja.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "abeja.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "uniforme",
+  "src": "traje.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uniforme.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "uno",
+  "src": "uno.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uno.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "oso",
+  "src": "oso-blink.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "status:missing-recording"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "uvas",
+  "src": "uvas.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "uvas.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "unicornio",
+  "src": "unicornio.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "unicornio.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "uña",
+  "src": "arco.webp",
+  "example": true,
+  "holder": "BUTTON",
+  "disabled": true,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": []
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "estrella",
+  "src": "estrella.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "estrella.mp3",
+   "status:recorded"
+  ]
+ },
+ {
+  "size": 1366,
+  "page": 17,
+  "name": "imán",
+  "src": "iman.webp",
+  "example": false,
+  "holder": "BUTTON",
+  "disabled": false,
+  "pictureName": null,
+  "alt": "",
+  "hidden": false,
+  "onTop": "IMG.",
+  "heard": [
+   "imán.mp3",
+   "status:recorded"
+  ]
+ }
+]

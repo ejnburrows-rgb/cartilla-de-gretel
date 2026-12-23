@@ -1,0 +1,4 @@
+src/components/cartilla/__tests__/link-words.test.tsx, "has no link words and shows no empty frame"
+BEFORE the fix: 6 failed (pages 65, 69, 77, 81, 85, 89), 1 passed (page 57)
+AFTER the fix: 7 passed
+Measurements for every letter page, both sizes: ../4-link-words/before.json and after.json (emptyFrames, pills, pillRows, lastLineBelowPage)
