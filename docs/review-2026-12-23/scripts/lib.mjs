@@ -37,9 +37,9 @@ export async function newPage(browser, size, { storage = {}, video } = {}) {
   page.on("pageerror", (e) => console.log("  PAGE ERROR:", e.message));
   return page;
 }
-export const resume = (lesson, index) => ({
-  "cartilla.learner-resume.v1": { lesson, page: index },
-  [`cartilla.learner-resume.v1:${lesson}`]: { lesson, page: index },
+export const resume = (lesson, index, printedPage) => ({
+  "cartilla.learner-resume.v1": { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
+  [`cartilla.learner-resume.v1:${lesson}`]: { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
 });
 export async function openPage(page, lesson, printed, query = "") {
   await page.goto(`${BASE}/cartilla/leccion/${lesson}${query}`, { waitUntil: "domcontentloaded" });

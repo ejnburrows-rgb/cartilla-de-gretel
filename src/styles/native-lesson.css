@@ -118,10 +118,16 @@
   box-shadow: 0 4px 10px -9px rgba(75,54,29,.28);
 }
 
+.fp-native-sight-words {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem .7rem;
+}
+
 .fp-native-sight-word {
   width: fit-content;
   min-width: 3.2rem;
-  margin-inline: auto;
   border-radius: 999px;
   border: 2px solid #e4b45a;
   background: #fff6d7;

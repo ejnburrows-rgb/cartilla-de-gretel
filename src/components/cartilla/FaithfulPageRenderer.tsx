@@ -587,17 +587,23 @@ function RegionView({
       ) : (
         <p className="fp-region--vocab-grid">{region.text}</p>
       );
-    case "sentence-line":
-      // Lesson 16 page 57 has no sight word on the source page: skip the
-      // empty box rather than rendering a blank frame.
-      if (lessonNumber === 16 && !region.text?.trim()) return null;
+    case "sentence-line": {
+      // The box holds the lesson's link words, two spaces apart ("alto  con  bueno"
+      // on page 53): one pill per word, as the book prints separate words.
+      // Lesson 16 page 57 has none: skip the empty box.
+      const words = (region.text ?? "").split(/\s{2,}/).map((word) => word.trim()).filter(Boolean);
+      if (lessonNumber === 16 && words.length === 0) return null;
+      if (words.length === 0) words.push("");
       return native ? (
-        <div className="fp-native-sight-word" aria-label="Palabra de enlace">
-          {region.text}
+        <div className="fp-native-sight-words" aria-label={words.length > 1 ? "Palabras de enlace" : "Palabra de enlace"}>
+          {words.map((word) => (
+            <span key={word} className="fp-native-sight-word">{word}</span>
+          ))}
         </div>
       ) : (
         <p className="fp-region--sentence-line">{region.text}</p>
       );
+    }
     case "footer":
     case "page-number":
       return native ? null : <p className={`fp-region--${region.regionType}`}>{region.text}</p>;
