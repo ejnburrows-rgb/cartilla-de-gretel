@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { GameShell } from "@/components/cartilla/games/GameShell";
 import { PayasoChano } from "@/components/cartilla/games/PayasoChano";
-import { ChanoScene } from "@/components/cartilla/games/chano/ChanoScene";
 import { SyllableBuilder } from "@/components/cartilla/games/SyllableBuilder";
 import { CoreGame } from "@/components/cartilla/games/CoreGames";
 import { CowGame } from "@/components/cartilla/games/CowGame";
@@ -15,6 +14,7 @@ import { COMPLETAR_PALABRAS_M } from "@/content/games/completar-palabras";
 import { CompletarPalabras } from "@/components/cartilla/games/CompletarPalabras";
 import type { CompletarPalabrasContent } from "@/content/games/completar-palabras";
 import type { GameContent } from "@/lib/games/gameContent";
+import { ChanoScene } from "@/components/cartilla/games/chano/ChanoScene";
 
 export const Route = createFileRoute("/cartilla/juego/$gameId")({
   component: Juego,
@@ -71,9 +71,6 @@ function Juego() {
 
   if (content.type === "cow-game") return <CowGame content={content} />;
 
-  // Payaso Chano is one full-screen illustrated scene (no shell, no mascot).
-  if (content.type === "payaso-chano") return <ChanoScene content={content} />;
-
   // Original-art Butterfly Garden for mariposas-p. Other "mariposas" content keeps CoreGame.
   if (content.id === "mariposas-p") {
     return (
@@ -90,6 +87,9 @@ function Juego() {
       />
     );
   }
+
+  // Payaso Chano is one full-screen illustrated scene (no shell, no mascot).
+  if (content.type === "payaso-chano") return <ChanoScene content={content} />;
 
   return (
     <GameShell content={content}>
