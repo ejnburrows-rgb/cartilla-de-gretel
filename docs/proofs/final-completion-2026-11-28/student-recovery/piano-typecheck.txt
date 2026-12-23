@@ -1,4 +1,0 @@
-
-> cartilla-de-gretel-platform@ typecheck /workspace/cartilla-de-gretel
-> tsc --noEmit
-
