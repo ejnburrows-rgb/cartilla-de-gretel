@@ -67,4 +67,4 @@ So with default settings, #1325 opens the pages for **every visitor**. The "sign
 
 - The live site and the Vercel previews (no network route from this workspace).
 - Production environment settings, including `VITE_CRM_REVIEW`.
-- Linear P-EMI-1.
+- Linear P-EMI-1 (Linear is not connected to this workspace).

@@ -1,0 +1,5 @@
+pnpm exec vitest run, code at 62e00629: 244 test files passed, 2340 tests passed, 2 expected to fail, 0 failed
+Untouched main 20cd250b: 243 files passed, 2315 tests passed, 2 expected to fail, 0 failed
+tsc --noEmit: no errors
+New browser checks: 24 passed, 0 failed (final-browser-tests.txt)
+verify:policy: its 95 tests pass, then one error: 'vercel.json: automatic Git deployment must remain explicitly disabled'. vercel.json is the same as on main.

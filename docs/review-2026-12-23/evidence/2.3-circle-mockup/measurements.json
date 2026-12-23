@@ -1,0 +1,58 @@
+[
+ {
+  "size": 390,
+  "page": 20,
+  "word": "mami",
+  "lettersCoveredToday": 12.2,
+  "lettersCoveredProposal": 0
+ },
+ {
+  "size": 390,
+  "page": 48,
+  "word": "maña",
+  "lettersCoveredToday": 10.9,
+  "lettersCoveredProposal": 0
+ },
+ {
+  "size": 390,
+  "page": 76,
+  "word": "jaba",
+  "lettersCoveredToday": 8.8,
+  "lettersCoveredProposal": 0.3
+ },
+ {
+  "size": 390,
+  "page": 84,
+  "word": "yate",
+  "lettersCoveredToday": 15.8,
+  "lettersCoveredProposal": 1
+ },
+ {
+  "size": 1366,
+  "page": 20,
+  "word": "mami",
+  "lettersCoveredToday": 6.3,
+  "lettersCoveredProposal": 0
+ },
+ {
+  "size": 1366,
+  "page": 48,
+  "word": "maña",
+  "lettersCoveredToday": 0.9,
+  "lettersCoveredProposal": 0
+ },
+ {
+  "size": 1366,
+  "page": 76,
+  "word": "jaba",
+  "lettersCoveredToday": 1.7,
+  "lettersCoveredProposal": 0.2
+ },
+ {
+  "size": 1366,
+  "page": 84,
+  "word": "yate",
+  "lettersCoveredToday": 8.3,
+  "lettersCoveredProposal": 0
+ }
+]
