@@ -279,6 +279,8 @@ function LearnerWritingResponse({ pageNumber, interactive, prompt }: WorkbookWri
     savedSnapshot.current = null;
     setRestoring(false);
     setHasInk(false);
+    // A clean sheet starts with the pencil, so the next stroke draws.
+    setErasing(false);
     if (!isWritingResponseDone(value)) revokeCompletion();
   };
 

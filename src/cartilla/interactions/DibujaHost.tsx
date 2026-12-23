@@ -65,7 +65,8 @@ export function DibujaHost({
   const pointsRef = useRef(0);
   const undoStackRef = useRef<{ image: ImageData; points: number }[]>([]);
   const [color, setColor] = useActivityState<string>("drawColor", BOOK_DRAW_SWATCHES[0]);
-  const [erasing, setErasing] = useActivityState("drawErasing", false);
+  // Not saved: a page must always reopen ready to draw, never with the eraser on.
+  const [erasing, setErasing] = useState(false);
   const [strokePoints, setStrokePoints] = useActivityState("drawPoints", 0);
   useCanvasContinuity(canvasRef, drawingRef, `dibuja:${pageKey}`, () => setStrokePoints(pointsRef.current));
   const [drawDone, setDrawDone] = useActivityState("drawDone", false);
@@ -269,6 +270,8 @@ export function DibujaHost({
     gretelEvent("activity:retry", { reason: "work-cleared" });
     pointsRef.current = 0;
     setStrokePoints(0);
+    // A clean sheet starts with the pencil, so the next stroke draws.
+    setErasing(false);
   };
 
   const undoDraw = () => {

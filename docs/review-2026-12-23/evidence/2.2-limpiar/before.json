@@ -1,0 +1,46 @@
+[
+ {
+  "page": 51,
+  "size": 390,
+  "inkFirstDrawing": 6391,
+  "inkAfterLimpiar": 0,
+  "eraserOnAfterLimpiar": "true",
+  "inkDrawnRightAfterLimpiar": 0,
+  "eraserOnAfterRefresh": "true",
+  "newInkDrawnAfterRefresh": 0,
+  "eraserLeftOnThenRefresh": "false"
+ },
+ {
+  "page": 78,
+  "size": 390,
+  "inkFirstDrawing": 4890,
+  "inkAfterLimpiar": 0,
+  "eraserOnAfterLimpiar": "true",
+  "inkDrawnRightAfterLimpiar": 0,
+  "eraserOnAfterRefresh": "false",
+  "newInkDrawnAfterRefresh": 3610,
+  "eraserLeftOnThenRefresh": "false"
+ },
+ {
+  "page": 51,
+  "size": 1366,
+  "inkFirstDrawing": 2614,
+  "inkAfterLimpiar": 0,
+  "eraserOnAfterLimpiar": "true",
+  "inkDrawnRightAfterLimpiar": 0,
+  "eraserOnAfterRefresh": "true",
+  "newInkDrawnAfterRefresh": 0,
+  "eraserLeftOnThenRefresh": "false"
+ },
+ {
+  "page": 78,
+  "size": 1366,
+  "inkFirstDrawing": 3394,
+  "inkAfterLimpiar": 0,
+  "eraserOnAfterLimpiar": "true",
+  "inkDrawnRightAfterLimpiar": 0,
+  "eraserOnAfterRefresh": "false",
+  "newInkDrawnAfterRefresh": 3388,
+  "eraserLeftOnThenRefresh": "false"
+ }
+]

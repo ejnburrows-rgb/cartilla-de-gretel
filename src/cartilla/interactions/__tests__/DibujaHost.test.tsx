@@ -4,6 +4,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, fireEvent, cleanup, screen, act } from "@testing-library/react";
 import { DibujaHost } from "../DibujaHost";
+import { ActivityContext } from "@/lib/activity-events";
 
 vi.mock("@/lib/piano-audio", () => ({
   playCorrectChord: vi.fn(),
@@ -174,6 +175,25 @@ describe("DibujaHost — dual mode", () => {
     expect(gretelEvent).toHaveBeenCalledWith("activity:retry", { reason: "work-cleared" });
     stroke();
     expect((screen.getByRole("button", { name: /Listo/i }) as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("Limpiar puts the pencil back, and a reopened page never starts with the eraser", () => {
+    const page = (
+      <ActivityContext.Provider value={{ activityId: "page-51-p51-draw", isCurrent: () => true }}>
+        <DibujaHost pageKey="p51-draw" initialMode="draw" />
+      </ActivityContext.Provider>
+    );
+    const eraser = () => screen.getByRole("button", { name: "Borrador de goma" });
+    const first = render(page);
+    fireEvent.click(eraser());
+    expect(eraser().getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getByRole("button", { name: "Limpiar" }));
+    expect(eraser().getAttribute("aria-pressed")).toBe("false");
+
+    fireEvent.click(eraser());
+    first.unmount();
+    render(page);
+    expect(eraser().getAttribute("aria-pressed")).toBe("false");
   });
 
   it("draw mode completes without requiring a correct drawing", () => {
