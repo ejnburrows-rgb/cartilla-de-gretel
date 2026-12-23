@@ -1,0 +1,2281 @@
+[
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "oso",
+    "src": "oso.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 94.25,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055741055
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055741055
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "elefante",
+    "src": "elefante.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 182.9453125,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "elefante.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/elefante.mp3",
+        "t": 1798055741609
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055741609
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "abeja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/abeja.mp3",
+        "t": 1798055742160
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055742161
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "erizo",
+    "src": "erizo.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 94.25,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "erizo.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/erizo.mp3",
+        "t": 1798055742780
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055742780
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "maíz",
+    "src": "maiz.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "maíz.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/ma%C3%ADz.mp3",
+        "t": 1798055743314
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055743314
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "escalera",
+    "src": "escalera.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 94.25,
+    "y": 647.9296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 182.9453125,
+    "y": 647.9296875,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055744387
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055744387
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 11,
+    "label": "abrigo",
+    "src": "abrigo.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 647.9296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "imán",
+    "src": "iman.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 118.34375,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "imán.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/im%C3%A1n.mp3",
+        "t": 1798055750473
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055750473
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "oso",
+    "src": "oso.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 207.0390625,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055751067
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055751067
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "iglú",
+    "src": "iglu.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 295.734375,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "iglú.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/igl%C3%BA.mp3",
+        "t": 1798055751769
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055751769
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "igual",
+    "src": "igual.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 118.34375,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "igual.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/igual.mp3",
+        "t": 1798055752299
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055752299
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "indio",
+    "src": "indio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 295.734375,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "indio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/indio.mp3",
+        "t": 1798055752896
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055752896
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 118.34375,
+    "y": 647.9296875,
+    "plays": [
+      {
+        "file": "uña.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/u%C3%B1a.mp3",
+        "t": 1798055753490
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055753490
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "iguana",
+    "src": "iguana.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 207.0390625,
+    "y": 647.9296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 14,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 295.734375,
+    "y": 647.9296875,
+    "plays": [
+      {
+        "file": "abeja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/abeja.mp3",
+        "t": 1798055754537
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055754537
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "unicornio",
+    "src": "unicornio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 91.6015625,
+    "y": 301.140625,
+    "plays": [
+      {
+        "file": "unicornio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/unicornio.mp3",
+        "t": 1798055761136
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055761136
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "oveja",
+    "src": "oveja-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 225.51516723632812,
+    "y": 349.6686553955078,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "avión",
+    "src": "pez.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 425.8851623535156,
+    "y": 422.01092529296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 541.3382720947266,
+    "y": 422.01092529296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "uvas",
+    "src": "uvas.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 195.00234985351562,
+    "y": 606.5812377929688,
+    "plays": [
+      {
+        "file": "uvas.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uvas.mp3",
+        "t": 1798055763863
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055763863
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 272.017333984375,
+    "y": 422.5894775390625,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055764622
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055764622
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 283.9491729736328,
+    "y": 422.8824768066406,
+    "plays": [
+      {
+        "file": "uniforme.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uniforme.mp3",
+        "t": 1798055765409
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055765409
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "elefante",
+    "src": "elefante-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 314.6277313232422,
+    "y": 422.7480163574219,
+    "plays": [
+      {
+        "file": "elefante.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/elefante.mp3",
+        "t": 1798055766369
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055766369
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "árbol",
+    "src": "arbol.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": -79.73043060302734,
+    "y": 589.0744934082031,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "uno",
+    "src": "uno.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": -35.579437255859375,
+    "y": 606.4829711914062,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "oso",
+    "src": "oso-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 79.58514404296875,
+    "y": 606.5515747070312,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055768461
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055768461
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "águila",
+    "src": "aguila.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 313.70263671875,
+    "y": 455.87982177734375,
+    "plays": [
+      {
+        "file": "águila.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/%C3%A1guila.mp3",
+        "t": 1798055769269
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055769269
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": -90.91405487060547,
+    "y": 622.3721313476562,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": -35.85626220703125,
+    "y": 606.5335693359375,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 16,
+    "label": "insecto",
+    "src": "insecto.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 79.58514404296875,
+    "y": 606.5218505859375,
+    "plays": [
+      {
+        "file": "insecto.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/insecto.mp3",
+        "t": 1798055771354
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055771354
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 94.25,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "uniforme.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uniforme.mp3",
+        "t": 1798055777644
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055777644
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "uno",
+    "src": "uno.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 182.9453125,
+    "y": 395.6328125,
+    "plays": [
+      {
+        "file": "uno.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uno.mp3",
+        "t": 1798055778320
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055778320
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "oso",
+    "src": "oso-blink.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 395.6328125,
+    "plays": [],
+    "statuses": [
+      {
+        "status": "missing-recording",
+        "t": 1798055778931
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "uvas",
+    "src": "uvas.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 94.25,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "uvas.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uvas.mp3",
+        "t": 1798055779579
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055779579
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "unicornio",
+    "src": "unicornio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 521.78125,
+    "plays": [
+      {
+        "file": "unicornio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/unicornio.mp3",
+        "t": 1798055780157
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055780161
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 94.25,
+    "y": 647.9296875,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 182.9453125,
+    "y": 647.9296875,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055781292
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055781292
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 17,
+    "label": "imán",
+    "src": "iman.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 271.640625,
+    "y": 647.9296875,
+    "plays": [
+      {
+        "file": "imán.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/im%C3%A1n.mp3",
+        "t": 1798055781870
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055781870
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 30,
+    "fillOrder": [
+      {
+        "wordBox": "sapo",
+        "choices": [
+          "sa",
+          "sá"
+        ]
+      },
+      {
+        "wordBox": "puso",
+        "choices": [
+          "so",
+          "se"
+        ]
+      },
+      {
+        "wordBox": "masa",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "así",
+        "choices": [
+          "sí",
+          "so"
+        ]
+      },
+      {
+        "wordBox": "supo",
+        "choices": [
+          "su",
+          "sa"
+        ]
+      },
+      {
+        "wordBox": "pase",
+        "choices": [
+          "se",
+          "si"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 74,
+    "fillOrder": [
+      {
+        "wordBox": "fama",
+        "choices": [
+          "fa",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fila",
+        "choices": [
+          "fi",
+          "fe"
+        ]
+      },
+      {
+        "wordBox": "teléfono",
+        "choices": [
+          "fo",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foca",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      },
+      {
+        "wordBox": "fecha",
+        "choices": [
+          "fe",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foto",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": 78,
+    "fillOrder": [
+      {
+        "wordBox": "jaba",
+        "choices": [
+          "ja",
+          "jo"
+        ]
+      },
+      {
+        "wordBox": "jugo",
+        "choices": [
+          "ju",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jamón",
+        "choices": [
+          "ja",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jefe",
+        "choices": [
+          "je",
+          "ja"
+        ]
+      },
+      {
+        "wordBox": "jugar",
+        "choices": [
+          "ju",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jutía",
+        "choices": [
+          "ju",
+          "ji"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "oso",
+    "src": "oso.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055816272
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055816272
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "elefante",
+    "src": "elefante.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 665.6171875,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "elefante.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/elefante.mp3",
+        "t": 1798055816776
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055816776
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "abeja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/abeja.mp3",
+        "t": 1798055817257
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055817257
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "erizo",
+    "src": "erizo.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "erizo.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/erizo.mp3",
+        "t": 1798055817731
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055817731
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "maíz",
+    "src": "maiz.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "maíz.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/ma%C3%ADz.mp3",
+        "t": 1798055818212
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055818212
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "escalera",
+    "src": "escalera.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 663.703125,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 665.6171875,
+    "y": 663.703125,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055819164
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055819164
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 11,
+    "label": "abrigo",
+    "src": "abrigo.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 663.703125,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "imán",
+    "src": "iman.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 371.4765625,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "imán.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/im%C3%A1n.mp3",
+        "t": 1798055823827
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055823827
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "oso",
+    "src": "oso.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 691.6875,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055824311
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055824311
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "iglú",
+    "src": "iglu.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 1011.8984375,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "iglú.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/igl%C3%BA.mp3",
+        "t": 1798055824824
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055824824
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "igual",
+    "src": "igual.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 371.4765625,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "igual.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/igual.mp3",
+        "t": 1798055825331
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055825331
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "indio",
+    "src": "indio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 1011.8984375,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "indio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/indio.mp3",
+        "t": 1798055825818
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055825818
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 371.4765625,
+    "y": 663.703125,
+    "plays": [
+      {
+        "file": "uña.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/u%C3%B1a.mp3",
+        "t": 1798055826300
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055826300
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "iguana",
+    "src": "iguana.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 691.6875,
+    "y": 663.703125,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 14,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 1011.8984375,
+    "y": 663.703125,
+    "plays": [
+      {
+        "file": "abeja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/abeja.mp3",
+        "t": 1798055827270
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055827270
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "unicornio",
+    "src": "unicornio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 394.21875,
+    "y": 259.46875,
+    "plays": [
+      {
+        "file": "unicornio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/unicornio.mp3",
+        "t": 1798055831420
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055831420
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "oveja",
+    "src": "oveja-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 783.6591186523438,
+    "y": 324.4810333251953,
+    "plays": [
+      {
+        "file": "oveja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oveja.mp3",
+        "t": 1798055831976
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055831976
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "avión",
+    "src": "pez.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 900.4476318359375,
+    "y": 336.97637939453125,
+    "plays": [
+      {
+        "file": "avión.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/avi%C3%B3n.mp3",
+        "t": 1798055832560
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055832560
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 970.3252258300781,
+    "y": 336.33790588378906,
+    "plays": [
+      {
+        "file": "uña.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/u%C3%B1a.mp3",
+        "t": 1798055833133
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055833133
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "uvas",
+    "src": "uvas.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 43.279998779296875,
+    "y": 522.1013031005859,
+    "plays": [
+      {
+        "file": "uvas.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uvas.mp3",
+        "t": 1798055833682
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055833682
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 809.1599731445312,
+    "y": 391.45660400390625,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055834281
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055834281
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 900.5203247070312,
+    "y": 386.6163024902344,
+    "plays": [
+      {
+        "file": "uniforme.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uniforme.mp3",
+        "t": 1798055834866
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055834866
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "elefante",
+    "src": "elefante-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 972.3817138671875,
+    "y": 391.75775146484375,
+    "plays": [
+      {
+        "file": "elefante.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/elefante.mp3",
+        "t": 1798055835492
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055835492
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "árbol",
+    "src": "arbol.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 130.3797607421875,
+    "y": 564.4820556640625,
+    "plays": [
+      {
+        "file": "árbol.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/%C3%A1rbol.mp3",
+        "t": 1798055836156
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055836156
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "uno",
+    "src": "uno.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 850.9440002441406,
+    "y": 431.4067840576172,
+    "plays": [
+      {
+        "file": "uno.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uno.mp3",
+        "t": 1798055836932
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055836932
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "oso",
+    "src": "oso-alive.svg",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 884.5793151855469,
+    "y": 455.0807342529297,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055837661
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055837661
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "águila",
+    "src": "aguila.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 969.5345153808594,
+    "y": 439.9075622558594,
+    "plays": [
+      {
+        "file": "águila.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/%C3%A1guila.mp3",
+        "t": 1798055838373
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055838373
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "abeja",
+    "src": "abeja.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 94.27568054199219,
+    "y": 628.4595642089844,
+    "plays": [
+      {
+        "file": "abeja.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/abeja.mp3",
+        "t": 1798055839007
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055839007
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 662.9739379882812,
+    "y": 628.6150207519531,
+    "plays": [
+      {
+        "file": "uniforme.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uniforme.mp3",
+        "t": 1798055839643
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055839643
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 16,
+    "label": "insecto",
+    "src": "insecto.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 865.4044494628906,
+    "y": 552.6578674316406,
+    "plays": [
+      {
+        "file": "insecto.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/insecto.mp3",
+        "t": 1798055840421
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055840421
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "uniforme",
+    "src": "traje.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "uniforme.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uniforme.mp3",
+        "t": 1798055846483
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055846483
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "uno",
+    "src": "uno.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 665.6171875,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "uno.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uno.mp3",
+        "t": 1798055847028
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055847028
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "oso",
+    "src": "oso.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 373.3125,
+    "plays": [
+      {
+        "file": "oso.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/oso.mp3",
+        "t": 1798055847575
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055847576
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "uvas",
+    "src": "uvas.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "uvas.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/uvas.mp3",
+        "t": 1798055848103
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055848103
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "unicornio",
+    "src": "unicornio.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 518.5078125,
+    "plays": [
+      {
+        "file": "unicornio.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/unicornio.mp3",
+        "t": 1798055848682
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055848682
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "uña",
+    "src": "arco.webp",
+    "disabled": true,
+    "ariaDisabled": null,
+    "example": true,
+    "ariaPressed": "true",
+    "hidden": false,
+    "x": 351.1953125,
+    "y": 663.703125,
+    "plays": [],
+    "statuses": []
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "estrella",
+    "src": "estrella.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 665.6171875,
+    "y": 663.703125,
+    "plays": [
+      {
+        "file": "estrella.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/estrella.mp3",
+        "t": 1798055849671
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055849671
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 17,
+    "label": "imán",
+    "src": "iman.webp",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "ariaPressed": "false",
+    "hidden": false,
+    "x": 980.0390625,
+    "y": 663.703125,
+    "plays": [
+      {
+        "file": "imán.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/im%C3%A1n.mp3",
+        "t": 1798055850189
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055850189
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 30,
+    "fillOrder": [
+      {
+        "wordBox": "sapo",
+        "choices": [
+          "sa",
+          "sá"
+        ]
+      },
+      {
+        "wordBox": "puso",
+        "choices": [
+          "so",
+          "se"
+        ]
+      },
+      {
+        "wordBox": "masa",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "así",
+        "choices": [
+          "sí",
+          "so"
+        ]
+      },
+      {
+        "wordBox": "supo",
+        "choices": [
+          "su",
+          "sa"
+        ]
+      },
+      {
+        "wordBox": "pase",
+        "choices": [
+          "se",
+          "si"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 74,
+    "fillOrder": [
+      {
+        "wordBox": "fama",
+        "choices": [
+          "fa",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fila",
+        "choices": [
+          "fi",
+          "fe"
+        ]
+      },
+      {
+        "wordBox": "teléfono",
+        "choices": [
+          "fo",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foca",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      },
+      {
+        "wordBox": "fecha",
+        "choices": [
+          "fe",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foto",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": 78,
+    "fillOrder": [
+      {
+        "wordBox": "jaba",
+        "choices": [
+          "ja",
+          "jo"
+        ]
+      },
+      {
+        "wordBox": "jugo",
+        "choices": [
+          "ju",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jamón",
+        "choices": [
+          "ja",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jefe",
+        "choices": [
+          "je",
+          "ja"
+        ]
+      },
+      {
+        "wordBox": "jugar",
+        "choices": [
+          "ju",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jutía",
+        "choices": [
+          "ju",
+          "ji"
+        ]
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 390,
+    "page": "flipchart-L6",
+    "label": "urraca",
+    "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+    "alt": "urraca",
+    "w": 94.9375,
+    "h": 94.9375,
+    "x": 300.03125,
+    "y": 642.21875,
+    "plays": [
+      {
+        "file": "urraca.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/urraca.mp3",
+        "t": 1798055878155
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055878155
+      }
+    ]
+  },
+  {
+    "phase": "before",
+    "size": 1366,
+    "page": "flipchart-L6",
+    "label": "urraca",
+    "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+    "alt": "urraca",
+    "w": 129.734375,
+    "h": 129.734375,
+    "x": 944.5390625,
+    "y": 446.7265625,
+    "plays": [
+      {
+        "file": "urraca.mp3",
+        "src": "http://127.0.0.1:5173/audio/voz/vocabulario/urraca.mp3",
+        "t": 1798055882245
+      }
+    ],
+    "statuses": [
+      {
+        "status": "recorded",
+        "t": 1798055882245
+      }
+    ]
+  }
+]

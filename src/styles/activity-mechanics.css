@@ -1,4 +1,4 @@
-﻿/* Professional activity mechanics â€” PaintCanvas, DibujaHost, PencilConnector.
+/* Professional activity mechanics â€” PaintCanvas, DibujaHost, PencilConnector.
  * Book palette, touch-first (â‰¥44px targets), soft premium easing.
  * Student workbook interactive surfaces only. */
 
@@ -590,7 +590,7 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
 }
 
-.am-direct-pencil__target:hover:not(:disabled),
+.am-direct-pencil__target:hover:not(:disabled):not([aria-disabled="true"]),
 .am-direct-pencil__target.is-approaching {
   transform: scale(1.05);
   border-color: #0d9488;
@@ -689,7 +689,7 @@
   line-height: 1;
   color: #0d9488;
 }
-.am-direct-pencil__left-card:hover:not(:disabled),
+.am-direct-pencil__left-card:hover:not(:disabled):not([aria-disabled="true"]),
 .am-direct-pencil__left-card.is-active {
   transform: scale(1.08);
   box-shadow:

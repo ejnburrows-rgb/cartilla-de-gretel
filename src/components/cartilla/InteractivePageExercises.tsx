@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "@/styles/interactive-exercises.css";
 import type { PageGridCell, PageRegion } from "@/lib/book-faithful";
 import { useActivityEvents, useActivityState } from "@/lib/activity-events";
@@ -204,7 +204,8 @@ export function InteractivePictureGrid({
                   className={`fp-ix-cell relative ${isVal ? "graded-correct" : ""}`}
                   style={{ ["--ix-float-delay" as string]: floatDelay(i) }}
                   onClick={() => handlePencilTap(i)}
-                  disabled={solved || (hasAnswerKey && cell.correct === undefined) || isVal || isMarking}
+                  disabled={hasAnswerKey && cell.correct === undefined}
+                  aria-disabled={solved || isVal || isMarking ? "true" : undefined}
                   aria-label={cell.caption ?? "dibujo"}
                   data-gretel-correct={cell.correct === undefined ? undefined : String(cell.correct)}
                   aria-pressed={isVal || isMarking}
@@ -410,7 +411,8 @@ export function InteractiveVowelPickOne({
                   type="button"
                   className={`fp-ix-cell relative ${isThisCorrect ? "graded-correct" : ""}`}
                   style={{ ["--ix-float-delay" as string]: floatDelay(r * 3 + cellIdx) }}
-                  disabled={cell.correct === undefined || isRowCorrect || isMarking}
+                  disabled={cell.correct === undefined}
+                  aria-disabled={isRowCorrect || isMarking ? "true" : undefined}
                   onClick={() => attempt(r, cellIdx)}
                   aria-label={cell.caption ?? "dibujo"}
                 >
@@ -735,6 +737,55 @@ function DroppableBlankSlot({
   );
 }
 
+/**
+ * Deterministic display-order helper for fill-in-blank choice sets.
+ * Keeps `page-layouts.json` faithful to the printed book scans, and leaves
+ * already-mixed sets (e.g. L24 p. 90) untouched. Only when every gradable
+ * item in a multi-item region has its sole correct answer at index 0 (such as
+ * L9 p. 30, L20 p. 74, and L21 p. 78) does it deterministically move half of
+ * the correct answers to another slot while preserving `originalIdx` for
+ * grading and persistence.
+ */
+export function orderFillChoices(
+  regionId: string,
+  items: NonNullable<PageRegion["fillItems"]>,
+): Array<Array<{ choice: NonNullable<PageRegion["fillItems"]>[number]["choices"][number]; originalIdx: number }>> {
+  const identity = items.map((item) =>
+    item.choices.map((choice, originalIdx) => ({ choice, originalIdx })),
+  );
+  const gradableIndices = items
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => item.choices.length >= 2 && item.choices.filter((c) => c.correct === true).length === 1);
+
+  if (gradableIndices.length < 2) return identity;
+  const allAtZero = gradableIndices.every(({ item }) => item.choices[0]?.correct === true);
+  if (!allAtZero) return identity;
+
+  let hash = 0;
+  for (let i = 0; i < regionId.length; i++) hash = (hash * 31 + regionId.charCodeAt(i)) >>> 0;
+
+  // Balanced deterministic patterns so sibling 6-item pages do not share the same sequence.
+  const patterns6 = [
+    [0, 1, 1, 0, 0, 1],
+    [1, 0, 0, 1, 1, 0],
+    [1, 0, 1, 0, 0, 1],
+    [0, 1, 0, 1, 1, 0],
+  ];
+  const pattern = gradableIndices.length === 6 ? patterns6[hash % patterns6.length]! : null;
+
+  gradableIndices.forEach(({ item, idx }, gPos) => {
+    const moveOut = pattern ? pattern[gPos] === 1 : (hash + gPos) % 2 === 1;
+    if (!moveOut) return;
+    const targetSlot = 1;
+    const next = [...identity[idx]!];
+    const [first] = next.splice(0, 1);
+    next.splice(Math.min(targetSlot, item.choices.length - 1), 0, first!);
+    identity[idx] = next;
+  });
+
+  return identity;
+}
+
 /** "Completa las palabras con la sílaba correcta" — tap or drag choice onto item blank. */
 export function InteractiveFillInBlank({
   region,
@@ -743,6 +794,7 @@ export function InteractiveFillInBlank({
 }: ExerciseProps) {
   const { emit: gretelEvent, record: recordEvent } = useActivityEvents();
   const items = region.fillItems ?? [];
+  const orderedChoices = useMemo(() => orderFillChoices(region.id, items), [region.id, items]);
   const [picked, setPicked] = useActivityState<Record<number, number>>("picked", {});
   const [graded, setGraded] = useActivityState("graded", false);
   const [solved, setSolved] = useActivityState("solved", false);
@@ -885,20 +937,20 @@ export function InteractiveFillInBlank({
                 isCorrect={isItemCorrect}
               />
               <div className="fp-ix-fill__choices">
-                {item.choices.map((choice, c) => {
-                  const isPicked = picked[i] === c;
+                {orderedChoices[i]!.map(({ choice, originalIdx }) => {
+                  const isPicked = picked[i] === originalIdx;
                   const g = graded ? gradeOf(isPicked, choice.correct === true) : null;
                   return (
                     <DraggableFillChoice
-                      key={c}
+                      key={originalIdx}
                       itemIdx={i}
-                      choiceIdx={c}
+                      choiceIdx={originalIdx}
                       text={choice.text}
                       isPicked={isPicked}
                       grade={g}
                       flagged={flagged}
                       disabled={flagged || isItemCorrect}
-                      onClick={() => pick(i, c)}
+                      onClick={() => pick(i, originalIdx)}
                     />
                   );
                 })}
