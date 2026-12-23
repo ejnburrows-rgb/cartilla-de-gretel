@@ -19,21 +19,11 @@ import { advanceTap, type Point, type TapPosition } from "./letter-stroke-templa
 export type TraceInputMode = "drag" | "tap";
 
 /**
- * Reads the primary pointer. Defaults to "drag" (the original behaviour) when
- * matchMedia is unavailable — jsdom under test, or an old browser — so the
- * touch experience is never accidentally degraded by a detection failure.
- * Mirrors the defensive matchMedia style already used in lib/living-motion.ts.
+ * Owner decision (Dec 23, 2026): freehand drag tracing ("libre") is the sole
+ * default everywhere, including mouse-primary desktop browsers.
  */
 export function detectTraceInputMode(): TraceInputMode {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return "drag";
-  try {
-    // Only a confident "fine and not coarse" pointer switches to tap mode.
-    // Hybrids that report coarse (touch laptops, tablets) keep tracing.
-    if (window.matchMedia("(pointer: coarse)").matches) return "drag";
-    return window.matchMedia("(pointer: fine)").matches ? "tap" : "drag";
-  } catch {
-    return "drag";
-  }
+  return "drag";
 }
 
 /** Live primary-pointer mode; re-evaluates when the pointer capability changes. */

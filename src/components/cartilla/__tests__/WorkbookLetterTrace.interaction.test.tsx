@@ -31,8 +31,7 @@ describe("WorkbookLetterTrace interaction and persistence", () => {
     vi.restoreAllMocks();
   });
 
-  it("completes tap mode when tapping checkpoints in order and supports reset", () => {
-    // Force fine pointer (mouse -> tap mode)
+  it("defaults to freehand drag mode on fine pointer (mouse) with no Puntos toggle", () => {
     vi.stubGlobal(
       "matchMedia",
       vi.fn((q: string) => ({
@@ -42,14 +41,12 @@ describe("WorkbookLetterTrace interaction and persistence", () => {
       })),
     );
 
-    const onEvent = vi.fn();
     const { container } = render(
       <ActivityContext.Provider
         value={{
           activityId: "test-trace-o",
           isolated: true,
           isCurrent: () => true,
-          onEvent,
         }}
       >
         <WorkbookLetterTrace modelText="O" />
@@ -57,34 +54,10 @@ describe("WorkbookLetterTrace interaction and persistence", () => {
     );
 
     const root = container.querySelector(".fp-trace");
-    expect(root?.getAttribute("data-mode")).toBe("tap");
+    expect(root?.getAttribute("data-mode")).toBe("drag");
     expect(root?.getAttribute("data-status")).toBe("idle");
-
-    // Tapping wrong dot emits answer:wrong
-    const inactiveDots = container.querySelectorAll('.fp-trace__dot:not(.fp-trace__dot--active)');
-    expect(inactiveDots.length).toBeGreaterThan(0);
-    fireEvent.click(inactiveDots[0]);
-    expect(onEvent).toHaveBeenCalledWith("answer:wrong", undefined);
-
-    // Tapping active dots sequentially through the entire letter O (9 points)
-    for (let i = 0; i < 9; i++) {
-      const active = container.querySelector('.fp-trace__dot--active');
-      expect(active).toBeTruthy();
-      fireEvent.click(active!);
-    }
-
-    // Now completed
-    expect(root?.getAttribute("data-status")).toBe("done");
-    expect(onEvent).toHaveBeenCalledWith("activity:complete", undefined);
-
-    // Reset button is visible
-    const resetBtn = screen.getByRole("button", { name: /Reiniciar el trazo/i });
-    expect(resetBtn).toBeTruthy();
-    fireEvent.click(resetBtn);
-
-    expect(onEvent).toHaveBeenCalledWith("activity:retry", { reason: "work-cleared" });
-    expect(root?.getAttribute("data-status")).toBe("idle");
-    expect(screen.queryByRole("button", { name: /Reiniciar el trazo/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Cambiar a modo/i })).toBeNull();
+    expect(container.querySelectorAll(".fp-trace__dot")).toHaveLength(0);
   });
 
   it("handles multi-stroke drag mode without wrong penalty between strokes and allows mid-letter reset", () => {
@@ -152,18 +125,13 @@ describe("WorkbookLetterTrace interaction and persistence", () => {
     expect(screen.queryByRole("button", { name: /Reiniciar el trazo/i })).toBeNull();
   });
 
-  it("persists and restores mode toggle override across remounts", () => {
-    // Default to drag
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn((q: string) => ({
-        matches: q === "(pointer: coarse)",
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
+  it("ignores legacy saved tap override and stays in freehand drag mode", () => {
+    localStorage.setItem(
+      "cartilla.activity.state.v1:test-override:userModeOverride",
+      JSON.stringify("tap"),
     );
 
-    const { container, unmount } = render(
+    const { container } = render(
       <ActivityContext.Provider
         value={{
           activityId: "test-override",
@@ -175,26 +143,6 @@ describe("WorkbookLetterTrace interaction and persistence", () => {
     );
 
     expect(container.querySelector(".fp-trace")?.getAttribute("data-mode")).toBe("drag");
-
-    // Click mode toggle to switch to tap mode
-    const toggle = screen.getByRole("button", { name: /Cambiar a modo puntos/i });
-    fireEvent.click(toggle);
-
-    expect(container.querySelector(".fp-trace")?.getAttribute("data-mode")).toBe("tap");
-    unmount();
-
-    // Remount: mode should be restored as "tap" from localStorage
-    const { container: remounted } = render(
-      <ActivityContext.Provider
-        value={{
-          activityId: "test-override",
-          isCurrent: () => true,
-        }}
-      >
-        <WorkbookLetterTrace modelText="A" />
-      </ActivityContext.Provider>,
-    );
-
-    expect(remounted.querySelector(".fp-trace")?.getAttribute("data-mode")).toBe("tap");
+    expect(screen.queryByRole("button", { name: /Puntos|Libres/i })).toBeNull();
   });
 });

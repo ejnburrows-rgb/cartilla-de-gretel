@@ -11,6 +11,7 @@
 import { useLayoutEffect, useMemo, useState } from "react";
 import { getPageLayout, type PageRegion } from "@/lib/book-faithful";
 import { onGretelEvent } from "@/lib/gretel-bus";
+import { getLetterTemplate } from "@/components/cartilla/letter-stroke-templates";
 import {
   getCompletedPageActivities,
   isLessonCompleted,
@@ -18,7 +19,13 @@ import {
   unmarkPageActivityCompleted,
 } from "@/lib/lesson-progress";
 
-export type RequiredActivity = { id: string; regionId: string; kind: string; label: string };
+export type RequiredActivity = {
+  id: string;
+  regionId: string;
+  kind: string;
+  label: string;
+  inlinePrompt: string;
+};
 
 const LABELS: Record<string, string> = {
   "picture-grid": "los dibujos",
@@ -30,6 +37,18 @@ const LABELS: Record<string, string> = {
   "writing-response": "tus oraciones",
   "draw-box": "tu dibujo",
   "paint-box": "el dibujo para colorear",
+};
+
+const INLINE_PROMPTS: Record<string, string> = {
+  "picture-grid": "Falta: marca los dibujos",
+  "vowel-line-match": "Falta: une con líneas",
+  "vowel-pick-one": "Falta: elige la vocal",
+  "vowel-match-all": "Falta: une las parejas",
+  "syllable-match": "Falta: encierra la sílaba",
+  "fill-in-blank": "Falta: completa las palabras",
+  "writing-response": "Falta: escribe tus oraciones",
+  "draw-box": "Falta: haz tu dibujo",
+  "paint-box": "Falta: colorea el dibujo",
 };
 
 function hasContent(region: PageRegion): boolean {
@@ -70,21 +89,38 @@ export function requiredActivitiesForPage(pageNumber: number): RequiredActivity[
       const letter = region.modelText || lastModel;
       lastModel = region.modelText || lastModel;
       if (letter) {
+        const isGuidedTrace = getLetterTemplate(letter) !== null;
         out.push({
           id,
           regionId: region.id,
           kind: region.regionType,
-          label: `el trazo de la letra ${letter}`,
+          label: isGuidedTrace
+            ? `el trazo de la letra ${letter}`
+            : `la escritura de la letra ${letter}`,
+          inlinePrompt: isGuidedTrace
+            ? `Falta: traza la letra ${letter}`
+            : `Falta: escribe la letra ${letter}`,
         });
       }
       continue;
     }
     if (LABELS[region.regionType] && hasContent(region)) {
+      if (region.regionType === "syllable-match" && region.syllable) {
+        out.push({
+          id,
+          regionId: region.id,
+          kind: region.regionType,
+          label: `las palabras con "${region.syllable}"`,
+          inlinePrompt: `Falta: encierra "${region.syllable}"`,
+        });
+        continue;
+      }
       out.push({
         id,
         regionId: region.id,
         kind: region.regionType,
         label: LABELS[region.regionType]!,
+        inlinePrompt: INLINE_PROMPTS[region.regionType]!,
       });
     }
   }

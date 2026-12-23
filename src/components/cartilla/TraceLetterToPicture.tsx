@@ -163,7 +163,14 @@ export function TraceLetterToPicture({
         {/* SVG Overlay for drawing the line */}
         <svg className="absolute inset-0 w-full h-full pointer-events-none z-10">
           <defs>
-            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+            <filter
+              id="glow"
+              filterUnits="userSpaceOnUse"
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
+            >
               <feGaussianBlur stdDeviation="4" result="blur" />
               <feComposite in="SourceGraphic" in2="blur" operator="over" />
             </filter>

@@ -29,7 +29,7 @@ import { ActivityCarousel } from "@/components/cartilla/ActivityCarousel";
 import { getPracticePictureWords } from "@/lib/vocabulary-sources";
 import { usePianoListening } from "@/hooks/usePianoListening";
 import { GretelCinematic } from "@/components/gretel/GretelCinematic";
-import { getCompletionCinematic, getLessonCinematic, type GretelCinematic as GretelCinematicSpec } from "@/content/gretel-cinematics";
+import { getCompletionCinematic, type GretelCinematic as GretelCinematicSpec } from "@/content/gretel-cinematics";
 import { GardenScene } from "@/components/cartilla/GardenScene";
 import "@/styles/interactive-exercises.css";
 import "@/styles/gretel.css";
@@ -48,7 +48,6 @@ export function Leccion() {
   const { n: nParam } = useParams({ from: "/cartilla/leccion/$n" });
   const navigate = useNavigate();
   const n = Number(nParam);
-  const [showIntro, setShowIntro] = useState(false);
   const [lessonTab, setLessonTab] = useState<"book" | "piano" | "review">(readInitialLessonTab);
   const [reviewStarted, setReviewStarted] = useState(false);
   const [completionCinematic, setCompletionCinematic] = useState<GretelCinematicSpec | null>(null);
@@ -254,6 +253,19 @@ export function Leccion() {
       setCompletionCinematic(cinematic);
       return;
     }
+    if (isLast) {
+      const doneCount = CATALOG.filter((item) => item.n === n || isLessonCompleted(item.n)).length;
+      if (doneCount < TOTAL_LESSONS) {
+        try {
+          window.sessionStorage.setItem(
+            "cartilla.lesson-ack.v1",
+            JSON.stringify({ lesson: n, doneCount }),
+          );
+        } catch {
+          /* ignore storage errors */
+        }
+      }
+    }
     advanceAfterCompletion();
   };
 
@@ -335,12 +347,6 @@ export function Leccion() {
 
         {/* Native workbook pages remain in the canonical lesson order. */}
         <div className="w-full">
-          {progressReady && showIntro && (
-            <GretelCinematic
-              cinematic={getLessonCinematic(n)}
-              onComplete={() => setShowIntro(false)}
-            />
-          )}
           {progressReady && completionCinematic && (
             <GretelCinematic
               cinematic={completionCinematic}
