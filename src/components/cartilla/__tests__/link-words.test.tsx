@@ -1,5 +1,6 @@
 /**
- * The link words above the reading: one pill per printed word.
+ * The link words above the reading: one pill per printed word, and no empty
+ * frame on the pages whose lesson has none.
  *
  * @vitest-environment jsdom
  */
@@ -31,4 +32,8 @@ describe("link words on the letter pages", () => {
     "page %i keeps its single word",
     (page, word) => expect(pillsOn(page)).toEqual([word]),
   );
+
+  it.each([57, 65, 69, 77, 81, 85, 89])("page %i has no link words and shows no empty frame", (page) => {
+    expect(pillsOn(page)).toEqual([]);
+  });
 });

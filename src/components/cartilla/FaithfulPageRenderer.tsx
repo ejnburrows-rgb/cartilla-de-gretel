@@ -589,11 +589,10 @@ function RegionView({
       );
     case "sentence-line": {
       // The box holds the lesson's link words, two spaces apart ("alto  con  bueno"
-      // on page 53): one pill per word, as the book prints separate words.
-      // Lesson 16 page 57 has none: skip the empty box.
+      // on page 53): one pill per word, as the book prints separate words. Some
+      // lessons (16, 18, 19, 21–24) have none: no empty frame.
       const words = (region.text ?? "").split(/\s{2,}/).map((word) => word.trim()).filter(Boolean);
-      if (lessonNumber === 16 && words.length === 0) return null;
-      if (words.length === 0) words.push("");
+      if (words.length === 0) return null;
       return native ? (
         <div className="fp-native-sight-words" aria-label={words.length > 1 ? "Palabras de enlace" : "Palabra de enlace"}>
           {words.map((word) => (
