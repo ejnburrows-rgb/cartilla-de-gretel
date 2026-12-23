@@ -1,0 +1,126 @@
+[
+  {
+    "variant": "head",
+    "size": 390,
+    "case": "unsigned-demo-L21-p76",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 2,
+    "forward": "76 -> 77",
+    "back": "77 -> 76",
+    "wordsAfterBack": 2,
+    "afterRefreshPage": "76",
+    "wordsAfterRefresh": 2,
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionAudioRequested": []
+  },
+  {
+    "variant": "head",
+    "size": 1366,
+    "case": "unsigned-demo-L21-p76",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 2,
+    "forward": "76 -> 77",
+    "back": "77 -> 76",
+    "wordsAfterBack": 2,
+    "afterRefreshPage": "76",
+    "wordsAfterRefresh": 2,
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionAudioRequested": []
+  },
+  {
+    "variant": "head",
+    "size": 390,
+    "case": "L24-zero-pages-terminar",
+    "credit": {},
+    "url": "/cartilla/lecciones"
+  },
+  {
+    "variant": "head",
+    "size": 390,
+    "case": "signed-in-gated-false",
+    "page1Arrow": "1: arrow locked",
+    "lesson21": "sent back to /cartilla/lecciones"
+  },
+  {
+    "variant": "head",
+    "size": 390,
+    "case": "signed-in-shipped-true",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  },
+  {
+    "variant": "head",
+    "size": 390,
+    "case": "unsigned-gated-false",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  },
+  {
+    "variant": "rebased",
+    "size": 390,
+    "case": "unsigned-demo-L21-p76",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 2,
+    "forward": "76 -> 77",
+    "back": "77 -> 76",
+    "wordsAfterBack": 2,
+    "afterRefreshPage": "76",
+    "wordsAfterRefresh": 2,
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionAudioRequested": []
+  },
+  {
+    "variant": "rebased",
+    "size": 1366,
+    "case": "unsigned-demo-L21-p76",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 2,
+    "forward": "76 -> 77",
+    "back": "77 -> 76",
+    "wordsAfterBack": 2,
+    "afterRefreshPage": "76",
+    "wordsAfterRefresh": 2,
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionAudioRequested": []
+  },
+  {
+    "variant": "rebased",
+    "size": 390,
+    "case": "L24-zero-pages-terminar",
+    "credit": {},
+    "url": "/cartilla/lecciones"
+  },
+  {
+    "variant": "rebased",
+    "size": 390,
+    "case": "signed-in-gated-false",
+    "page1Arrow": "1: arrow locked",
+    "lesson21": "sent back to /cartilla/lecciones"
+  },
+  {
+    "variant": "rebased",
+    "size": 390,
+    "case": "signed-in-shipped-true",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  },
+  {
+    "variant": "rebased",
+    "size": 390,
+    "case": "unsigned-gated-false",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  }
+]
