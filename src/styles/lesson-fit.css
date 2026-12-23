@@ -21,8 +21,8 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-  --lc-top: 12px;
-  --lc-bottom: 12px;
+  --lc-top: 6px;
+  --lc-bottom: 66px;
   --ph: calc(100cqh - var(--lc-top) - var(--lc-bottom));
   --pw: min(100cqw - 156px, var(--ph) * 1.56);
 }
@@ -31,6 +31,12 @@
     --lc-top: 8px;
     --lc-bottom: 138px;
     --pw: calc(100cqw - 20px);
+  }
+}
+@media (orientation: landscape) and (min-height: 501px) {
+  .lc-lesson-shell--fit .lc-lesson-main > nav[aria-label="Vista de la lección"] {
+    margin-top: 4px;
+    margin-bottom: 6px;
   }
 }
 @media (min-width: 601px) and (orientation: portrait) {
@@ -75,8 +81,24 @@
 /* Page frame sized to the screen. */
 .lc-lesson-shell--fit .native-lesson-viewer { width: var(--pw); max-width: none; margin: 0 auto; }
 .lc-lesson-shell--fit .native-lesson-viewer__topline { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
-/* Wave 1 (2026-10-19): page-number diamond fit — keep the rotated diamond inside the page at every size. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page__pagenum { bottom: max(12px, calc(6.5cqw * 0.2071)); }
+/* Wave 1 (2026-10-19): page-number diamond fit — keep the rotated diamond proportional and inside the page at every size. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page__pagenum {
+  width: clamp(28px, 4.4cqw, 46px);
+  height: clamp(28px, 4.4cqw, 46px);
+  bottom: 14px;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page__pagenum span {
+  font-size: clamp(13px, 2cqw, 19px);
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page__lesson {
+  bottom: 12px;
+  font-size: clamp(12px, 1.8cqw, 16px);
+  min-height: 26px;
+}
+@media (max-width: 600px) {
+  .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-left .faithful-page__pagenum { left: 11%; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-right .faithful-page__pagenum { right: 11%; }
+}
 .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page {
   width: 100%;
   height: var(--ph);
@@ -90,11 +112,11 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(var(--ph) * .022);
-  padding: calc(var(--ph) * .034) 6.5% calc(var(--ph) * .048 + 30px) 6.5%;
+  gap: calc(var(--ph) * .016);
+  padding: calc(var(--ph) * .024) 6% calc(var(--ph) * .02 + 44px) 6%;
   overflow: hidden;
 }
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-right .faithful-page__body { padding-right: 9.5%; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-right .faithful-page__body { padding-right: 8.5%; }
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity { display: flex; flex: 0 0 auto; min-height: 0; }
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:empty,
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(> .gretel-activity__content:empty) { display: none; }
@@ -103,7 +125,7 @@
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.fp-ix-grid),
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.native-syllable),
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(textarea) { flex: 1 1 0; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-region--instruction { margin: 0; font-size: clamp(17px, 2.6cqw, 32px); line-height: 1.3; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-region--instruction { margin: 0; font-size: clamp(18px, 2.8cqw, 32px); line-height: 1.25; }
 
 /* Picture grids: rows share the height; pictures fill their tiles. */
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-grid { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; gap: calc(var(--ph) * .018); }
@@ -120,13 +142,19 @@
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-cell .living-illustration > * { width: 100%; height: 100%; max-width: none; max-height: none; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-cell img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Syllable groups share the height. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable { flex: 1 1 0; min-height: min-content; grid-template-columns: clamp(48px, 9cqw, 96px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 6px 2.8cqw; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable h2 { height: 100%; min-height: 0; font-size: clamp(22px, 4.6cqw, 48px); border-width: 2px; border-color: var(--lc-teal, #1f9e94); box-shadow: 0 3px 0 #b5ddd5; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words { height: 100%; min-height: 0; grid-auto-rows: minmax(48px, 1fr); gap: clamp(6px, 1.1cqw, 12px) clamp(8px, 1.8cqw, 18px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { display: grid; place-items: center; height: 100%; min-height: 0; padding: 0 4px; border: 2px solid #9fd3ca !important; border-radius: 12px; font-size: clamp(15px, 2.9cqw, 30px); line-height: 1; letter-spacing: .02em; }
+/* Syllable groups share the height with larger readable words relative to their cards. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable { flex: 1 1 0; min-height: min-content; grid-template-columns: clamp(46px, 9cqw, 100px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 3px 2.4cqw; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable h2 { height: 100%; min-height: 0; font-size: clamp(24px, min(5.2cqw, calc(var(--ph) * .058)), 56px); border-width: 2px; border-color: var(--lc-teal, #1f9e94); box-shadow: 0 3px 0 #b5ddd5; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words { height: 100%; min-height: 0; grid-auto-rows: minmax(44px, 1fr); gap: clamp(4px, .9cqw, 10px) clamp(6px, 1.5cqw, 16px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { display: grid; place-items: center; height: 100%; min-height: 0; padding: 0 6px; border: 2px solid #9fd3ca !important; border-radius: 12px; font-size: clamp(16px, min(3.8cqw, calc(var(--ph) * .048)), 42px); line-height: 1.05; letter-spacing: .015em; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words .native-syllable__word .native-syllable__letter { display: inline-flex; align-items: center; justify-content: center; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable > p { font-size: clamp(14px, 1.8cqw, 17px); line-height: 1.25; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable > p { font-size: clamp(11px, 1.4cqw, 15px); line-height: 1.1; margin: 0; }
+@media (max-width: 600px) {
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable { grid-template-columns: 42px minmax(0, 1fr); gap: 2px 6px; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable h2 { min-height: 0; font-size: 23px; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { padding: 0 2px; font-size: clamp(15px, 4.1cqw, 18px); letter-spacing: 0; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__letter { min-width: .48em; }
+}
 
 /* Tiles lift and glow under the pointer and press in when tapped. */
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-cell,
@@ -158,28 +186,33 @@
  * single-column rule must win — never cram tracing/writing regions into
  * half the phone width with a higher-specificity two-column override. */
 @media (min-width: 601px) {
-  .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .faithful-page__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; align-content: space-evenly; align-items: start; column-gap: 5%; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .faithful-page__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: auto; align-content: space-evenly; align-items: start; column-gap: 4%; }
 }
 .lc-lesson-shell--fit .faithful-page--archetype-5 .faithful-page__body > .gretel-activity { flex: none; min-height: auto; }
 .lc-lesson-shell--fit .faithful-page--archetype-5 .faithful-page__body > .gretel-activity:not(:has(.fp-writing-line)) { grid-column: 1 / -1; }
 .lc-lesson-shell--fit .faithful-page--archetype-5 .faithful-page__body > .gretel-activity > .gretel-activity__content { align-items: center; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line { width: 100%; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-trace__svg { width: auto; height: calc(var(--ph) * .22); max-width: 100%; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-trace__svg { width: auto; height: calc(var(--ph) * .16); max-width: 100%; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-trace__footer { width: 100%; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line .am-dibuja__paper { width: 100%; height: calc(var(--ph) * .11); min-height: 72px; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .am-dibuja__paper { width: 100%; height: calc(var(--ph) * .14); min-height: 90px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line .am-dibuja__paper { width: 100%; height: clamp(64px, calc(var(--ph) * .10), 112px); min-height: 64px; aspect-ratio: auto; }
+/* "Haz un dibujo" box matches the printed book's generous lower drawing frame (~34% of page height). */
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .gretel-activity[data-gretel-activity$="-draw"] .am-dibuja__paper { width: 100%; height: clamp(200px, calc(var(--ph) * .33), 380px); min-height: 200px; aspect-ratio: auto; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .am-dibuja__paper { width: 100%; height: clamp(180px, calc(var(--ph) * .30), 340px); min-height: 180px; aspect-ratio: auto; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .am-dibuja { width: 100%; }
 /* Drawing tools stay usable: color swatches are real touch targets.
  * #717: the toolbar is control chrome, not page content — counter the page
  * zoom so tools render at true size even when the page is scaled to fit. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .am-dibuja__toolbar { gap: 8px; zoom: calc(1 / var(--lc-fit, 1)); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .am-dibuja__toolbar { gap: 8px; zoom: calc(1 / var(--lc-fit, 1)); flex-wrap: wrap; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .am-dibuja__swatches { gap: 6px; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .am-dibuja__swatch { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-/* Sentence writing: the lined box takes the room left on the page. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response { flex: 1 1 0; min-height: 0; }
+/* Sentence writing: the lined box takes the room left on the page, matching printed proportions (~28-32%). */
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response { flex: 1 1 0; min-height: 0; gap: 6px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :first-child > span { font-size: clamp(16px, 2.2cqw, 22px); line-height: 1.2; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :first-child button { min-height: 40px; font-size: clamp(12px, 1.5cqw, 14px); }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> textarea),
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> canvas) { display: flex; flex: 1 1 0; flex-direction: column; min-height: 0; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response textarea { flex: 1 1 0; height: auto; min-height: 84px; resize: none; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> canvas) { display: flex; flex: 1 1 0; flex-direction: column; min-height: 140px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > div > div:has(> canvas) { flex: 1 1 0; height: auto; min-height: 150px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response textarea { flex: 1 1 0; height: auto; min-height: 140px; resize: none; font-size: clamp(18px, 2.6cqw, 24px); line-height: 1.75; }
 
 /* Small round Anterior / Siguiente at the bottom right; Siguiente is gray
  * until the page is finished. Labels stay for screen readers. */
@@ -227,11 +260,16 @@
   align-content: center;
   align-items: center;
   column-gap: 3cqw;
+  row-gap: clamp(6px, calc(var(--ph) * .013), 16px);
 }
 .lc-lesson-shell--fit .fp-native-letter-page .faithful-page__body > .gretel-activity { display: block; grid-column: 1 / -1; }
 .lc-lesson-shell--fit .fp-native-letter-page .faithful-page__body > .gretel-activity:has(.fp-native-title) { grid-column: 1; grid-row: span 2; }
 .lc-lesson-shell--fit .fp-native-letter-page .faithful-page__body > .gretel-activity:has(.fp-native-syllables) { grid-column: 2; }
-.lc-lesson-shell--fit .fp-native-letter-page .fp-native-title { width: calc(var(--ph) * .17); min-width: 72px; font-size: calc(var(--ph) * .085); }
+.lc-lesson-shell--fit .fp-native-letter-page .fp-native-title { width: min(calc(var(--ph) * .145), 21cqw); min-width: 68px; font-size: min(calc(var(--ph) * .076), 11cqw); }
+/* 3-syllable strips (L19 Gg p.69, L22 Cc p.81) fill evenly instead of leaving 2 empty slots. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables:has(> span:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
 /* Letter pages keep the source book's exact composition and reading flow. */
 
 /* Line-matching 3 x 3 boards: the picture rows share the board height. */
@@ -241,40 +279,68 @@
 .lc-lesson-shell--fit .native-lesson-viewer__content .am-direct-pencil__row > * { height: 100%; min-height: 0; aspect-ratio: auto; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .am-direct-pencil__target img { width: 100%; height: 100%; object-fit: contain; }
 
-/* Letter pages: larger words, centered on the page. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab span { min-height: calc(var(--ph) * .068); font-size: clamp(16px, calc(var(--ph) * .032), 30px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-region--reading-sentences { font-size: clamp(16px, calc(var(--ph) * .034), 32px); }
+/* Letter pages: larger, crisper words and sentences with compact card padding so fit stays near 1.0. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables {
+  padding: clamp(4px, calc(var(--ph) * .007), 8px);
+  gap: 6px;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab {
+  gap: clamp(4px, calc(var(--ph) * .008), 10px);
+  padding: 0;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab span {
+  min-height: clamp(30px, calc(var(--ph) * .054), 56px);
+  padding: 2px 3px;
+  font-size: clamp(14.5px, min(calc(var(--ph) * .038), 4.2cqw), 38px);
+  line-height: 1.08;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-words {
+  gap: 6px 10px;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-word {
+  padding: clamp(4px, calc(var(--ph) * .008), 10px) clamp(12px, 2.4cqw, 24px);
+  font-size: clamp(18px, min(calc(var(--ph) * .04), 5.2cqw), 40px);
+  line-height: 1.05;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-region--reading-sentences {
+  padding: clamp(6px, calc(var(--ph) * .011), 14px) clamp(10px, calc(var(--ph) * .018), 20px);
+  gap: clamp(1px, calc(var(--ph) * .004), 5px);
+  font-size: clamp(16px, min(calc(var(--ph) * .034), 4.6cqw), 34px);
+  line-height: 1.24;
+}
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-region--reading-sentences p {
+  padding: clamp(1px, calc(var(--ph) * .004), 5px) 2px;
+}
 @media (orientation: landscape) {
   .lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .faithful-page__body { align-content: center; grid-template-rows: auto auto auto; }
 }
 /* Syllable groups never overlap: if five groups need more than the page
- * height, the page content is scaled to fit instead. */
+ * height, the page content scales to fit instead. */
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.native-syllable) { min-height: auto; }
 
-/* Completa: larger words and syllable choices. */
+/* Completa: larger words and syllable choices, slightly tighter box padding so sentence writing grows. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill { gap: clamp(6px, calc(var(--ph) * .012), 12px); }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__wordbox,
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__blank { font-size: clamp(18px, calc(var(--ph) * .032), 30px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__choice { min-width: 52px; min-height: 52px; font-size: clamp(18px, calc(var(--ph) * .028), 26px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__blank { font-size: clamp(18px, calc(var(--ph) * .036), 34px); line-height: 1.15; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__choice { min-width: 48px; min-height: 48px; font-size: clamp(18px, calc(var(--ph) * .030), 28px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill__check-row { margin-top: 2px; }
 .lc-lesson-shell--fit .native-lesson-viewer__stage { touch-action: pan-y pinch-zoom; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill--book-grid .fp-ix-fill__item { gap: 6px; padding: 8px 6px; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables span { font-size: clamp(15px, calc(var(--ph) * .032), 28px); padding: .3em .05em; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill--book-grid { gap: clamp(6px, calc(var(--ph) * .012), 10px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-fill--book-grid .fp-ix-fill__item { gap: 4px; padding: 6px 6px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables span { font-size: clamp(17px, min(calc(var(--ph) * .04), 5.2cqw), 38px); padding: clamp(3px, calc(var(--ph) * .007), 9px) .15em; line-height: 1.05; }
 .lc-lesson-shell--fit .fp-native-letter-page .faithful-page__body > .gretel-activity { min-height: auto; }
 /* Narrow pages: keep content clear of the wavy page edge and let words
  * shrink with the page width. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page:not(.faithful-page--edge-right) .faithful-page__body { padding-left: max(8%, 48px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-right .faithful-page__body { padding-right: max(9.5%, 48px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab span { font-size: clamp(14px, min(calc(var(--ph) * .032), 4.4cqw), 30px); padding-inline: .2em; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables span { font-size: clamp(14px, min(calc(var(--ph) * .032), 3.6cqw), 28px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page:not(.faithful-page--edge-right) .faithful-page__body { padding-left: max(7%, 38px); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--edge-right .faithful-page__body { padding-right: max(8.5%, 38px); }
 /* Letter tile beside each picture row keeps its own column on any width. */
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-pick__row { grid-template-columns: auto minmax(0, 1fr); column-gap: 2.4cqw; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-pick__letter { width: clamp(40px, 11cqw, 118px); height: auto; aspect-ratio: 1; min-width: 0; font-size: clamp(18px, 5.5cqw, 59px); }
-/* Sentence writing never hides its box: on small screens the page scales. */
-.lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.fp-writing-response) { min-height: auto; }
+/* Sentence writing never hides its box: on small screens the page scales or scrolls cleanly. */
+.lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.fp-writing-response) { min-height: auto; flex: 1 1 auto; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :first-child { flex-wrap: wrap; row-gap: 4px; }
-/* Phone-width letter pages: smaller letter circle, readable words. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-title { width: min(calc(var(--ph) * .17), 22cqw); font-size: min(calc(var(--ph) * .085), 11cqw); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab span { font-size: clamp(14px, min(calc(var(--ph) * .032), 5.6cqw), 30px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables span { font-size: clamp(14px, min(calc(var(--ph) * .032), 4.6cqw), 28px); }
 /* Very short screens (a phone held sideways, e.g. 844x390): #717 — the
  * page is allowed to grow past the viewport and the shell scrolls, instead
  * of trapping a nested scroll inside the page body that hides work rows. */
@@ -290,10 +356,10 @@
 .lc-lesson-shell--fit .faithful-page__body > .gretel-activity:has(.fp-writing-response) > .gretel-activity__content,
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response,
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> textarea) { min-height: auto; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> textarea) { min-height: 88px; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .fp-writing-response > :has(> textarea) { min-height: 140px; }
 /* Writing pages: tighter spacing between rows, so pages with several
  * drawing boxes (true-size tools, #717) still fit on a laptop screen. */
-.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .faithful-page__body { row-gap: calc(var(--ph) * .012); }
+.lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .faithful-page__body { row-gap: calc(var(--ph) * .01); }
 /* A page that is still taller than the screen at the smallest readable
  * size (e.g. a phone with three drawing boxes and their full-size tools)
  * grows and the whole screen scrolls — nothing is ever cut off or hidden
