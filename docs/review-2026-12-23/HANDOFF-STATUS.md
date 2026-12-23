@@ -12,7 +12,7 @@ Every "Current status" line from the handoff, filled in on December 23, 2026. Ev
 | `vercel.json` deploymentEnabled | `true`: a merge publishes by itself. The repo's own policy check says it must be off, so that check fails on main and here |
 | GitHub checks | Not running: "The job was not started because your account is locked due to a billing issue." [Run 50702878454](https://github.com/ejnburrows-rgb/cartilla-de-gretel/actions/runs/50702878454) |
 | Branch | `arena/17b886db-cartilla-de-gretel`. The handoff asked for `review/dec23-fixes-<agent>`; this workspace is locked to one branch name |
-| Draft PR | PR_URL |
+| Draft PR | https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1337 |
 
 ## Section 2: defects
 

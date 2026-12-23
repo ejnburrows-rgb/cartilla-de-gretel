@@ -12,7 +12,7 @@ Every line below was read from Git, GitHub or the code on this date. Anything th
 | Automatic publishing | `vercel.json` → `git.deploymentEnabled: true`. **A merge to main publishes by itself.** `docs/OWNER-VISUAL-STATUS.md` still says `false` and is out of date | `vercel.json` |
 | GitHub checks | **Not running.** "The job was not started because your account is locked due to a billing issue." | [run 50702878454](https://github.com/ejnburrows-rgb/cartilla-de-gretel/actions/runs/50702878454), Dec 21. This was still the newest run on Dec 23 before this branch was pushed |
 | Branch | `arena/17b886db-cartilla-de-gretel` | The handoff asked for `review/dec23-fixes-<agent>`. This workspace is locked to one pre-named branch, so the name differs. It is still one new branch, cut from current main |
-| Draft PR | recorded in `HANDOFF-STATUS.md` once opened | |
+| Draft PR | https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1337 | |
 
 ## Tests on untouched main
 
