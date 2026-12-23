@@ -1,0 +1,874 @@
+{
+  "base": "https://cartilla-de-gretel.vercel.app",
+  "ts": "2026-12-23T19:13:37.002Z",
+  "matchLines": [
+    {
+      "printed": 11,
+      "size": 390,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "elefante",
+        "erizo",
+        "estrella"
+      ],
+      "lineCountAfter": 4,
+      "afterRefreshCount": 4,
+      "measured": [
+        {
+          "picture": "elefante",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": -125.4,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "erizo",
+          "example": false,
+          "sw": "4.8",
+          "dx": -88.1,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "escalera",
+          "example": true,
+          "sw": "3",
+          "dx": -88.1,
+          "dy": 125.4,
+          "visiblePercent": 88
+        },
+        {
+          "picture": "estrella",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": 125.4,
+          "visiblePercent": 100
+        }
+      ]
+    },
+    {
+      "printed": 14,
+      "size": 390,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "imán",
+        "iglú",
+        "igual",
+        "indio"
+      ],
+      "lineCountAfter": 5,
+      "afterRefreshCount": 5,
+      "measured": [
+        {
+          "picture": "imán",
+          "example": false,
+          "sw": "4.8",
+          "dx": -88.1,
+          "dy": -125.4,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "iglú",
+          "example": false,
+          "sw": "4.8",
+          "dx": 88.1,
+          "dy": -125.4,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "igual",
+          "example": false,
+          "sw": "4.8",
+          "dx": -88.1,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "indio",
+          "example": false,
+          "sw": "4.8",
+          "dx": 88.1,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "iguana",
+          "example": true,
+          "sw": "3",
+          "dx": 0,
+          "dy": 125.4,
+          "visiblePercent": 93
+        }
+      ]
+    },
+    {
+      "printed": 17,
+      "size": 390,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "uniforme",
+        "uno",
+        "uvas",
+        "unicornio"
+      ],
+      "lineCountAfter": 5,
+      "afterRefreshCount": 5,
+      "measured": [
+        {
+          "picture": "uniforme",
+          "example": false,
+          "sw": "4.8",
+          "dx": -88.1,
+          "dy": -125.4,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uno",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": -125.4,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uvas",
+          "example": false,
+          "sw": "4.8",
+          "dx": -88.1,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "unicornio",
+          "example": false,
+          "sw": "4.8",
+          "dx": 88.1,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uña",
+          "example": true,
+          "sw": "3",
+          "dx": -88.1,
+          "dy": 125.4,
+          "visiblePercent": 88
+        }
+      ]
+    },
+    {
+      "printed": 11,
+      "size": 1366,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "elefante",
+        "erizo",
+        "estrella"
+      ],
+      "lineCountAfter": 4,
+      "afterRefreshCount": 4,
+      "measured": [
+        {
+          "picture": "elefante",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": -144.7,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "erizo",
+          "example": false,
+          "sw": "4.8",
+          "dx": -313.7,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "escalera",
+          "example": true,
+          "sw": "3",
+          "dx": -313.7,
+          "dy": 144.7,
+          "visiblePercent": 77
+        },
+        {
+          "picture": "estrella",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": 144.7,
+          "visiblePercent": 100
+        }
+      ]
+    },
+    {
+      "printed": 14,
+      "size": 1366,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "imán",
+        "iglú",
+        "igual",
+        "indio"
+      ],
+      "lineCountAfter": 5,
+      "afterRefreshCount": 5,
+      "measured": [
+        {
+          "picture": "imán",
+          "example": false,
+          "sw": "4.8",
+          "dx": -319.7,
+          "dy": -144.7,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "iglú",
+          "example": false,
+          "sw": "4.8",
+          "dx": 319.7,
+          "dy": -144.7,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "igual",
+          "example": false,
+          "sw": "4.8",
+          "dx": -319.7,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "indio",
+          "example": false,
+          "sw": "4.8",
+          "dx": 319.7,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "iguana",
+          "example": true,
+          "sw": "3",
+          "dx": 0,
+          "dy": 144.7,
+          "visiblePercent": 71
+        }
+      ]
+    },
+    {
+      "printed": 17,
+      "size": 1366,
+      "filterUnits": "userSpaceOnUse",
+      "existingBefore": 1,
+      "connected": [
+        "uniforme",
+        "uno",
+        "uvas",
+        "unicornio"
+      ],
+      "lineCountAfter": 5,
+      "afterRefreshCount": 5,
+      "measured": [
+        {
+          "picture": "uniforme",
+          "example": false,
+          "sw": "4.8",
+          "dx": -313.7,
+          "dy": -144.7,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uno",
+          "example": false,
+          "sw": "4.8",
+          "dx": 0,
+          "dy": -144.7,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uvas",
+          "example": false,
+          "sw": "4.8",
+          "dx": -313.7,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "unicornio",
+          "example": false,
+          "sw": "4.8",
+          "dx": 313.7,
+          "dy": 0,
+          "visiblePercent": 100
+        },
+        {
+          "picture": "uña",
+          "example": true,
+          "sw": "3",
+          "dx": -313.7,
+          "dy": 144.7,
+          "visiblePercent": 77
+        }
+      ]
+    }
+  ],
+  "limpiar": [
+    {
+      "printed": 51,
+      "size": 390,
+      "inkFirst": 7203,
+      "eraserBeforeClear": "true",
+      "inkAfterClear": 0,
+      "eraserAfterClear": "false",
+      "inkAfterStroke": 7199
+    },
+    {
+      "printed": 78,
+      "size": 390,
+      "inkFirst": 4890,
+      "eraserBeforeClear": "true",
+      "inkAfterClear": 0,
+      "eraserAfterClear": "false",
+      "inkAfterStroke": 4893
+    },
+    {
+      "printed": 51,
+      "size": 1366,
+      "inkFirst": 2956,
+      "eraserBeforeClear": "true",
+      "inkAfterClear": 0,
+      "eraserAfterClear": "false",
+      "inkAfterStroke": 2956
+    },
+    {
+      "printed": 78,
+      "size": 1366,
+      "inkFirst": 3394,
+      "eraserBeforeClear": "true",
+      "inkAfterClear": 0,
+      "eraserAfterClear": "false",
+      "inkAfterStroke": 3379
+    }
+  ],
+  "celebration": [
+    {
+      "size": 390,
+      "case": "L24 alone (0/24 before)",
+      "finalCelebration": false,
+      "milestone": false,
+      "url": "/cartilla/lecciones"
+    },
+    {
+      "size": 390,
+      "case": "20/24 after L24",
+      "finalCelebration": false,
+      "milestone": false,
+      "url": "/cartilla/lecciones"
+    },
+    {
+      "size": 390,
+      "case": "24/24 finishing L24",
+      "finalCelebration": true,
+      "milestone": false,
+      "url": "/cartilla/leccion/24"
+    },
+    {
+      "size": 390,
+      "case": "24/24 finishing L5 last",
+      "finalCelebration": true,
+      "milestone": false,
+      "url": "/cartilla/leccion/5"
+    },
+    {
+      "size": 1366,
+      "case": "L24 alone (0/24 before)",
+      "finalCelebration": false,
+      "milestone": false,
+      "url": "/cartilla/lecciones"
+    },
+    {
+      "size": 1366,
+      "case": "20/24 after L24",
+      "finalCelebration": false,
+      "milestone": false,
+      "url": "/cartilla/lecciones"
+    },
+    {
+      "size": 1366,
+      "case": "24/24 finishing L24",
+      "finalCelebration": true,
+      "milestone": false,
+      "url": "/cartilla/leccion/24"
+    },
+    {
+      "size": 1366,
+      "case": "24/24 finishing L5 last",
+      "finalCelebration": true,
+      "milestone": false,
+      "url": "/cartilla/leccion/5"
+    }
+  ],
+  "demoPanel": [
+    {
+      "size": 360,
+      "cerrarPressablePercent": 100,
+      "coveredBy": [],
+      "panelClosed": true,
+      "pageAfter": "11"
+    },
+    {
+      "size": 390,
+      "cerrarPressablePercent": 100,
+      "coveredBy": [],
+      "panelClosed": true,
+      "pageAfter": "11"
+    },
+    {
+      "size": 430,
+      "cerrarPressablePercent": 100,
+      "coveredBy": [],
+      "panelClosed": true,
+      "pageAfter": "11"
+    },
+    {
+      "size": 1366,
+      "cerrarPressablePercent": 100,
+      "coveredBy": [],
+      "panelClosed": true,
+      "pageAfter": "11"
+    }
+  ],
+  "titles": {
+    "list": {
+      "390": [
+        "Lección 7: La consonante Mm",
+        "Lección 8: La consonante Pp",
+        "Lección 9: La consonante Ss",
+        "Lección 10: La consonante Tt",
+        "Lección 11: La consonante Dd",
+        "Lección 12: La consonante Ll",
+        "Lección 13: La consonante Nn",
+        "Lección 14: La consonante Ññ",
+        "Lección 15: La consonante Bb",
+        "Lección 16: La consonante Vv",
+        "Lección 17: La consonante Rr",
+        "Lección 18: La consonante rr",
+        "18",
+        "RR",
+        "Lección 19: La consonante Gg",
+        "Lección 20: La consonante Ff",
+        "Lección 21: La consonante Jj",
+        "Lección 22: La consonante Cc",
+        "Lección 23: La consonante Yy",
+        "Lección 24: La consonante Zz"
+      ],
+      "1366": [
+        "Lección 7: La consonante Mm",
+        "Lección 8: La consonante Pp",
+        "Lección 9: La consonante Ss",
+        "Lección 10: La consonante Tt",
+        "Lección 11: La consonante Dd",
+        "Lección 12: La consonante Ll",
+        "Lección 13: La consonante Nn",
+        "Lección 14: La consonante Ññ",
+        "Lección 15: La consonante Bb",
+        "Lección 16: La consonante Vv",
+        "Lección 17: La consonante Rr",
+        "Lección 18: La consonante rr",
+        "18",
+        "RR",
+        "Lección 19: La consonante Gg",
+        "Lección 20: La consonante Ff",
+        "Lección 21: La consonante Jj",
+        "Lección 22: La consonante Cc",
+        "Lección 23: La consonante Yy",
+        "Lección 24: La consonante Zz"
+      ]
+    },
+    "lesson18": {
+      "390": [
+        "Lección 7 — La consonante Mm",
+        "Lección 8 — La consonante Pp",
+        "Lección 9 — La consonante Ss",
+        "Lección 10 — La consonante Tt",
+        "Lección 11 — La consonante Dd",
+        "Lección 12 — La consonante Ll",
+        "Lección 13 — La consonante Nn",
+        "Lección 14 — La consonante Ññ",
+        "Lección 15 — La consonante Bb",
+        "Lección 16 — La consonante Vv",
+        "Lección 17 — La consonante Rr",
+        "Lección 18 — La consonante rr",
+        "Lección 19 — La consonante Gg",
+        "Lección 20 — La consonante Ff",
+        "Lección 21 — La consonante Jj",
+        "Lección 22 — La consonante Cc",
+        "Lección 23 — La consonante Yy",
+        "Lección 24 — La consonante Zz",
+        "Lección 18 · páginas 63-66",
+        "Lección 18 · rr",
+        "rr",
+        "Haz un dibujo que represente una palabra que contenga la letra rr.",
+        "Lección 18"
+      ],
+      "1366": [
+        "Lección 7 — La consonante Mm",
+        "Lección 8 — La consonante Pp",
+        "Lección 9 — La consonante Ss",
+        "Lección 10 — La consonante Tt",
+        "Lección 11 — La consonante Dd",
+        "Lección 12 — La consonante Ll",
+        "Lección 13 — La consonante Nn",
+        "Lección 14 — La consonante Ññ",
+        "Lección 15 — La consonante Bb",
+        "Lección 16 — La consonante Vv",
+        "Lección 17 — La consonante Rr",
+        "Lección 18 — La consonante rr",
+        "Lección 19 — La consonante Gg",
+        "Lección 20 — La consonante Ff",
+        "Lección 21 — La consonante Jj",
+        "Lección 22 — La consonante Cc",
+        "Lección 23 — La consonante Yy",
+        "Lección 24 — La consonante Zz",
+        "Lección 18 · páginas 63-66",
+        "Lección 18 · rr",
+        "rr",
+        "Haz un dibujo que represente una palabra que contenga la letra rr.",
+        "Lección 18"
+      ]
+    },
+    "practice": {
+      "390": [
+        "Lección 7: La consonante Mm",
+        "Lección 8: La consonante Pp",
+        "Lección 9: La consonante Ss",
+        "Lección 10: La consonante Tt",
+        "Lección 11: La consonante Dd",
+        "Lección 12: La consonante Ll",
+        "Lección 13: La consonante Nn",
+        "Lección 14: La consonante Ññ",
+        "Lección 15: La consonante Bb",
+        "Lección 16: La consonante Vv",
+        "Lección 17: La consonante Rr",
+        "Lección 18: La consonante rr",
+        "Lección 19: La consonante Gg",
+        "Lección 20: La consonante Ff",
+        "Lección 21: La consonante Jj",
+        "Lección 22: La consonante Cc",
+        "Lección 23: La consonante Yy",
+        "Lección 24: La consonante Zz"
+      ],
+      "1366": [
+        "Lección 7: La consonante Mm",
+        "Lección 8: La consonante Pp",
+        "Lección 9: La consonante Ss",
+        "Lección 10: La consonante Tt",
+        "Lección 11: La consonante Dd",
+        "Lección 12: La consonante Ll",
+        "Lección 13: La consonante Nn",
+        "Lección 14: La consonante Ññ",
+        "Lección 15: La consonante Bb",
+        "Lección 16: La consonante Vv",
+        "Lección 17: La consonante Rr",
+        "Lección 18: La consonante rr",
+        "Lección 19: La consonante Gg",
+        "Lección 20: La consonante Ff",
+        "Lección 21: La consonante Jj",
+        "Lección 22: La consonante Cc",
+        "Lección 23: La consonante Yy",
+        "Lección 24: La consonante Zz"
+      ]
+    },
+    "flipchart": {
+      "390": [],
+      "1366": []
+    },
+    "presentar18": {
+      "390": [
+        "Lección 18 · Flipchart",
+        "La consonante rr",
+        "rr",
+        "Lámina 42 · Lección 18"
+      ],
+      "1366": [
+        "Lección 18 · Flipchart",
+        "La consonante rr",
+        "rr",
+        "Lámina 42 · Lección 18"
+      ]
+    }
+  },
+  "linkWordsAndFrames": [
+    {
+      "printed": 29,
+      "size": 390,
+      "pillTexts": [
+        "es",
+        "de",
+        "un",
+        "está",
+        "en",
+        "la",
+        "el"
+      ],
+      "pillCount": 7,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 33,
+      "size": 390,
+      "pillTexts": [
+        "tiene",
+        "patio",
+        "no"
+      ],
+      "pillCount": 3,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 37,
+      "size": 390,
+      "pillTexts": [
+        "son",
+        "están"
+      ],
+      "pillCount": 2,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 45,
+      "size": 390,
+      "pillTexts": [
+        "esa",
+        "a"
+      ],
+      "pillCount": 2,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 53,
+      "size": 390,
+      "pillTexts": [
+        "alto",
+        "con",
+        "bueno"
+      ],
+      "pillCount": 3,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 65,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 69,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 77,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 81,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 85,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 89,
+      "size": 390,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 29,
+      "size": 1366,
+      "pillTexts": [
+        "es",
+        "de",
+        "un",
+        "está",
+        "en",
+        "la",
+        "el"
+      ],
+      "pillCount": 7,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 33,
+      "size": 1366,
+      "pillTexts": [
+        "tiene",
+        "patio",
+        "no"
+      ],
+      "pillCount": 3,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 37,
+      "size": 1366,
+      "pillTexts": [
+        "son",
+        "están"
+      ],
+      "pillCount": 2,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 45,
+      "size": 1366,
+      "pillTexts": [
+        "esa",
+        "a"
+      ],
+      "pillCount": 2,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 53,
+      "size": 1366,
+      "pillTexts": [
+        "alto",
+        "con",
+        "bueno"
+      ],
+      "pillCount": 3,
+      "emptyPills": 0,
+      "wrapperCount": 1,
+      "ariaLabels": [
+        "Palabras de enlace"
+      ]
+    },
+    {
+      "printed": 65,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 69,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 77,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 81,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 85,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    },
+    {
+      "printed": 89,
+      "size": 1366,
+      "pillTexts": [],
+      "pillCount": 0,
+      "emptyPills": 0,
+      "wrapperCount": 0,
+      "ariaLabels": []
+    }
+  ]
+}
