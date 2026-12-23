@@ -48,6 +48,19 @@ describe("learnerScope", () => {
     expect(learnerScope()).toBe("anonymous");
   });
 
+  it("returns student scope when a real session exists even when VITE_CRM_REVIEW is true in production", () => {
+    vi.spyOn(demoSession, "getDemoStudentSession").mockReturnValue(null);
+    vi.stubEnv("VITE_CRM_REVIEW", "true");
+    // @ts-ignore
+    import.meta.env.MODE = "production";
+    localStorage.setItem("cartilla.student-session.v1", JSON.stringify({
+      classId: "class-real",
+      studentId: "student-real",
+    }));
+
+    expect(learnerScope()).toBe("student:class-real:student-real");
+  });
+
   it("returns student scope when valid session exists in localStorage", () => {
     vi.spyOn(demoSession, "getDemoStudentSession").mockReturnValue(null);
     localStorage.setItem("cartilla.student-session.v1", JSON.stringify({

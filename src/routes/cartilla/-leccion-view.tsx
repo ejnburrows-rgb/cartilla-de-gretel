@@ -302,26 +302,28 @@ export function Leccion() {
         >
           <ArrowLeft className="w-5 h-5" /> Mis lecciones
         </Link>
-        <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
-          <span>Ir a lección:</span>
-          <select
-            aria-label="Cambiar de lección"
-            value={String(n)}
-            onChange={(e) => {
-              const targetN = e.target.value;
-              if (targetN) {
-                navigate({ to: "/cartilla/leccion/$n", params: { n: targetN } });
-              }
-            }}
-            className="rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 shadow-2xs"
-          >
-            {CATALOG.map((item) => (
-              <option key={item.n} value={String(item.n)}>
-                Lección {item.n} — {item.title}
-              </option>
-            ))}
-          </select>
-        </label>
+        {demoNavigation && (
+          <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
+            <span>Ir a lección:</span>
+            <select
+              aria-label="Cambiar de lección"
+              value={String(n)}
+              onChange={(e) => {
+                const targetN = e.target.value;
+                if (targetN) {
+                  navigate({ to: "/cartilla/leccion/$n", params: { n: targetN } });
+                }
+              }}
+              className="rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 shadow-2xs"
+            >
+              {CATALOG.map((item) => (
+                <option key={item.n} value={String(item.n)}>
+                  Lección {item.n} — {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </header>
       <DemoControlCenter currentLesson={n} floating />
       {saveFailed && <p role="alert" className="mx-3 rounded-xl bg-amber-100 p-3 text-amber-950">No se pudo guardar tu trabajo. Mantén esta página abierta y libera espacio en este navegador antes de salir.</p>}

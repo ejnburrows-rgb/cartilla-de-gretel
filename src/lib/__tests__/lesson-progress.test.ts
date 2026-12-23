@@ -113,4 +113,78 @@ describe("demonstration navigation", () => {
       vi.resetModules();
     }
   });
+
+  it.each(["true", "false", ""])(
+    "keeps a real signed-in student sequentially gated when VITE_CRM_REVIEW=%s in production",
+    async (flag) => {
+      const realStudent = {
+        studentId: "s-real",
+        studentName: "Ana Ruiz",
+        studentCode: "ANARU",
+        classId: "c-real",
+        className: "Clase Real",
+      };
+      localStorage.clear();
+      sessionStorage.clear();
+      localStorage.setItem("cartilla.student-session.v1", JSON.stringify(realStudent));
+      vi.resetModules();
+      vi.stubEnv("MODE", "production");
+      vi.stubEnv("VITE_CRM_REVIEW", flag);
+      try {
+        const mod = await import("../lesson-progress");
+        expect(mod.isDemoNavigationEnabled()).toBe(false);
+        expect(mod.isLessonUnlocked(1)).toBe(true);
+        expect(mod.isLessonUnlocked(2)).toBe(false);
+        expect(mod.isLessonUnlocked(21)).toBe(false);
+        mod.markLessonCompleted(1);
+        expect(mod.isLessonUnlocked(2)).toBe(true);
+        expect(mod.isLessonUnlocked(21)).toBe(false);
+      } finally {
+        vi.unstubAllEnvs();
+        vi.resetModules();
+      }
+    },
+  );
+
+  it("keeps demo student and unsigned visitor browsing open under VITE_CRM_REVIEW=true without wiping real session", async () => {
+    const realStudent = {
+      studentId: "s-real",
+      studentName: "Ana Ruiz",
+      studentCode: "ANARU",
+      classId: "c-real",
+      className: "Clase Real",
+    };
+    localStorage.clear();
+    sessionStorage.clear();
+    vi.resetModules();
+    vi.stubEnv("MODE", "production");
+    vi.stubEnv("VITE_CRM_REVIEW", "true");
+    try {
+      const mod = await import("../lesson-progress");
+      // Unsigned visitor
+      expect(mod.isDemoNavigationEnabled()).toBe(true);
+      expect(mod.isLessonUnlocked(21)).toBe(true);
+
+      // Explicit demo student session with real student stored in localStorage
+      localStorage.setItem("cartilla.student-session.v1", JSON.stringify(realStudent));
+      const seed = await import("../seed-data");
+      const demo = await import("../demo-student-session");
+      seed.startTeacherReview();
+      const cls = seed.listSeedClasses()[0];
+      const student = seed.getSeedClass(cls.id).students[0];
+      demo.startDemoStudentSession(cls.id, student.id);
+
+      expect(mod.isDemoNavigationEnabled()).toBe(true);
+      expect(mod.isLessonUnlocked(21)).toBe(true);
+      expect(JSON.parse(localStorage.getItem("cartilla.student-session.v1")!)).toEqual(realStudent);
+
+      // Ending demo student restores real student gating immediately
+      demo.endDemoStudentSession();
+      expect(mod.isDemoNavigationEnabled()).toBe(false);
+      expect(mod.isLessonUnlocked(21)).toBe(false);
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
 });

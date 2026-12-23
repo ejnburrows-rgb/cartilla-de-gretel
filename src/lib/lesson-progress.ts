@@ -56,20 +56,22 @@ export function setDemoSkipEnabled(enabled: boolean) {
 
 /** Demonstration mode: every lesson and Workbook page can be opened without
  * marking any exercise complete. A signed-in real student keeps the normal
- * sequential progression. */
+ * sequential progression even when VITE_CRM_REVIEW is enabled. */
 export function isDemoNavigationEnabled(): boolean {
   return isDemoSkipEnabled() && !getStudentSession();
 }
 
-/** Open access exposes every lesson; otherwise preserve the sequential rule. */
+/** Demo sessions expose every lesson; signed-in real students keep the sequential rule. */
 export function isLessonUnlocked(n: number): boolean {
-  if (
-    import.meta.env.VITE_CRM_REVIEW === "true" &&
-    import.meta.env.MODE !== "test"
-  ) {
-    return true;
+  if (!getStudentSession()) {
+    if (
+      import.meta.env.VITE_CRM_REVIEW === "true" &&
+      import.meta.env.MODE !== "test"
+    ) {
+      return true;
+    }
+    if (isDemoNavigationEnabled()) return true;
   }
-  if (isDemoNavigationEnabled()) return true;
   if (n <= 1) return true;
   return read().has(n - 1);
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "before",
+    "size": 390,
+    "case": "signed-in student",
+    "page1Arrow": "1 -> 2",
+    "demoButtonVisible": true,
+    "lessonJumperVisible": true,
+    "lesson21": "opens on page 75",
+    "sessionPreserved": true
+  },
+  {
+    "mode": "before",
+    "size": 1366,
+    "case": "signed-in student",
+    "page1Arrow": "1 -> 2",
+    "demoButtonVisible": true,
+    "lessonJumperVisible": true,
+    "lesson21": "opens on page 75",
+    "sessionPreserved": true
+  }
+]

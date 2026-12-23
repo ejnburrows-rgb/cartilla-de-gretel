@@ -38,6 +38,7 @@ vi.mock("@/lib/student.functions", () => ({ getMyProgress: vi.fn(), saveLastPage
 vi.mock("@/lib/student-session", () => ({ useStudentSession: () => identity.session, recordEvent: vi.fn() }));
 vi.mock("@/lib/lesson-progress", () => ({
   useLessonProgress: vi.fn(),
+  isLessonCompleted: () => false,
   isLessonUnlocked: () => identity.unlocked,
   isDemoNavigationEnabled: () => identity.demoNavigation,
   markLessonCompleted: vi.fn(),

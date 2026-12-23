@@ -27,6 +27,7 @@ import {
   setDemoSkipEnabled,
   resetProgress,
 } from "@/lib/lesson-progress";
+import { getStudentSession } from "@/lib/student-session";
 
 const CUSTOM_TEACHERS_KEY = "cartilla.demo.custom-teachers.v1";
 
@@ -94,9 +95,10 @@ export function DemoControlCenter({
   const isStudentBookMode = location.pathname.includes("/cartilla/leccion/");
 
   useEffect(() => {
-    // Ensure demo teacher session is initialized so students & classes are available immediately
+    // Ensure demo teacher session is initialized so students & classes are available immediately,
+    // except when a real student is signed in.
     try {
-      if (typeof seedData.startTeacherReview === "function") {
+      if (!getStudentSession() && typeof seedData.startTeacherReview === "function") {
         seedData.startTeacherReview();
       }
     } catch {
@@ -233,6 +235,10 @@ export function DemoControlCenter({
       /* ignore */
     }
   };
+
+  if (getStudentSession()) {
+    return null;
+  }
 
   if (floating && !floatingOpen) {
     return (
