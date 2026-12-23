@@ -1,0 +1,874 @@
+[
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "picture": "alas",
+  "example": false,
+  "dx": 99.69,
+  "dy": -46.77,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "picture": "abeja",
+  "example": true,
+  "dx": 187.92,
+  "dy": -46.77,
+  "visiblePercent": 84
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "picture": "aguja",
+  "example": false,
+  "dx": 99.69,
+  "dy": 46.77,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "picture": "avión",
+  "example": false,
+  "dx": 99.69,
+  "dy": 140.32,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "picture": "aro",
+  "example": false,
+  "dx": 187.92,
+  "dy": 140.32,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p8-390-normal.png"
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "normal",
+  "picture": "elefante",
+  "example": false,
+  "dx": 0,
+  "dy": -125.4,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "normal",
+  "picture": "erizo",
+  "example": false,
+  "dx": -88.07,
+  "dy": 0,
+  "visiblePercent": 4
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "normal",
+  "picture": "escalera",
+  "example": true,
+  "dx": -88.07,
+  "dy": 125.4,
+  "visiblePercent": 86
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "normal",
+  "picture": "estrella",
+  "example": false,
+  "dx": 0,
+  "dy": 125.4,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p11-390-normal.png"
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "picture": "imán",
+  "example": false,
+  "dx": -88.07,
+  "dy": -125.4,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "picture": "iglú",
+  "example": false,
+  "dx": 88.07,
+  "dy": -125.4,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "picture": "igual",
+  "example": false,
+  "dx": -88.07,
+  "dy": 0,
+  "visiblePercent": 2
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "picture": "indio",
+  "example": false,
+  "dx": 88.07,
+  "dy": 0,
+  "visiblePercent": 2
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "picture": "iguana",
+  "example": true,
+  "dx": 0,
+  "dy": 125.4,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p14-390-normal.png"
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "picture": "uniforme",
+  "example": false,
+  "dx": -88.07,
+  "dy": -125.4,
+  "visiblePercent": 100
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "picture": "uno",
+  "example": false,
+  "dx": 0,
+  "dy": -125.4,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "picture": "uvas",
+  "example": false,
+  "dx": -88.07,
+  "dy": 0,
+  "visiblePercent": 3
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "picture": "unicornio",
+  "example": false,
+  "dx": 88.07,
+  "dy": 0,
+  "visiblePercent": 2
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "picture": "uña",
+  "example": true,
+  "dx": -88.07,
+  "dy": 125.4,
+  "visiblePercent": 86
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p17-390-normal.png"
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "alas",
+  "example": false,
+  "dx": 118.3,
+  "dy": -78.76,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "abeja",
+  "example": true,
+  "dx": 221.7,
+  "dy": -78.76,
+  "visiblePercent": 87
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "aguja",
+  "example": false,
+  "dx": 118.3,
+  "dy": 78.76,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "avión",
+  "example": false,
+  "dx": 118.3,
+  "dy": 236.28,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "aro",
+  "example": false,
+  "dx": 221.7,
+  "dy": 236.28,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 390,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p8-390-ampliar.png"
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "elefante",
+  "example": false,
+  "dx": 0,
+  "dy": -210.69,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "erizo",
+  "example": false,
+  "dx": -103.39,
+  "dy": 0,
+  "visiblePercent": 3
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "escalera",
+  "example": true,
+  "dx": -103.39,
+  "dy": 210.69,
+  "visiblePercent": 85
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "estrella",
+  "example": false,
+  "dx": 0,
+  "dy": 210.69,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 390,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p11-390-ampliar.png"
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "imán",
+  "example": false,
+  "dx": -103.39,
+  "dy": -210.69,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "iglú",
+  "example": false,
+  "dx": 103.39,
+  "dy": -210.69,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "igual",
+  "example": false,
+  "dx": -103.39,
+  "dy": 0,
+  "visiblePercent": 1
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "indio",
+  "example": false,
+  "dx": 103.39,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "iguana",
+  "example": true,
+  "dx": 0,
+  "dy": 210.69,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 390,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p14-390-ampliar.png"
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "uniforme",
+  "example": false,
+  "dx": -103.39,
+  "dy": -210.69,
+  "visiblePercent": 100
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "uno",
+  "example": false,
+  "dx": 0,
+  "dy": -210.69,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "uvas",
+  "example": false,
+  "dx": -103.39,
+  "dy": 0,
+  "visiblePercent": 1
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "unicornio",
+  "example": false,
+  "dx": 103.39,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "picture": "uña",
+  "example": true,
+  "dx": -103.39,
+  "dy": 210.69,
+  "visiblePercent": 86
+ },
+ {
+  "page": 17,
+  "size": 390,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p17-390-ampliar.png"
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "alas",
+  "example": false,
+  "dx": 494.2,
+  "dy": -54.26,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "abeja",
+  "example": true,
+  "dx": 736.97,
+  "dy": -54.26,
+  "visiblePercent": 82
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "aguja",
+  "example": false,
+  "dx": 494.2,
+  "dy": 54.26,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "avión",
+  "example": false,
+  "dx": 494.2,
+  "dy": 162.79,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "aro",
+  "example": false,
+  "dx": 736.97,
+  "dy": 162.79,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p8-1366-normal.png"
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "elefante",
+  "example": false,
+  "dx": 0,
+  "dy": -144.7,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "erizo",
+  "example": false,
+  "dx": -313.69,
+  "dy": 0,
+  "visiblePercent": 1
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "escalera",
+  "example": true,
+  "dx": -313.69,
+  "dy": 144.7,
+  "visiblePercent": 77
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "estrella",
+  "example": false,
+  "dx": 0,
+  "dy": 144.7,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p11-1366-normal.png"
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "imán",
+  "example": false,
+  "dx": -319.68,
+  "dy": -144.7,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "iglú",
+  "example": false,
+  "dx": 319.68,
+  "dy": -144.7,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "igual",
+  "example": false,
+  "dx": -319.68,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "indio",
+  "example": false,
+  "dx": 319.68,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "iguana",
+  "example": true,
+  "dx": 0,
+  "dy": 144.7,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p14-1366-normal.png"
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "uniforme",
+  "example": false,
+  "dx": -313.69,
+  "dy": -144.7,
+  "visiblePercent": 100
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "uno",
+  "example": false,
+  "dx": 0,
+  "dy": -144.7,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "uvas",
+  "example": false,
+  "dx": -313.69,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "unicornio",
+  "example": false,
+  "dx": 313.69,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "picture": "uña",
+  "example": true,
+  "dx": -313.69,
+  "dy": 144.7,
+  "visiblePercent": 77
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "normal",
+  "answersSaved": "true",
+  "file": "before-p17-1366-normal.png"
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "alas",
+  "example": false,
+  "dx": 351.96,
+  "dy": -69.51,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "abeja",
+  "example": true,
+  "dx": 526.98,
+  "dy": -69.51,
+  "visiblePercent": 51
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "aguja",
+  "example": false,
+  "dx": 351.96,
+  "dy": 69.51,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "avión",
+  "example": false,
+  "dx": 351.96,
+  "dy": 208.54,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "aro",
+  "example": false,
+  "dx": 526.98,
+  "dy": 208.54,
+  "visiblePercent": 100
+ },
+ {
+  "page": 8,
+  "size": 1366,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p8-1366-ampliar.png"
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "elefante",
+  "example": false,
+  "dx": 0,
+  "dy": -185.37,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "erizo",
+  "example": false,
+  "dx": -229.36,
+  "dy": 0,
+  "visiblePercent": 2
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "escalera",
+  "example": true,
+  "dx": -229.36,
+  "dy": 185.37,
+  "visiblePercent": 45
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "estrella",
+  "example": false,
+  "dx": 0,
+  "dy": 185.37,
+  "visiblePercent": 0
+ },
+ {
+  "page": 11,
+  "size": 1366,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p11-1366-ampliar.png"
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "imán",
+  "example": false,
+  "dx": -229.36,
+  "dy": -185.37,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "iglú",
+  "example": false,
+  "dx": 229.36,
+  "dy": -185.37,
+  "visiblePercent": 100
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "igual",
+  "example": false,
+  "dx": -229.36,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "indio",
+  "example": false,
+  "dx": 229.36,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "iguana",
+  "example": true,
+  "dx": 0,
+  "dy": 185.37,
+  "visiblePercent": 0
+ },
+ {
+  "page": 14,
+  "size": 1366,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p14-1366-ampliar.png"
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "uniforme",
+  "example": false,
+  "dx": -229.36,
+  "dy": -185.37,
+  "visiblePercent": 100
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "uno",
+  "example": false,
+  "dx": 0,
+  "dy": -185.37,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "uvas",
+  "example": false,
+  "dx": -229.36,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "unicornio",
+  "example": false,
+  "dx": 229.36,
+  "dy": 0,
+  "visiblePercent": 0
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "picture": "uña",
+  "example": true,
+  "dx": -229.36,
+  "dy": 185.37,
+  "visiblePercent": 46
+ },
+ {
+  "page": 17,
+  "size": 1366,
+  "mode": "ampliar",
+  "answersSaved": "true",
+  "file": "before-p17-1366-ampliar.png"
+ }
+]
