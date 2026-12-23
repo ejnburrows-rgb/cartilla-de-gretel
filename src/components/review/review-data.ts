@@ -116,21 +116,6 @@ export interface AreaStatus {
 /** Filled from docs/review-2026-11-16/VERIFICATION.md. */
 export const AREA_STATUS: AreaStatus[] = [];
 
-const GAME_SLUGS: [string, string][] = [
-  ["Cow game", "cow-game-m"],
-  ["Butterfly garden", "mariposas-p"],
-  ["Payaso Chano", "payaso-chano-ss"],
-  ["Vocal A", "vocal-a"],
-  ["Fonética P", "fonetica-p"],
-  ["Sílabas O", "silabas-o"],
-  ["Sílabas M", "silabas-m"],
-  ["Sílabas P", "silabas-p"],
-  ["Rima P", "rima-p"],
-  ["Palabras por minuto", "palabras-minuto-p"],
-  ["Dibujos O", "dibujos-o"],
-  ["Completar palabras", "completar-palabras"],
-];
-
 export const QUICK_LINKS: { group: string; links: ReviewLink[] }[] = [
   {
     group: "Cover and opening",
@@ -161,7 +146,13 @@ export const QUICK_LINKS: { group: string; links: ReviewLink[] }[] = [
   },
   {
     group: "Games — existing routes, not A/B approvals",
-    links: GAME_SLUGS.map(([label, slug]) => ({ label, href: `/cartilla/juego/${slug}` })),
+    links: toLinks([
+      ["Cow game", "/cartilla/juego/cow-game-m"],
+      ["Butterfly garden", "/cartilla/juego/mariposas-p"],
+      ["Payaso Chano", "/cartilla/juego/payaso-chano-ss"],
+      ["Palabras por minuto", "/cartilla/juego/palabras-minuto-p"],
+      ["Piano Hablador", "/cartilla/practica?family=1&lesson=9&activity=piano"],
+    ]),
   },
   {
     group: "Voice",

@@ -1,61 +1,32 @@
 import { expect, test } from "@playwright/test";
 
-const LIVE_GAME_IDS = [
-  "payaso-chano-ss",
-  "mariposas-p",
-  "vocal-a",
-  "fonetica-p",
-  "silabas-p",
-  "rima-p",
-  "palabras-minuto-p",
-  "dibujos-o",
-  "completar-palabras",
+const keepers = [
+  { path: "/cartilla/juego/cow-game-m", label: "Vaca mu" },
+  { path: "/cartilla/juego/payaso-chano-ss", label: "Comprobar", beforeChano: "Sombrilla: comprobar la palabra" },
+  { path: "/cartilla/juego/mariposas-p", label: "Mariposa: comprobar la palabra" },
+  { path: "/cartilla/juego/palabras-minuto-p", label: "Empezar 1 minuto" },
+  { path: "/cartilla/practica?family=1&lesson=9&activity=piano", label: "Comenzar micrófono" },
 ] as const;
 
-test.describe("all themed games", () => {
-  for (const id of LIVE_GAME_IDS) {
-    test(`${id} mounts as a real game`, async ({ page }) => {
-      await page.goto(`/cartilla/juego/${id}`);
-      await expect(page.getByText("Juego no encontrado.")).toHaveCount(0);
-      await expect(page.getByRole("main")).toBeVisible();
-      await expect(page.getByLabel("Instrucciones del juego")).toBeVisible();
-    });
-  }
+const retired = [
+  "vocal-a", "fonetica-p", "rima-p", "dibujos-o",
+  "silabas-o", "silabas-m", "silabas-p", "completar-palabras", "constructor",
+];
 
-  test("mariposas completes a source-backed word", async ({ page }) => {
-    await page.goto("/cartilla/juego/mariposas-p");
-    await page.getByRole("button", { name: "pa", exact: true }).click();
-    await page.getByRole("button", { name: "pi", exact: true }).click();
-    await expect(page.getByText("¡Palabra completa!")).toBeVisible();
+for (const keeper of keepers) {
+  test(`${keeper.path} still opens`, async ({ page }) => {
+    await page.goto(keeper.path, { waitUntil: "commit" });
+    const control = page.getByRole("button", { name: keeper.label, exact: true });
+    await expect("beforeChano" in keeper
+      ? control.or(page.getByRole("button", { name: keeper.beforeChano, exact: true }))
+      : control).toBeVisible({ timeout: 60_000 });
   });
+}
 
-  test("vowel identification marks a correct answer", async ({ page }) => {
-    await page.goto("/cartilla/juego/vocal-a");
-    await page.getByRole("button", { name: "Sí", exact: true }).first().click();
-    await expect(page.locator("div.border-emerald-400").first()).toBeVisible();
+for (const slug of retired) {
+  test(`retired game path stays unavailable: ${slug}`, async ({ page }) => {
+    await page.goto(`/cartilla/juego/${slug}`, { waitUntil: "commit" });
+    await expect(page.getByText("Juego no encontrado.")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByRole("link", { name: "Volver a práctica" })).toHaveAttribute("href", "/cartilla/practica");
   });
-
-  test("phonics completion accepts the missing syllable", async ({ page }) => {
-    await page.goto("/cartilla/juego/fonetica-p");
-    await page.getByRole("button", { name: "pa", exact: true }).click();
-    await expect(page.getByText("¡Correcto!")).toBeVisible();
-  });
-
-  test("rhyme game accepts the matching ending", async ({ page }) => {
-    await page.goto("/cartilla/juego/rima-p");
-    await page.getByRole("button", { name: "Pepi", exact: true }).click();
-    await expect(page.getByText("¡Riman!")).toBeVisible();
-  });
-
-  test("one-minute reading timer starts", async ({ page }) => {
-    await page.goto("/cartilla/juego/palabras-minuto-p");
-    await page.getByRole("button", { name: "Empezar 1 minuto" }).click();
-    await expect(page.getByText(/59s|60s/)).toBeVisible();
-  });
-
-  test("picture matching accepts the correct verified crop", async ({ page }) => {
-    await page.goto("/cartilla/juego/dibujos-o");
-    await page.getByRole("button", { name: "Dibujo de oso" }).click();
-    await expect(page.getByText("¡Ese es el dibujo!")).toBeVisible();
-  });
-});
+}

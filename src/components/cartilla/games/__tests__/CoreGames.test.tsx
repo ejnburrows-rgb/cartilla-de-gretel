@@ -1,9 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { VowelGame, PhonicsCompleteGame, RhymeGame, DrawingsGame } from "../CoreGames";
-import { CompletarPalabras } from "../CompletarPalabras";
 import { VOCAL_A, FONETICA_P, RIMA_P, DIBUJOS_O } from "@/content/games/core-games";
-import { COMPLETAR_PALABRAS_M } from "@/content/games/completar-palabras";
 
 vi.mock("@/lib/student-session", () => ({
   recordEvent: vi.fn(),
@@ -15,7 +13,7 @@ vi.mock("@/lib/games/wordAudio", () => ({
   playInstruction: vi.fn(),
 }));
 
-describe("CoreGames and CompletarPalabras", () => {
+describe("CoreGames", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -44,13 +42,5 @@ describe("CoreGames and CompletarPalabras", () => {
     render(<DrawingsGame content={DIBUJOS_O} />);
     fireEvent.click(screen.getByRole("button", { name: "Dibujo de oso" }));
     expect(screen.getByRole("status").textContent).toContain("¡Ese es el dibujo!");
-  });
-
-  it("CompletarPalabras keeps null answers as pendiente", () => {
-    render(<CompletarPalabras content={COMPLETAR_PALABRAS_M} />);
-    fireEvent.click(screen.getByRole("button", { name: /Jugar Completar palabras con Mm/i }));
-    expect(screen.getAllByText(/pendiente/i).length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole("button", { name: /Letras/i }));
-    expect(screen.getByText("Elige una letra")).toBeTruthy();
   });
 });
