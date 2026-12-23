@@ -1,0 +1,45 @@
+[
+ {
+  "size": 360,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ },
+ {
+  "size": 390,
+  "cerrarPressablePercent": 0,
+  "coveredBy": [
+   "button-prev",
+   "native-lesson-viewer__navigation",
+   "button-next"
+  ],
+  "panelClosed": false,
+  "pageAfterPress": "10",
+  "nextArrow": "10 -> 11",
+  "backArrow": "11 -> 10"
+ },
+ {
+  "size": 430,
+  "cerrarPressablePercent": 33,
+  "coveredBy": [
+   "native-lesson-viewer__navigation",
+   "button-prev"
+  ],
+  "panelClosed": false,
+  "pageAfterPress": "10",
+  "nextArrow": "10 -> 11",
+  "backArrow": "11 -> 10"
+ },
+ {
+  "size": 1366,
+  "cerrarPressablePercent": 100,
+  "coveredBy": [],
+  "panelClosed": true,
+  "pageAfterPress": "11",
+  "nextArrow": "11 -> 12",
+  "backArrow": "12 -> 11"
+ }
+]

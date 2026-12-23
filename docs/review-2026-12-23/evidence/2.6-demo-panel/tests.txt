@@ -1,0 +1,14 @@
+BEFORE the fix
+  ✓  1 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 360px › Demo panel closes without turning the page, then the arrows work (16.8s)
+  ✘  2 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 390px › Demo panel closes without turning the page, then the arrows work (1.6s)
+  ✘  3 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 430px › Demo panel closes without turning the page, then the arrows work (1.5s)
+  ✓  4 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 1366px › Demo panel closes without turning the page, then the arrows work (12.6s)
+  2 failed
+  2 passed (36.9s)
+
+AFTER the fix
+  ✓  1 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 360px › Demo panel closes without turning the page, then the arrows work (16.2s)
+  ✓  2 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 390px › Demo panel closes without turning the page, then the arrows work (12.3s)
+  ✓  3 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 430px › Demo panel closes without turning the page, then the arrows work (12.3s)
+  ✓  4 [chromium] › tests/e2e/demo-panel-close.spec.ts:13:5 › 1366px › Demo panel closes without turning the page, then the arrows work (12.2s)
+  4 passed (55.6s)
