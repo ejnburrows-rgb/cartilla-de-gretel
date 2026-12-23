@@ -52,6 +52,19 @@ describe("lesson-catalog", () => {
     }
   });
 
+  it("gives every lesson its own title, as printed: Lesson 17 Rr, Lesson 18 rr", () => {
+    const titles = CATALOG.map((e) => e.title);
+    expect(new Set(titles).size).toBe(titles.length);
+    expect(CATALOG.find((e) => e.n === 17)?.title).toBe("La consonante Rr");
+    expect(CATALOG.find((e) => e.n === 18)?.title).toBe("La consonante rr");
+    expect(CATALOG.filter((e) => e.kind === "consonant" && e.n !== 18).map((e) => e.title)).toEqual([
+      "La consonante Mm", "La consonante Pp", "La consonante Ss", "La consonante Tt", "La consonante Dd",
+      "La consonante Ll", "La consonante Nn", "La consonante Ññ", "La consonante Bb", "La consonante Vv",
+      "La consonante Rr", "La consonante Gg", "La consonante Ff", "La consonante Jj", "La consonante Cc",
+      "La consonante Yy", "La consonante Zz",
+    ]);
+  });
+
   it("exposes the default 7-activity ordering", () => {
     expect(DEFAULT_ACTIVITIES).toEqual(["silabas", "palabras", "armar", "trazar", "piano", "sonido", "espejo"]);
   });

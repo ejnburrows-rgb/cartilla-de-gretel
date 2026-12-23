@@ -1,0 +1,7 @@
+BEFORE the fix
+     × gives every lesson its own title, as printed: Lesson 17 Rr, Lesson 18 rr 7ms
+AssertionError: expected 23 to be 24 // Object.is equality
+      Tests  1 failed | 11 passed (12)
+
+AFTER the fix
+      Tests  428 passed (428)
