@@ -32,7 +32,11 @@ export function AssignActivityModal({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [done, setDone] = useState(false);
 
-  const classesQuery = useQuery({ queryKey: ["teacher-classes"], queryFn: () => fetchClasses() });
+  const classesQuery = useQuery({
+    queryKey: ["teacher-classes"],
+    queryFn: () => fetchClasses(),
+    retry: false,
+  });
   const classDetailQuery = useQuery({
     queryKey: ["teacher-class", classId],
     queryFn: () => fetchClass({ data: { id: classId } }),
@@ -121,6 +125,22 @@ export function AssignActivityModal({
                   </option>
                 ))}
               </select>
+              {!classesQuery.isLoading && classesQuery.isError && (
+                <p
+                  role="status"
+                  className="mt-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-semibold text-amber-900"
+                >
+                  Modo demo o sin sesión docente: inicia sesión como maestro y crea una clase en Panel Maestro para asignar esta actividad a tus alumnos.
+                </p>
+              )}
+              {!classesQuery.isLoading && !classesQuery.isError && (classesQuery.data?.length ?? 0) === 0 && (
+                <p
+                  role="status"
+                  className="mt-2 rounded-xl bg-stone-50 border border-stone-200 px-3 py-2 text-xs font-semibold text-stone-600"
+                >
+                  Aún no tienes clases creadas. Crea una clase en Panel Maestro para asignar esta actividad.
+                </p>
+              )}
             </div>
 
             <div className="space-y-2">
