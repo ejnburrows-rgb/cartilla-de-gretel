@@ -1,11 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
+import { BASE, VIEWPORTS, completion, launchProofBrowser, locate, resume, seedLocalStorage } from "./_helpers.mjs";
 
-const BASE = process.env.BASE || "http://127.0.0.1:5174";
 const OUT = path.resolve("docs/proofs/fix-layout-size-20261223/circles");
 fs.mkdirSync(OUT, { recursive: true });
-const LAYOUT = JSON.parse(fs.readFileSync("src/data/page-layouts.json", "utf8")).pages;
 
 const CASES = [
   { page: 20, syl: "ma", word: "mami" },
@@ -18,43 +16,16 @@ const CASES = [
   { page: 84, syl: "ya", word: "yate" },
 ];
 
-const VIEWPORTS = [
-  { name: "390x844", width: 390, height: 844, isMobile: true, hasTouch: true },
-  { name: "1366x768", width: 1366, height: 768, isMobile: false, hasTouch: false },
-];
+const CIRCLE_VIEWPORTS = VIEWPORTS.filter((v) => v.name === "390x844" || v.name === "1366x768");
 
-function locate(printed) {
-  const lesson = printed <= 18 ? Math.ceil(printed / 3) : 7 + Math.floor((printed - 19) / 4);
-  const start = lesson <= 6 ? lesson * 3 - 2 : 19 + (lesson - 7) * 4;
-  const pages = Array.from({ length: lesson <= 6 ? 3 : 4 }, (_, i) => start + i).filter(
-    (p) => p !== 86 && p !== 87,
-  );
-  return { lesson, pages, index: pages.indexOf(printed) };
-}
-const completion = (pages) =>
-  Object.fromEntries(pages.map((p) => [p, (LAYOUT[p]?.regions ?? []).map((r) => `page-${p}-${r.id}`)]));
-const resume = (lesson, index, printedPage) => ({
-  "cartilla.learner-resume.v1": { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
-  [`cartilla.learner-resume.v1:${lesson}`]: { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
-});
-
-const browser = await chromium.launch({
-  executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
-  args: ["--no-sandbox"],
-});
+const browser = await launchProofBrowser();
 
 const results = [];
-for (const vp of VIEWPORTS) {
+for (const vp of CIRCLE_VIEWPORTS) {
   for (const c of CASES) {
     const { lesson, pages, index } = locate(c.page);
     const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch });
-    await ctx.addInitScript((s) => {
-      Object.defineProperty(window, "SpeechRecognition", { configurable: true, value: undefined });
-      Object.defineProperty(window, "webkitSpeechRecognition", { configurable: true, value: undefined });
-      if (localStorage.getItem("__seeded")) return;
-      localStorage.setItem("__seeded", "1");
-      for (const [k, v] of Object.entries(s)) localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
-    }, {
+    await seedLocalStorage(ctx, {
       ...resume(lesson, index, c.page),
       "cartilla.page-completion.v1": completion(pages.filter((p) => p !== c.page)),
       "cartilla.lesson-progress.v1": Array.from({ length: lesson - 1 }, (_, i) => i + 1),
@@ -99,7 +70,7 @@ for (const vp of VIEWPORTS) {
       return {
         ariaPressed: el.getAttribute("aria-pressed"),
         hasMark: Boolean(mark),
-        fontSize: parseFloat(getComputedStyle(el).fontSize).toFixed(1),
+        fontSize: Number.parseFloat(getComputedStyle(el).fontSize).toFixed(1),
         markRect: markR ? { x: Math.round(markR.left), w: Math.round(markR.width), h: Math.round(markR.height) } : null,
         wordRect: lettersBox ? { x: Math.round(lettersBox.left), w: Math.round(lettersBox.width), h: Math.round(lettersBox.height) } : null,
         letterXs: letters.map((l) => {

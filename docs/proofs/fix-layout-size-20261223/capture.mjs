@@ -1,20 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "playwright";
+import { BASE, VIEWPORTS, completion, launchProofBrowser, locate, resume } from "./_helpers.mjs";
 
-const BASE = process.env.BASE || "http://127.0.0.1:5174";
-const STAGE = process.argv[2] || "before";
-const OUT = path.resolve("docs/proofs/fix-layout-size-20261223", STAGE);
+const ALLOWED_STAGES = new Set(["before", "after"]);
+const rawStage = process.argv[2];
+const STAGE = rawStage && ALLOWED_STAGES.has(rawStage) ? rawStage : "before";
+const OUT_ROOT = path.resolve("docs/proofs/fix-layout-size-20261223");
+const OUT = STAGE === "after" ? path.join(OUT_ROOT, "after") : path.join(OUT_ROOT, "before");
 fs.mkdirSync(OUT, { recursive: true });
-
-const LAYOUT = JSON.parse(fs.readFileSync("src/data/page-layouts.json", "utf8")).pages;
-
-const VIEWPORTS = [
-  { name: "390x844", width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
-  { name: "768x1024", width: 768, height: 1024, isMobile: false, hasTouch: true, deviceScaleFactor: 1 },
-  { name: "1366x768", width: 1366, height: 768, isMobile: false, hasTouch: false, deviceScaleFactor: 1 },
-  { name: "1920x1080", width: 1920, height: 1080, isMobile: false, hasTouch: false, deviceScaleFactor: 1 },
-];
 
 // Representative Workbook pages covering every task requirement:
 // p20 (L7 M syllable-circle), p48 (L14 Ñ syllable-circle), p51 (L15 B "haz un dibujo"),
@@ -23,27 +16,7 @@ const VIEWPORTS = [
 // p81 (L22 C reading + empty chip check + 3-syllable strip), p84 (L23 Y syllable-circle).
 const PAGES = [20, 48, 51, 53, 55, 76, 77, 78, 81, 84];
 
-function locate(printed) {
-  const lesson = printed <= 18 ? Math.ceil(printed / 3) : 7 + Math.floor((printed - 19) / 4);
-  const start = lesson <= 6 ? lesson * 3 - 2 : 19 + (lesson - 7) * 4;
-  const pages = Array.from({ length: lesson <= 6 ? 3 : 4 }, (_, i) => start + i).filter(
-    (p) => p !== 86 && p !== 87,
-  );
-  return { lesson, pages, index: pages.indexOf(printed) };
-}
-
-const completion = (pages) =>
-  Object.fromEntries(pages.map((p) => [p, (LAYOUT[p]?.regions ?? []).map((r) => `page-${p}-${r.id}`)]));
-
-const resume = (lesson, index, printedPage) => ({
-  "cartilla.learner-resume.v1": { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
-  [`cartilla.learner-resume.v1:${lesson}`]: { lesson, page: index, ...(printedPage ? { printedPage } : {}) },
-});
-
-const browser = await chromium.launch({
-  executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
-  args: ["--no-sandbox"],
-});
+const browser = await launchProofBrowser();
 
 const metrics = [];
 
@@ -84,7 +57,7 @@ for (const vp of VIEWPORTS) {
       ({ printed, vpName }) => {
         const fsOf = (sel) => {
           const el = document.querySelector(sel);
-          return el ? +parseFloat(getComputedStyle(el).fontSize).toFixed(1) : null;
+          return el ? +Number.parseFloat(getComputedStyle(el).fontSize).toFixed(1) : null;
         };
         const rectOf = (sel) => {
           const el = document.querySelector(sel);
