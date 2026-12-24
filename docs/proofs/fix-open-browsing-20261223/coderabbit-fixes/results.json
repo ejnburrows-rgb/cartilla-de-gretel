@@ -1,0 +1,28 @@
+[
+  {
+    "size": 390,
+    "case": "shared-browser sign-out handoff",
+    "unirseUrl": "/cartilla/unirse",
+    "redirectedAfterSignOut": "/cartilla/lecciones",
+    "sessionClearedAfterSignOut": true,
+    "lessonHandoffVisible": true
+  },
+  {
+    "size": 390,
+    "case": "completed lesson revisit bypass",
+    "afterRevisitPath": "/cartilla/leccion/2"
+  },
+  {
+    "size": 1366,
+    "case": "shared-browser sign-out handoff",
+    "unirseUrl": "/cartilla/unirse",
+    "redirectedAfterSignOut": "/cartilla/lecciones",
+    "sessionClearedAfterSignOut": true,
+    "lessonHandoffVisible": true
+  },
+  {
+    "size": 1366,
+    "case": "completed lesson revisit bypass",
+    "afterRevisitPath": "/cartilla/leccion/2"
+  }
+]
