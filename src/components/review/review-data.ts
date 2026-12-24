@@ -116,49 +116,17 @@ export interface AreaStatus {
 /** Filled from docs/review-2026-11-16/VERIFICATION.md. */
 export const AREA_STATUS: AreaStatus[] = [];
 
-export const QUICK_LINKS: { group: string; links: ReviewLink[] }[] = [
-  {
-    group: "Cover and opening",
-    links: toLinks([
-      ["Book cover (student entry)", "/"],
-      ["Opening", "/intro"],
-      ["Lessons list", "/cartilla/lecciones"],
-    ]),
-  },
-  {
-    group: "Student Workbook",
-    links: toLinks([
-      ["Lesson 3 — Option B default", "/cartilla/leccion/3"],
-      ["Complete book", "/cartilla/cuaderno"],
-      ["Practice", "/cartilla/practica"],
-    ]),
-  },
-  {
-    group: "Teacher",
-    links: toLinks([
-      ["Teacher home", "/cartilla/teacher"],
-      ["Flip Chart picker", "/cartilla/teacher/flipchart?lesson=3"],
-      ["Class & students (demo)", "/cartilla/teacher/crm"],
-      ["Reports", "/cartilla/teacher/reportes"],
-      ["Progress", "/cartilla/teacher/progreso"],
-      ["Artwork board", "/cartilla/teacher/crm/artwork"],
-    ]),
-  },
-  {
-    group: "Games — existing routes, not A/B approvals",
-    links: toLinks([
-      ["Cow game", "/cartilla/juego/cow-game-m"],
-      ["Butterfly garden", "/cartilla/juego/mariposas-p"],
-      ["Payaso Chano", "/cartilla/juego/payaso-chano-ss"],
-      ["Palabras por minuto", "/cartilla/juego/palabras-minuto-p"],
-      ["Piano Hablador", "/cartilla/practica?family=1&lesson=9&activity=piano"],
-    ]),
-  },
-  {
-    group: "Voice",
-    links: toLinks([["Gretel voice policy page", "/cartilla/voces"]]),
-  },
+const QUICK_LINK_GROUPS: [string, [string, string][]][] = [
+  ["Cover and opening", [["Book cover (student entry)", "/"], ["Opening", "/intro"], ["Lessons list", "/cartilla/lecciones"]]],
+  ["Student Workbook", [["Lesson 3 — Option B default", "/cartilla/leccion/3"], ["Complete book", "/cartilla/cuaderno"], ["Practice", "/cartilla/practica"]]],
+  ["Teacher", [["Teacher home", "/cartilla/teacher"], ["Flip Chart picker", "/cartilla/teacher/flipchart?lesson=3"], ["Class & students (demo)", "/cartilla/teacher/crm"], ["Reports", "/cartilla/teacher/reportes"], ["Progress", "/cartilla/teacher/progreso"], ["Artwork board", "/cartilla/teacher/crm/artwork"]]],
+  ["Games — existing routes, not A/B approvals", [["Cow game", "/cartilla/juego/cow-game-m"], ["Butterfly garden", "/cartilla/juego/mariposas-p"], ["Payaso Chano", "/cartilla/juego/payaso-chano-ss"], ["Palabras por minuto", "/cartilla/juego/palabras-minuto-p"], ["Piano Hablador", "/cartilla/practica?family=1&lesson=9&activity=piano"]]],
+  ["Voice", [["Gretel voice policy page", "/cartilla/voces"]]],
 ];
+
+export const QUICK_LINKS: { group: string; links: ReviewLink[] }[] = QUICK_LINK_GROUPS.map(
+  ([group, links]) => ({ group, links: toLinks(links) }),
+);
 
 export const DOWNLOADS: ReviewLink[] = toLinks([
   ["Locked Option B decision ledger (JSON)", "/review/owner-decisions-locked-b.json"],
