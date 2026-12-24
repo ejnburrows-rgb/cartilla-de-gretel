@@ -1,0 +1,209 @@
+{
+  "base": "http://127.0.0.1:5171",
+  "timestamp": "2026-12-24T01:20:31.842Z",
+  "p76_1366": {
+    "initialPrompts": {
+      "hint": "¡Casi! Antes de seguir, termina las palabras con \"ja\", las palabras con \"je\", las palabras con \"ji\", las palabras con \"jo\" y las palabras con \"ju\".",
+      "inlinePrompts": [
+        "Falta: encierra \"ja\"",
+        "Falta: encierra \"je\"",
+        "Falta: encierra \"ji\"",
+        "Falta: encierra \"jo\"",
+        "Falta: encierra \"ju\""
+      ]
+    },
+    "oneLeftState": {
+      "page": "76",
+      "hint": "¡Casi! Antes de seguir, termina las palabras con \"ju\".",
+      "inlinePrompts": [
+        "Falta: encierra \"ju\""
+      ],
+      "rowStatuses": [
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "5 de 6 respuestas correctas"
+      ]
+    },
+    "advancedPage": "77",
+    "afterBackStatuses": {
+      "rowStatuses": [
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas"
+      ],
+      "nextLocked": null
+    },
+    "afterRefreshStatuses": {
+      "rowStatuses": [
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas",
+        "6 de 6 respuestas correctas"
+      ],
+      "nextLocked": null
+    }
+  },
+  "syllables": {
+    "p20-390": {
+      "word": "mami",
+      "beforeTop": 195,
+      "midTop": 195,
+      "afterTop": 195,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": {
+        "beforeWrongTop": 195,
+        "midTop": 195,
+        "retryingClass": true,
+        "markStatus": "drawing",
+        "statusText": "Inténtalo otra vez",
+        "rootTransform": "none",
+        "deltaWrongMid": 0,
+        "clearedPressed": "false"
+      }
+    },
+    "p48-390": {
+      "word": "maña",
+      "beforeTop": 195,
+      "midTop": 195,
+      "afterTop": 195,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": null
+    },
+    "p76-390": {
+      "word": "jaba",
+      "beforeTop": 195,
+      "midTop": 195,
+      "afterTop": 195,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": {
+        "beforeWrongTop": 195,
+        "midTop": 195,
+        "retryingClass": true,
+        "markStatus": "drawing",
+        "statusText": "Inténtalo otra vez",
+        "rootTransform": "none",
+        "deltaWrongMid": 0,
+        "clearedPressed": "false"
+      }
+    },
+    "p84-390": {
+      "word": "yate",
+      "beforeTop": 195,
+      "midTop": 195,
+      "afterTop": 195,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": null
+    },
+    "p20-1366": {
+      "word": "mami",
+      "beforeTop": 145,
+      "midTop": 145,
+      "afterTop": 145,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": {
+        "beforeWrongTop": 148,
+        "midTop": 145,
+        "retryingClass": true,
+        "markStatus": "drawing",
+        "statusText": "Inténtalo otra vez",
+        "rootTransform": "none",
+        "deltaWrongMid": -3,
+        "clearedPressed": "false"
+      }
+    },
+    "p48-1366": {
+      "word": "maña",
+      "beforeTop": 148,
+      "midTop": 148,
+      "afterTop": 145,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": null
+    },
+    "p76-1366": {
+      "word": "jaba",
+      "beforeTop": 145,
+      "midTop": 145,
+      "afterTop": 145,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": {
+        "beforeWrongTop": 148,
+        "midTop": 145,
+        "retryingClass": true,
+        "markStatus": "drawing",
+        "statusText": "Inténtalo otra vez",
+        "rootTransform": "none",
+        "deltaWrongMid": -3,
+        "clearedPressed": "false"
+      }
+    },
+    "p84-1366": {
+      "word": "yate",
+      "beforeTop": 148,
+      "midTop": 148,
+      "afterTop": 145,
+      "deltaMid": 0,
+      "rootTransform": "none",
+      "anyScaleTransform": "none",
+      "wrongCheck": null
+    }
+  },
+  "completion": {
+    "20of24-390": {
+      "url": "http://127.0.0.1:5171/cartilla/lecciones",
+      "cinematicsVisible": 0,
+      "ackVisible": true,
+      "ackText": "¡Terminaste la lección 24! Llevas 20 de 24 lecciones. Te faltan 4; sigue con las lecciones pendientes. Ir a la lección 20",
+      "ackLink": "/cartilla/leccion/20",
+      "pill": "",
+      "contText": "Continuar lección 20",
+      "contHref": "/cartilla/leccion/20"
+    },
+    "24of24-390": {
+      "cinematicId": "cartilla-final",
+      "cinematicText": "Celebración final¡Lo lograste!Silenciar Repetir Comenzar"
+    },
+    "20of24-1366": {
+      "url": "http://127.0.0.1:5171/cartilla/lecciones",
+      "cinematicsVisible": 0,
+      "ackVisible": true,
+      "ackText": "¡Terminaste la lección 24! Llevas 20 de 24 lecciones. Te faltan 4; sigue con las lecciones pendientes. Ir a la lección 20",
+      "ackLink": "/cartilla/leccion/20",
+      "pill": "",
+      "contText": "Continuar lección 20",
+      "contHref": "/cartilla/leccion/20"
+    },
+    "24of24-1366": {
+      "cinematicId": "cartilla-final",
+      "cinematicText": "Celebración final¡Lo lograste!Silenciar Repetir Comenzar"
+    }
+  },
+  "transition": {
+    "l6-390": {
+      "cinematicsVisible": 0,
+      "landedUrl": "http://127.0.0.1:5171/cartilla/leccion/7"
+    },
+    "l6-1366": {
+      "cinematicsVisible": 0,
+      "landedUrl": "http://127.0.0.1:5171/cartilla/leccion/7"
+    }
+  }
+}

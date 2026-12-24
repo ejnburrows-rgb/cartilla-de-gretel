@@ -123,19 +123,27 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
     }
   }, [correctCount, marked, gretelEvent]);
 
-  // Re-measure actual glyph positions after mount, state updates (spacing added), font load, or resize.
+  // Re-measure actual glyph positions on resize or font load (mount-only listeners).
   useEffect(() => {
-    const bump = () => setMeasureTick((t) => t + 1);
-    const raf = window.requestAnimationFrame(bump);
-    const onResize = () => bump();
-    window.addEventListener("resize", onResize);
+    const bump = () => {
+      if (Object.values(letterBoxRefs.current).some((el) => el !== null && el.offsetWidth > 0)) {
+        setMeasureTick((t) => t + 1);
+      }
+    };
+    window.addEventListener("resize", bump);
     if (typeof document !== "undefined" && "fonts" in document && document.fonts?.ready) {
       void document.fonts.ready.then(bump);
     }
     return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", bump);
     };
+  }, []);
+
+  // Re-measure actual glyph positions after state updates (spacing added) when laid out.
+  useEffect(() => {
+    if (!Object.values(letterBoxRefs.current).some((el) => el !== null && el.offsetWidth > 0)) return;
+    const raf = window.requestAnimationFrame(() => setMeasureTick((t) => t + 1));
+    return () => window.cancelAnimationFrame(raf);
   }, [marked, pending, selectedStarts]);
 
   const persistMarked = (next: Set<number>) => {

@@ -1,0 +1,392 @@
+{
+  "matchPages": {
+    "p11-390": {
+      "lines": [
+        {
+          "x1": "146.9922427440633",
+          "y1": "203",
+          "x2": "58.92411609498681",
+          "y2": "328.39560061208874",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 144.59375,
+        "y": 464.703125,
+        "width": 76.703125,
+        "height": 114.15625,
+        "top": 464.703125,
+        "right": 221.296875,
+        "bottom": 578.859375,
+        "left": 144.59375
+      },
+      "centerTextBox": {
+        "x": 166.546875,
+        "y": 507.375,
+        "width": 32.78125,
+        "height": 28.796875,
+        "top": 507.375,
+        "right": 199.328125,
+        "bottom": 536.171875,
+        "left": 166.546875
+      }
+    },
+    "p14-390": {
+      "lines": [
+        {
+          "x1": "146.9922427440633",
+          "y1": "203",
+          "x2": "146.9922427440633",
+          "y2": "328.39560061208874",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 168.6875,
+        "y": 464.703125,
+        "width": 76.703125,
+        "height": 114.15625,
+        "top": 464.703125,
+        "right": 245.390625,
+        "bottom": 578.859375,
+        "left": 168.6875
+      },
+      "centerTextBox": {
+        "x": 199.96875,
+        "y": 507.375,
+        "width": 14.125,
+        "height": 28.796875,
+        "top": 507.375,
+        "right": 214.09375,
+        "bottom": 536.171875,
+        "left": 199.96875
+      }
+    },
+    "p17-390": {
+      "lines": [
+        {
+          "x1": "146.9922427440633",
+          "y1": "203",
+          "x2": "58.92411609498681",
+          "y2": "328.39560061208874",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 144.59375,
+        "y": 464.703125,
+        "width": 76.703125,
+        "height": 114.15625,
+        "top": 464.703125,
+        "right": 221.296875,
+        "bottom": 578.859375,
+        "left": 144.59375
+      },
+      "centerTextBox": {
+        "x": 165.046875,
+        "y": 507.375,
+        "width": 35.796875,
+        "height": 28.796875,
+        "top": 507.375,
+        "right": 200.84375,
+        "bottom": 536.171875,
+        "left": 165.046875
+      }
+    },
+    "p11-1366": {
+      "lines": [
+        {
+          "x1": "485.5",
+          "y1": "232",
+          "x2": "171.8100547448185",
+          "y2": "376.70315803604393",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 514.40625,
+        "y": 451.90625,
+        "width": 302.421875,
+        "height": 133.203125,
+        "top": 451.90625,
+        "right": 816.828125,
+        "bottom": 585.109375,
+        "left": 514.40625
+      },
+      "centerTextBox": {
+        "x": 642.84375,
+        "y": 498.5,
+        "width": 45.53125,
+        "height": 40,
+        "top": 498.5,
+        "right": 688.375,
+        "bottom": 538.5,
+        "left": 642.84375
+      }
+    },
+    "p14-1366": {
+      "lines": [
+        {
+          "x1": "494.4922004384789",
+          "y1": "232",
+          "x2": "494.4922004384789",
+          "y2": "376.70315803604393",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 537.578125,
+        "y": 451.90625,
+        "width": 308.21875,
+        "height": 133.203125,
+        "top": 451.90625,
+        "right": 845.796875,
+        "bottom": 585.109375,
+        "left": 537.578125
+      },
+      "centerTextBox": {
+        "x": 681.875,
+        "y": 498.5,
+        "width": 19.609375,
+        "height": 40,
+        "top": 498.5,
+        "right": 701.484375,
+        "bottom": 538.5,
+        "left": 681.875
+      }
+    },
+    "p17-1366": {
+      "lines": [
+        {
+          "x1": "485.5",
+          "y1": "232",
+          "x2": "171.8100547448185",
+          "y2": "376.70315803604393",
+          "sw": "3",
+          "dash": "6 4"
+        }
+      ],
+      "svgZ": "4",
+      "gridZ": "3",
+      "centerBox": {
+        "x": 514.40625,
+        "y": 451.90625,
+        "width": 302.421875,
+        "height": 133.203125,
+        "top": 451.90625,
+        "right": 816.828125,
+        "bottom": 585.109375,
+        "left": 514.40625
+      },
+      "centerTextBox": {
+        "x": 640.75,
+        "y": 498.5,
+        "width": 49.734375,
+        "height": 40,
+        "top": 498.5,
+        "right": 690.484375,
+        "bottom": 538.5,
+        "left": 640.75
+      }
+    }
+  },
+  "prompts": {
+    "p51-390": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra B, el trazo de la letra b y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "🔴 Puntos",
+        "🔴 Puntos"
+      ],
+      "traceModes": [
+        "drag",
+        "drag"
+      ]
+    },
+    "p55-390": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra V, el trazo de la letra v y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "🔴 Puntos",
+        "🔴 Puntos"
+      ],
+      "traceModes": [
+        "drag",
+        "drag"
+      ]
+    },
+    "p59-390": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra R, el trazo de la letra r y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "🔴 Puntos",
+        "🔴 Puntos"
+      ],
+      "traceModes": [
+        "drag",
+        "drag"
+      ]
+    },
+    "p51-1366": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra B, el trazo de la letra b y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "✍️ Libres",
+        "✍️ Libres"
+      ],
+      "traceModes": [
+        "tap",
+        "tap"
+      ]
+    },
+    "p55-1366": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra V, el trazo de la letra v y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "✍️ Libres",
+        "✍️ Libres"
+      ],
+      "traceModes": [
+        "tap",
+        "tap"
+      ]
+    },
+    "p59-1366": {
+      "hint": "¡Casi! Antes de seguir, termina el trazo de la letra R, el trazo de la letra r y tu dibujo.",
+      "remainingCount": 5,
+      "modeToggles": [
+        "✍️ Libres",
+        "✍️ Libres"
+      ],
+      "traceModes": [
+        "tap",
+        "tap"
+      ]
+    }
+  },
+  "syllables": {
+    "p20-390": {
+      "word": "mami",
+      "syl": "ma",
+      "beforeTop": 195,
+      "midTop": 393,
+      "afterTop": 195,
+      "deltaMid": 198,
+      "rootTransform": "translate(-2.7px, 101.6px) scale(1.5)",
+      "hint": ""
+    },
+    "p48-390": {
+      "word": "maña",
+      "syl": "ña",
+      "beforeTop": 195,
+      "midTop": 393,
+      "afterTop": 195,
+      "deltaMid": 198,
+      "rootTransform": "translate(-32.5px, 101.6px) scale(1.5)",
+      "hint": ""
+    },
+    "p76-390": {
+      "word": "jaba",
+      "syl": "ja",
+      "beforeTop": 195,
+      "midTop": 392,
+      "afterTop": 195,
+      "deltaMid": 197,
+      "rootTransform": "translate(-5.6px, 101.6px) scale(1.5)",
+      "hint": "¡Casi! Antes de seguir, termina las palabras con la sílaba."
+    },
+    "p84-390": {
+      "word": "yate",
+      "syl": "ya",
+      "beforeTop": 195,
+      "midTop": 394,
+      "afterTop": 195,
+      "deltaMid": 198,
+      "rootTransform": "translate(-5.6px, 101.6px) scale(1.5)",
+      "hint": ""
+    },
+    "p20-1366": {
+      "word": "mami",
+      "syl": "ma",
+      "beforeTop": 148,
+      "midTop": 354,
+      "afterTop": 148,
+      "deltaMid": 207,
+      "rootTransform": "translate(53.6px, 133.9px) scale(1.5)",
+      "hint": ""
+    },
+    "p48-1366": {
+      "word": "maña",
+      "syl": "ña",
+      "beforeTop": 148,
+      "midTop": 353,
+      "afterTop": 148,
+      "deltaMid": 206,
+      "rootTransform": "translate(-10.7px, 133.9px) scale(1.5)",
+      "hint": ""
+    },
+    "p76-1366": {
+      "word": "jaba",
+      "syl": "ja",
+      "beforeTop": 148,
+      "midTop": 349,
+      "afterTop": 148,
+      "deltaMid": 202,
+      "rootTransform": "translate(47.5px, 133.9px) scale(1.5)",
+      "hint": "¡Casi! Antes de seguir, termina las palabras con la sílaba."
+    },
+    "p84-1366": {
+      "word": "yate",
+      "syl": "ya",
+      "beforeTop": 148,
+      "midTop": 353,
+      "afterTop": 148,
+      "deltaMid": 205,
+      "rootTransform": "translate(47.4px, 133.9px) scale(1.5)",
+      "hint": ""
+    }
+  },
+  "completion": {
+    "390": {
+      "urlAfterFinish": "http://127.0.0.1:5171/cartilla/lecciones",
+      "cinematicsVisible": 0,
+      "pill": "Llevas 20 de 24",
+      "contText": " Continuar lección 24",
+      "contHref": "/cartilla/leccion/24"
+    },
+    "1366": {
+      "urlAfterFinish": "http://127.0.0.1:5171/cartilla/lecciones",
+      "cinematicsVisible": 0,
+      "pill": "Llevas 20 de 24",
+      "contText": " Continuar lección 24",
+      "contHref": "/cartilla/leccion/24"
+    }
+  },
+  "transition": {
+    "l6-390": {
+      "reviewVisible": 1,
+      "cinematicId": "milestone-6",
+      "url": "http://127.0.0.1:5171/cartilla/leccion/6"
+    },
+    "l6-1366": {
+      "reviewVisible": 1,
+      "cinematicId": "milestone-6",
+      "url": "http://127.0.0.1:5171/cartilla/leccion/6"
+    }
+  }
+}

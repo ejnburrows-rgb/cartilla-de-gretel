@@ -62,9 +62,12 @@
 .native-lesson-viewer__navigation button[data-locked="true"] { opacity: .55; border-style: dashed; cursor: help; }
 .native-lesson-viewer__hint { margin: 20px 0 0; padding: 12px 16px; border-radius: 14px; background: #fff6df; border: 1px solid #f2d27a; color: #6b4a00; font: 700 16px/1.4 system-ui, sans-serif; }
 .gretel-activity[data-page-remaining="true"] { position: relative; outline: 3px dashed #e0a100; outline-offset: 6px; border-radius: 12px; animation: native-remaining-pulse 1.2s ease-in-out 2; }
+.gretel-activity[data-page-remaining="true"][data-page-remaining-label] { flex-direction: column; }
 .gretel-activity[data-page-remaining="true"][data-page-remaining-label]::before {
   content: attr(data-page-remaining-label);
   display: inline-block;
+  align-self: flex-start;
+  flex: 0 0 auto;
   margin-bottom: 6px;
   padding: 3px 10px;
   border-radius: 999px;
