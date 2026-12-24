@@ -2,9 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { BASE, VIEWPORTS, completion, launchProofBrowser, locate, resume } from "./_helpers.mjs";
 
-const ALLOWED_STAGES = new Set(["before", "after"]);
-const rawStage = process.argv[2];
-const STAGE = rawStage && ALLOWED_STAGES.has(rawStage) ? rawStage : "before";
+const STAGE = process.env.CAPTURE_STAGE === "after" ? "after" : "before";
 const OUT_ROOT = path.resolve("docs/proofs/fix-layout-size-20261223");
 const OUT = STAGE === "after" ? path.join(OUT_ROOT, "after") : path.join(OUT_ROOT, "before");
 fs.mkdirSync(OUT, { recursive: true });
