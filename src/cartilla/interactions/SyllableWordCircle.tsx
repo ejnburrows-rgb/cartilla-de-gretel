@@ -131,7 +131,7 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
       }
     };
     window.addEventListener("resize", bump);
-    if (typeof document !== "undefined" && "fonts" in document && document.fonts?.ready) {
+    if (typeof document !== "undefined" && "fonts" in document && typeof document.fonts?.ready?.then === "function") {
       void document.fonts.ready.then(bump);
     }
     return () => {
@@ -304,7 +304,7 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
         const zRect = measureLetterRect(last);
         if (boxRect.width > 0 && aRect.width > 0 && zRect.width > 0) {
           const zoom = boxRect.width / boxEl.offsetWidth;
-          const em = parseFloat(window.getComputedStyle(boxEl).fontSize) || 18;
+          const em = Number.parseFloat(window.getComputedStyle(boxEl).fontSize) || 18;
           const padLeft = 0.42 * em;
           const padRight = 0.56 * em;
           style = {
