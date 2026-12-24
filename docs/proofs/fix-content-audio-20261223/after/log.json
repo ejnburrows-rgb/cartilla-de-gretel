@@ -1,0 +1,830 @@
+[
+  {
+    "size": 390,
+    "page": 11,
+    "label": "abrigo",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "abrigo.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 11,
+    "label": "escalera",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "escalera.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 14,
+    "label": "iguana (example)",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "iguana.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 14,
+    "label": "imán (re-tap answered)",
+    "connected": true,
+    "disabled": false,
+    "ariaDisabled": "true",
+    "plays": [
+      "imán.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 17,
+    "label": "uña",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "uña.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 17,
+    "label": "unicornio",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "unicornio.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 17,
+    "label": "uniforme",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 17,
+    "label": "oso",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "oso.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 17,
+    "label": "oso (oso-blink.webp)",
+    "plays": [
+      "oso.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "unicornio#0",
+    "plays": [
+      "unicornio.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "uvas#4",
+    "plays": [
+      "uvas.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "uniforme#6",
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "uno#9",
+    "plays": [
+      "uno.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "uniforme#13",
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 16,
+    "label": "uno#15",
+    "plays": [
+      "uno.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 6,
+    "mode": "drag",
+    "midOsc": 0,
+    "endOscCount": 16,
+    "freqs": [
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440
+    ],
+    "tts": 0,
+    "status": "done"
+  },
+  {
+    "size": 390,
+    "page": 30,
+    "fillOrder": [
+      {
+        "wordBox": "sapo",
+        "choices": [
+          "sa",
+          "sá"
+        ]
+      },
+      {
+        "wordBox": "puso",
+        "choices": [
+          "se",
+          "so"
+        ]
+      },
+      {
+        "wordBox": "masa",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "así",
+        "choices": [
+          "so",
+          "sí"
+        ]
+      },
+      {
+        "wordBox": "supo",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "pase",
+        "choices": [
+          "se",
+          "si"
+        ]
+      }
+    ]
+  },
+  {
+    "size": 390,
+    "page": 74,
+    "fillOrder": [
+      {
+        "wordBox": "fama",
+        "choices": [
+          "fa",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fila",
+        "choices": [
+          "fe",
+          "fi"
+        ]
+      },
+      {
+        "wordBox": "teléfono",
+        "choices": [
+          "fo",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foca",
+        "choices": [
+          "fi",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fecha",
+        "choices": [
+          "fu",
+          "fe"
+        ]
+      },
+      {
+        "wordBox": "foto",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      }
+    ]
+  },
+  {
+    "size": 390,
+    "page": 78,
+    "fillOrder": [
+      {
+        "wordBox": "jaba",
+        "choices": [
+          "ja",
+          "jo"
+        ]
+      },
+      {
+        "wordBox": "jugo",
+        "choices": [
+          "je",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jamón",
+        "choices": [
+          "ja",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jefe",
+        "choices": [
+          "ja",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jugar",
+        "choices": [
+          "je",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jutía",
+        "choices": [
+          "ju",
+          "ji"
+        ]
+      }
+    ],
+    "completed": true
+  },
+  {
+    "size": 1366,
+    "page": 11,
+    "label": "abrigo",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "abrigo.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 11,
+    "label": "escalera",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "escalera.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 14,
+    "label": "iguana (example)",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "iguana.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 14,
+    "label": "imán (re-tap answered)",
+    "connected": true,
+    "disabled": false,
+    "ariaDisabled": "true",
+    "plays": [
+      "imán.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 17,
+    "label": "uña",
+    "disabled": false,
+    "ariaDisabled": "true",
+    "example": true,
+    "plays": [
+      "uña.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 17,
+    "label": "unicornio",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "unicornio.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 17,
+    "label": "uniforme",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 17,
+    "label": "oso",
+    "disabled": false,
+    "ariaDisabled": null,
+    "example": false,
+    "plays": [
+      "oso.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 17,
+    "label": "oso (oso-blink.webp)",
+    "plays": [
+      "oso.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "unicornio#0",
+    "plays": [
+      "unicornio.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "uvas#4",
+    "plays": [
+      "uvas.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "uniforme#6",
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "uno#9",
+    "plays": [
+      "uno.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "uniforme#13",
+    "plays": [
+      "uniforme.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 16,
+    "label": "uno#15",
+    "plays": [
+      "uno.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 6,
+    "mode": "tap",
+    "midOsc": 0,
+    "endOscCount": 16,
+    "freqs": [
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440,
+      440
+    ],
+    "tts": 0,
+    "status": "done"
+  },
+  {
+    "size": 1366,
+    "page": 30,
+    "fillOrder": [
+      {
+        "wordBox": "sapo",
+        "choices": [
+          "sa",
+          "sá"
+        ]
+      },
+      {
+        "wordBox": "puso",
+        "choices": [
+          "se",
+          "so"
+        ]
+      },
+      {
+        "wordBox": "masa",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "así",
+        "choices": [
+          "so",
+          "sí"
+        ]
+      },
+      {
+        "wordBox": "supo",
+        "choices": [
+          "sa",
+          "su"
+        ]
+      },
+      {
+        "wordBox": "pase",
+        "choices": [
+          "se",
+          "si"
+        ]
+      }
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 74,
+    "fillOrder": [
+      {
+        "wordBox": "fama",
+        "choices": [
+          "fa",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fila",
+        "choices": [
+          "fe",
+          "fi"
+        ]
+      },
+      {
+        "wordBox": "teléfono",
+        "choices": [
+          "fo",
+          "fu"
+        ]
+      },
+      {
+        "wordBox": "foca",
+        "choices": [
+          "fi",
+          "fo"
+        ]
+      },
+      {
+        "wordBox": "fecha",
+        "choices": [
+          "fu",
+          "fe"
+        ]
+      },
+      {
+        "wordBox": "foto",
+        "choices": [
+          "fo",
+          "fi"
+        ]
+      }
+    ]
+  },
+  {
+    "size": 1366,
+    "page": 78,
+    "fillOrder": [
+      {
+        "wordBox": "jaba",
+        "choices": [
+          "ja",
+          "jo"
+        ]
+      },
+      {
+        "wordBox": "jugo",
+        "choices": [
+          "je",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jamón",
+        "choices": [
+          "ja",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jefe",
+        "choices": [
+          "ja",
+          "je"
+        ]
+      },
+      {
+        "wordBox": "jugar",
+        "choices": [
+          "je",
+          "ju"
+        ]
+      },
+      {
+        "wordBox": "jutía",
+        "choices": [
+          "ju",
+          "ji"
+        ]
+      }
+    ],
+    "completed": true
+  },
+  {
+    "size": 390,
+    "page": "flipchart-L6",
+    "label": "urraca",
+    "plays": [
+      "urraca.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 1366,
+    "page": "flipchart-L6",
+    "label": "urraca",
+    "plays": [
+      "urraca.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ]
+  },
+  {
+    "size": 390,
+    "page": 7,
+    "label": "abeja",
+    "plays": [
+      "abeja.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 390,
+    "page": 7,
+    "label": "ojo",
+    "plays": [],
+    "statuses": [
+      "missing-recording"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 390,
+    "page": 11,
+    "label": "maíz (Decision #6)",
+    "plays": [
+      "maíz.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 390,
+    "page": 78,
+    "check": "stability-and-both-sides",
+    "stableDuringAttempt": true,
+    "retryMsg": "Revisa la opción marcada e inténtalo otra vez.",
+    "completed": true
+  },
+  {
+    "size": 1366,
+    "page": 7,
+    "label": "abeja",
+    "plays": [
+      "abeja.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 1366,
+    "page": 7,
+    "label": "ojo",
+    "plays": [],
+    "statuses": [
+      "missing-recording"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 1366,
+    "page": 11,
+    "label": "maíz (Decision #6)",
+    "plays": [
+      "maíz.mp3"
+    ],
+    "statuses": [
+      "recorded"
+    ],
+    "tts": 0
+  },
+  {
+    "size": 1366,
+    "page": 78,
+    "check": "stability-and-both-sides",
+    "stableDuringAttempt": true,
+    "retryMsg": "Revisa la opción marcada e inténtalo otra vez.",
+    "completed": true
+  }
+]
