@@ -146,14 +146,14 @@
 .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable { flex: 1 1 0; min-height: min-content; grid-template-columns: clamp(46px, 9cqw, 100px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 3px 2.4cqw; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable h2 { height: 100%; min-height: 0; font-size: clamp(24px, min(5.2cqw, calc(var(--ph) * .058)), 56px); border-width: 2px; border-color: var(--lc-teal, #1f9e94); box-shadow: 0 3px 0 #b5ddd5; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words { height: 100%; min-height: 0; grid-auto-rows: minmax(44px, 1fr); gap: clamp(4px, .9cqw, 10px) clamp(6px, 1.5cqw, 16px); }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { display: grid; place-items: center; height: 100%; min-height: 0; padding: 0 6px; border: 2px solid #9fd3ca !important; border-radius: 12px; font-size: clamp(16px, min(3.8cqw, calc(var(--ph) * .048)), 42px); line-height: 1.05; letter-spacing: .015em; }
-.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words .native-syllable__word .native-syllable__letter { display: inline-flex; align-items: center; justify-content: center; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { display: grid; place-items: center; height: 100%; min-height: 0; padding: 0 4px; border: 2px solid #9fd3ca !important; border-radius: 12px; font-size: clamp(16px, min(3.2cqw, calc(var(--ph) * .048)), 42px); line-height: 1.05; letter-spacing: .015em; }
+.lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words .native-syllable__word .native-syllable__letter { display: inline-flex; align-items: center; justify-content: center; min-width: .34em; }
 .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable > p { font-size: clamp(11px, 1.4cqw, 15px); line-height: 1.1; margin: 0; }
 @media (max-width: 600px) {
   .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable { grid-template-columns: 42px minmax(0, 1fr); gap: 2px 6px; }
   .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable h2 { min-height: 0; font-size: 23px; }
-  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { padding: 0 2px; font-size: clamp(15px, 4.1cqw, 18px); letter-spacing: 0; }
-  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__letter { min-width: .48em; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__word { padding: 0 2px; font-size: clamp(14px, 3.7cqw, 17px); letter-spacing: 0; }
+  .lc-lesson-shell--fit .native-lesson-viewer__content .native-syllable__words .native-syllable__word .native-syllable__letter { min-width: 0; padding: 0 .02em; }
 }
 
 /* Tiles lift and glow under the pointer and press in when tapped. */
@@ -290,8 +290,8 @@
 }
 .lc-lesson-shell--fit .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab span {
   min-height: clamp(30px, calc(var(--ph) * .054), 56px);
-  padding: 2px 3px;
-  font-size: clamp(14.5px, min(calc(var(--ph) * .038), 4.2cqw), 38px);
+  padding: 2px 4px;
+  font-size: clamp(14px, min(calc(var(--ph) * .038), 3.9cqw), 38px);
   line-height: 1.08;
   font-weight: 650;
   white-space: nowrap;
