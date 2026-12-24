@@ -16,7 +16,7 @@ import { listMyAssignments } from "@/lib/assignments.functions";
 import { getMyProgress, saveLastPage } from "@/lib/student.functions";
 import { useLanguage } from "@/context/LanguageContext";
 import { sCopy } from "@/content/student-copy";
-import { useLearnerScope } from "@/lib/learner-storage";
+import { learnerScope, useLearnerScope } from "@/lib/learner-storage";
 import { readLearnerResume, saveLearnerResume } from "@/lib/learner-resume";
 import { gretelEvent } from "@/lib/gretel-bus";
 
@@ -205,7 +205,7 @@ export function Leccion() {
     });
   };
 
-  // A signed-in student may have finished the previous lesson on another device.
+  // A signed-in student may have finished the previous or current lesson on another device.
   const accountCompletedPrevious = useMemo(() => {
     const data = progressData as {
       events?: Array<{ event_kind: string; lesson_id: string }>;
@@ -220,6 +220,35 @@ export function Leccion() {
       )
     );
   }, [progressData, n]);
+  const accountCompletedCurrent = useMemo(() => {
+    const data = progressData as {
+      events?: Array<{ event_kind: string; lesson_id: string }>;
+      lessonProgress?: LessonProgressRow[];
+    } | null;
+    if (!data) return false;
+    const current = String(n);
+    return (
+      (data.events ?? []).some((e) => e.event_kind === "lesson_completed" && e.lesson_id === current) ||
+      (data.lessonProgress ?? []).some(
+        (row) => row.lesson_id === current && computeLessonStatus(row) === "completed",
+      )
+    );
+  }, [progressData, n]);
+  // Pages strictly before the cloud-saved resume page were already passed on
+  // another device; pages at or after it stay gated locally.
+  const cloudResumeIndex = useMemo(() => {
+    if (!session || !progressData) return 0;
+    const lessonProgress =
+      (
+        progressData as {
+          lessonProgress?: Array<{ lesson_id: string; last_page?: number | null }>;
+        } | null
+      )?.lessonProgress ?? [];
+    const row = lessonProgress.find((p) => p.lesson_id === String(n));
+    if (!row || typeof row.last_page !== "number" || row.last_page <= 0) return 0;
+    const migrated = n === 24 ? Math.max(0, row.last_page - 1) : row.last_page;
+    return Math.min(Math.max(0, migrated), pages.length);
+  }, [session, progressData, n, pages.length]);
   const accessDecided = !session || isFetched || isError;
   const unlocked = typeof window === "undefined" || isLessonUnlocked(n) || accountCompletedPrevious;
   const demoNavigation = typeof window !== "undefined" && isDemoNavigationEnabled();
@@ -238,12 +267,17 @@ export function Leccion() {
 
 
   useEffect(() => {
-    startedAt.current = Date.now();
+    const ownerScope = scope;
+    const ownerLesson = String(n);
+    const intervalStart = Date.now();
+    startedAt.current = intervalStart;
     return () => {
-      const secs = Math.round((Date.now() - startedAt.current) / 1000);
-      if (secs >= 5) recordEvent({ lessonId: String(n), kind: "time", timeSeconds: secs });
+      // Never attribute elapsed time from a previous demo/student scope to a newly restored learner.
+      if (learnerScope() !== ownerScope) return;
+      const secs = Math.round((Date.now() - intervalStart) / 1000);
+      if (secs >= 5) recordEvent({ lessonId: ownerLesson, kind: "time", timeSeconds: secs });
     };
-  }, [n]);
+  }, [n, scope]);
 
   if (!entry || !unlocked) return null;
 
@@ -270,10 +304,20 @@ export function Leccion() {
       setLessonTab("review");
       return;
     }
-    // Recheck every required page at the award boundary for all learners.
+    // Completed lessons can be revisited and finished without repeating cleared work
+    // or awarding a duplicate completion event.
+    if (isLessonCompleted(n) || accountCompletedCurrent) {
+      advanceAfterCompletion();
+      return;
+    }
+    // Recheck every required page at the award boundary for unfinished lessons.
     // Demo navigation may browse onward, but must never award unfinished work.
+    // Pages strictly before a cloud-resumed page were already passed on another device.
     const allPagesComplete = pages.every(
-      (page) => typeof page.pageNumber !== "number" || pageCompletionState(page.pageNumber).complete,
+      (page, index) =>
+        typeof page.pageNumber !== "number" ||
+        index < cloudResumeIndex ||
+        pageCompletionState(page.pageNumber, n).complete,
     );
     if (!allPagesComplete) {
       if (demoNavigation) advanceAfterCompletion();
@@ -302,6 +346,14 @@ export function Leccion() {
         >
           <ArrowLeft className="w-5 h-5" /> Mis lecciones
         </Link>
+        {session && !demoNavigation && (
+          <Link
+            to="/cartilla/unirse"
+            className="no-print rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-50"
+          >
+            Cambiar alumno / Salir
+          </Link>
+        )}
         {demoNavigation && (
           <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
             <span>Ir a lección:</span>

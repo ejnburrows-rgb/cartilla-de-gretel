@@ -7,16 +7,22 @@ import { markLessonCompleted } from "@/lib/lesson-progress";
 import { recordEvent } from "@/lib/student-session";
 import { readLearnerResume, saveLearnerResume } from "@/lib/learner-resume";
 
+const navigateMock = vi.hoisted(() => vi.fn());
 const identity = vi.hoisted(() => ({
   demo: null as null | { classId: string; studentId: string },
   lesson: 3,
   unlocked: true,
+  completed: false,
   demoNavigation: false,
   pagesComplete: false,
+  completePages: new Set<number>(),
   pianoSupported: false,
   pianoProcessing: "unavailable",
   session: null as null | { studentId: string; studentCode: string; classId: string },
-  progress: null as null | { lessonProgress: Array<{ lesson_id: string; last_page?: number | null }> },
+  progress: null as null | {
+    events?: Array<{ event_kind: string; lesson_id: string }>;
+    lessonProgress?: Array<{ lesson_id: string; last_page?: number | null; status?: string | null; completed_at?: string | null }>;
+  },
 }));
 vi.mock("@/lib/demo-student-session", () => ({ getDemoStudentSession: () => identity.demo }));
 vi.mock("@tanstack/react-router", () => ({
@@ -24,7 +30,7 @@ vi.mock("@tanstack/react-router", () => ({
   lazyRouteComponent: (load: () => Promise<Record<string, React.ComponentType>>, name: string) =>
     lazy(async () => ({ default: (await load())[name] })),
   useParams: () => ({ n: String(identity.lesson) }),
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigateMock,
   Link: ({ children }: { children: React.ReactNode }) => <a>{children}</a>,
 }));
 vi.mock("@tanstack/react-query", () => ({
@@ -38,13 +44,17 @@ vi.mock("@/lib/student.functions", () => ({ getMyProgress: vi.fn(), saveLastPage
 vi.mock("@/lib/student-session", () => ({ useStudentSession: () => identity.session, recordEvent: vi.fn() }));
 vi.mock("@/lib/lesson-progress", () => ({
   useLessonProgress: vi.fn(),
-  isLessonCompleted: () => false,
+  isLessonCompleted: () => identity.completed,
   isLessonUnlocked: () => identity.unlocked,
   isDemoNavigationEnabled: () => identity.demoNavigation,
   markLessonCompleted: vi.fn(),
 }));
 vi.mock("@/lib/page-completion", () => ({
-  pageCompletionState: () => ({ required: [], remaining: [], complete: identity.pagesComplete }),
+  pageCompletionState: (pageNumber: number) => ({
+    required: [],
+    remaining: [],
+    complete: identity.pagesComplete || identity.completePages.has(pageNumber),
+  }),
 }));
 vi.mock("@/lib/seed-data", () => ({ listSeedStudentAssignments: () => [] }));
 vi.mock("@/context/LanguageContext", () => ({ useLanguage: () => ({ lang: "es" }) }));
@@ -117,8 +127,10 @@ beforeEach(() => {
   localStorage.clear();
   vi.clearAllMocks();
   identity.unlocked = true;
+  identity.completed = false;
   identity.demoNavigation = false;
   identity.pagesComplete = false;
+  identity.completePages = new Set<number>();
   identity.demo = null;
   identity.lesson = 3;
   identity.pianoSupported = false;
@@ -309,5 +321,89 @@ describe("lesson completion and locked-lesson resume guards", () => {
     expect(readLearnerResume(3)).toBeNull();
     expect(readLearnerResume()?.lesson).toBe(2);
     expect(readLearnerResume(2)?.page).toBe(1);
+  });
+
+  it("completes a cloud-resumed lesson when earlier pages lack local flags but remaining page is finished", async () => {
+    identity.lesson = 3;
+    identity.session = { studentId: "student", studentCode: "123", classId: "class" };
+    identity.progress = { lessonProgress: [{ lesson_id: "3", last_page: 2 }] };
+    identity.completePages = new Set([3]);
+    await show(<Leccion />);
+    fireEvent.click(screen.getByText("Finish lesson"));
+    fireEvent.click(screen.getByRole("button", { name: "Terminar lección" }));
+    expect(markLessonCompleted).toHaveBeenCalledWith(3);
+    expect(recordEvent).toHaveBeenCalledWith({ lessonId: "3", kind: "lesson_completed" });
+  });
+
+  it("still gates a cloud-resumed lesson when the current resumed page is unfinished", async () => {
+    identity.lesson = 3;
+    identity.session = { studentId: "student", studentCode: "123", classId: "class" };
+    identity.progress = { lessonProgress: [{ lesson_id: "3", last_page: 2 }] };
+    identity.completePages = new Set([1, 2]);
+    await show(<Leccion />);
+    fireEvent.click(screen.getByText("Finish lesson"));
+    fireEvent.click(screen.getByRole("button", { name: "Terminar lección" }));
+    expect(markLessonCompleted).not.toHaveBeenCalled();
+  });
+
+  it("bypasses page gate on an already-completed lesson without awarding duplicate completion", async () => {
+    identity.lesson = 3;
+    identity.completed = true;
+    identity.pagesComplete = false;
+    await show(<Leccion />);
+    fireEvent.click(screen.getByText("Finish lesson"));
+    fireEvent.click(screen.getByRole("button", { name: "Terminar lección" }));
+    expect(markLessonCompleted).not.toHaveBeenCalled();
+    expect(recordEvent).not.toHaveBeenCalledWith(expect.objectContaining({ kind: "lesson_completed" }));
+    expect(navigateMock).toHaveBeenCalledWith({ to: "/cartilla/leccion/$n", params: { n: "4" } });
+  });
+
+  it("bypasses page gate when current lesson is already completed in cloud progress", async () => {
+    identity.lesson = 3;
+    identity.session = { studentId: "student", studentCode: "123", classId: "class" };
+    identity.progress = { events: [{ event_kind: "lesson_completed", lesson_id: "3" }], lessonProgress: [] };
+    identity.pagesComplete = false;
+    await show(<Leccion />);
+    fireEvent.click(screen.getByText("Finish lesson"));
+    fireEvent.click(screen.getByRole("button", { name: "Terminar lección" }));
+    expect(markLessonCompleted).not.toHaveBeenCalled();
+    expect(recordEvent).not.toHaveBeenCalledWith(expect.objectContaining({ kind: "lesson_completed" }));
+    expect(navigateMock).toHaveBeenCalledWith({ to: "/cartilla/leccion/$n", params: { n: "4" } });
+  });
+
+  it("does not attribute demo reading time to a restored real student when exiting demo", async () => {
+    let now = 100_000;
+    const nowSpy = vi.spyOn(Date, "now").mockImplementation(() => now);
+    try {
+      localStorage.setItem(
+        "cartilla.student-session.v1",
+        JSON.stringify({
+          studentId: "real-s",
+          studentName: "Ana Ruiz",
+          studentCode: "ANARU",
+          classId: "real-c",
+          className: "Clase",
+        }),
+      );
+      select("demo-a");
+      const view = render(<Leccion />);
+      await screen.findByRole("status");
+
+      now = 112_000;
+      select(null);
+      expect(recordEvent).not.toHaveBeenCalledWith(
+        expect.objectContaining({ kind: "time" }),
+      );
+
+      now = 122_000;
+      view.unmount();
+      expect(recordEvent).toHaveBeenCalledWith({
+        lessonId: "3",
+        kind: "time",
+        timeSeconds: 10,
+      });
+    } finally {
+      nowSpy.mockRestore();
+    }
   });
 });
