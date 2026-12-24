@@ -46,15 +46,34 @@ type Drag = {
   startY: number;
 };
 
+let activeAudio: HTMLAudioElement | null = null;
+
+function stopActiveAudio() {
+  if (!activeAudio) return;
+  try {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+  } catch {
+    /* ignore pause errors on detached audio */
+  }
+  activeAudio = null;
+}
+
 function playFile(src?: string) {
+  stopActiveAudio();
   if (!src || typeof window === "undefined" || typeof Audio === "undefined") return;
   try {
     if (audioEngine.isMuted()) return;
     const a = new Audio(src);
     a.volume = audioEngine.getVolume();
-    a.play().catch(() => {});
-  } catch {
-    /* no audio support: stay silent */
+    activeAudio = a;
+    a.play().catch((err: unknown) => {
+      if (activeAudio === a) activeAudio = null;
+      console.warn("Chano audio playback failed:", src, err);
+    });
+  } catch (err) {
+    activeAudio = null;
+    console.warn("Chano audio unavailable:", err);
   }
 }
 
@@ -270,16 +289,32 @@ export function ChanoScene({ content }: { content: GameContent }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ballKey, paintStill]);
 
+  const cancelClearTimer = useCallback(() => {
+    if (clearTimer.current !== null) {
+      window.clearTimeout(clearTimer.current);
+      clearTimer.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      cancelClearTimer();
+      stopActiveAudio();
+    };
+  }, [cancelClearTimer]);
+
+  const recordedCompletionRef = useRef(false);
+
   const resetBoard = useCallback(() => {
-    if (clearTimer.current) window.clearTimeout(clearTimer.current);
-    clearTimer.current = null;
+    cancelClearTimer();
     setSlots([null, null]);
     setMark(null);
-  }, []);
+  }, [cancelClearTimer]);
 
   const place = useCallback(
     (syllable: string, slotIdx?: number) => {
       if (finished || mark === "ok") return;
+      cancelClearTimer();
       if (mark === "bad") resetBoard();
       setMark(null);
       setSlots((prev) => {
@@ -290,11 +325,12 @@ export function ChanoScene({ content }: { content: GameContent }) {
         return next;
       });
     },
-    [finished, mark, resetBoard],
+    [finished, mark, cancelClearTimer, resetBoard],
   );
 
   const check = () => {
     if (finished || mark === "ok" || slots.some((s) => s === null)) return;
+    cancelClearTimer();
     const ok = slots.every((s, i) => sameSyllable(s, word.syllables[i]));
     if (ok) {
       setMark("ok");
@@ -316,6 +352,7 @@ export function ChanoScene({ content }: { content: GameContent }) {
     resetBoard();
     setShowWord(false);
     if (finished) {
+      recordedCompletionRef.current = false;
       setFinished(false);
       setIndex(0);
       setScore(0);
@@ -324,13 +361,17 @@ export function ChanoScene({ content }: { content: GameContent }) {
     }
     if (solved.every(Boolean)) {
       setFinished(true);
-      recordEvent({
-        lessonId: `game:${content.id}`,
-        kind: "exercise",
-        score,
-        total: CHANO_WORDS.length,
-        meta: { exercise: content.type, completed: true, gameId: content.id },
-      });
+      if (!recordedCompletionRef.current) {
+        recordedCompletionRef.current = true;
+        const verifiedScore = Math.min(score, solved.filter(Boolean).length);
+        recordEvent({
+          lessonId: `game:${content.id}`,
+          kind: "exercise",
+          score: verifiedScore,
+          total: CHANO_WORDS.length,
+          meta: { exercise: content.type, completed: true, gameId: content.id },
+        });
+      }
       return;
     }
     // A skipped word remains unfinished. At the end, return to the first
@@ -513,6 +554,7 @@ export function ChanoScene({ content }: { content: GameContent }) {
                 }
                 onClick={() => {
                   if (mark === "ok" || finished || !slots[i]) return;
+                  cancelClearTimer();
                   setMark(null);
                   setSlots((prev) => prev.map((v, j) => (j === i ? null : v)));
                 }}
