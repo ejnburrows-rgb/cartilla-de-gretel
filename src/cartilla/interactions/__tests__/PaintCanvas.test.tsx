@@ -139,6 +139,24 @@ describe("PaintCanvas — Colorea freehand", () => {
     expect(screen.getByText("¿Borrar todo el color?")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /Sí, borrar/i }));
     expect(screen.queryByText("¿Borrar todo el color?")).toBeNull();
+    expect(screen.getByLabelText("Borrador").getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("does not persist eraser mode across remount (refresh)", () => {
+    const { unmount } = render(<PaintCanvas pageKey="test-paint-refresh" verbLabel="Colorea" />);
+    fireEvent.click(screen.getByLabelText("Borrador"));
+    expect(screen.getByLabelText("Borrador").getAttribute("aria-pressed")).toBe("true");
+    unmount();
+    render(<PaintCanvas pageKey="test-paint-refresh" verbLabel="Colorea" />);
+    expect(screen.getByLabelText("Borrador").getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("picking a color swatch exits eraser mode back to brush", () => {
+    render(<PaintCanvas pageKey="test-paint-swatch" verbLabel="Colorea" />);
+    fireEvent.click(screen.getByLabelText("Borrador"));
+    expect(screen.getByLabelText("Borrador").getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(screen.getAllByRole("option")[0]!);
+    expect(screen.getByLabelText("Borrador").getAttribute("aria-pressed")).toBe("false");
   });
 
   it("finish records ungraded completion", () => {

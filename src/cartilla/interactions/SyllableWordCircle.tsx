@@ -1,7 +1,7 @@
 import { learnerStorageKey, useLearnerScope } from "@/lib/learner-storage";
 import { loadLassoProgress } from "@/lib/activity-canvas-store";
-import { useEffect, useMemo, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import type { PageRegion } from "@/lib/book-faithful";
 import { useActivityEvents, useActivityState } from "@/lib/activity-events";
 import { WorkbookPencilMark } from "@/components/cartilla/WorkbookPencilMark";
@@ -27,6 +27,16 @@ function clampMarkStart(word: string, syllable: string, start: number): number {
   return Math.max(0, Math.min(start, Math.max(0, word.length - span)));
 }
 
+function measureLetterRect(el: Element): DOMRect {
+  if (typeof document !== "undefined" && typeof document.createRange === "function") {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const rect = range.getBoundingClientRect();
+    if (rect.width > 0) return rect;
+  }
+  return el.getBoundingClientRect();
+}
+
 export function SyllableWordCircle(props: { region: PageRegion; lessonId?: string }) {
   const scope = useLearnerScope();
   return <LearnerSyllableWordCircle key={`${scope}:${props.region.id}`} {...props} />;
@@ -40,6 +50,8 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
   const key = learnerStorageKey(`cartilla-circle-${region.id}`);
   const startsKey = learnerStorageKey(`cartilla-circle-starts-${region.id}`);
   const legacyKey = `${lessonId ?? "x"}:${region.id}`;
+  const letterBoxRefs = useRef<Record<number, HTMLSpanElement | null>>({});
+  const [measureTick, setMeasureTick] = useState(0);
   const [marked, setMarked] = useState<Set<number>>(() => {
     try {
       // A newer pencil-circle save (even an intentionally cleared []) wins.
@@ -110,6 +122,29 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
       gretelEvent("activity:complete", { restored: true });
     }
   }, [correctCount, marked, gretelEvent]);
+
+  // Re-measure actual glyph positions on resize or font load (mount-only listeners).
+  useEffect(() => {
+    const bump = () => {
+      if (Object.values(letterBoxRefs.current).some((el) => el !== null && el.offsetWidth > 0)) {
+        setMeasureTick((t) => t + 1);
+      }
+    };
+    window.addEventListener("resize", bump);
+    if (typeof document !== "undefined" && "fonts" in document && typeof document.fonts?.ready?.then === "function") {
+      void document.fonts.ready.then(bump);
+    }
+    return () => {
+      window.removeEventListener("resize", bump);
+    };
+  }, []);
+
+  // Re-measure actual glyph positions after state updates (spacing added) when laid out.
+  useEffect(() => {
+    if (!Object.values(letterBoxRefs.current).some((el) => el !== null && el.offsetWidth > 0)) return;
+    const raf = window.requestAnimationFrame(() => setMeasureTick((t) => t + 1));
+    return () => window.cancelAnimationFrame(raf);
+  }, [marked, pending, selectedStarts]);
 
   const persistMarked = (next: Set<number>) => {
     try {
@@ -229,7 +264,7 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
     attempt(wordIndex, start, isTarget(wordIndex) && starts.length > 0);
   };
 
-  const overlayFor = (wordIndex: number) => {
+  const activeRangeFor = (wordIndex: number): { start: number; span: number; pendingHere: PendingMark | null } | null => {
     const word = words[wordIndex]?.word ?? "";
     if (!word) return null;
     const pendingHere = pending?.wordIndex === wordIndex ? pending : null;
@@ -239,11 +274,47 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
     const start = pendingHere?.start ?? committedStart;
     if (start === undefined) return null;
     const normalizedStart = clampMarkStart(word, syllable, start);
-    const spanLength = Math.max(1, Math.min(Math.max(1, syllable.length), word.length - normalizedStart));
-    const style = {
+    const span = Math.max(1, Math.min(Math.max(1, syllable.length), word.length - normalizedStart));
+    return { start: normalizedStart, span, pendingHere };
+  };
+
+  const overlayFor = (wordIndex: number) => {
+    void measureTick;
+    const word = words[wordIndex]?.word ?? "";
+    const range = activeRangeFor(wordIndex);
+    if (!word || !range) return null;
+    const { start: normalizedStart, span: spanLength, pendingHere } = range;
+
+    // Default percentage placement (used when layout boxes have 0 width, e.g. jsdom).
+    let style: CSSProperties = {
       left: `${(normalizedStart / word.length) * 100}%`,
       width: `${(spanLength / word.length) * 100}%`,
     };
+
+    // Measure actual rendered letter glyphs so wide ("m") and narrow ("i"/"j")
+    // letters get a fitted oval that wraps the syllable without cutting strokes.
+    const boxEl = letterBoxRefs.current[wordIndex];
+    if (boxEl && boxEl.offsetWidth > 0) {
+      const letters = boxEl.querySelectorAll(".native-syllable__letter");
+      const first = letters[normalizedStart];
+      const last = letters[normalizedStart + spanLength - 1];
+      if (first && last) {
+        const boxRect = boxEl.getBoundingClientRect();
+        const aRect = measureLetterRect(first);
+        const zRect = measureLetterRect(last);
+        if (boxRect.width > 0 && aRect.width > 0 && zRect.width > 0) {
+          const zoom = boxRect.width / boxEl.offsetWidth;
+          const em = Number.parseFloat(window.getComputedStyle(boxEl).fontSize) || 18;
+          const padLeft = 0.42 * em;
+          const padRight = 0.56 * em;
+          style = {
+            left: `${(aRect.left - boxRect.left) / zoom - padLeft}px`,
+            width: `${(zRect.right - aRect.left) / zoom + padLeft + padRight}px`,
+            height: "2.05em",
+          };
+        }
+      }
+    }
 
     return (
       <span className="native-syllable__mark" style={style} aria-hidden="true">
@@ -252,6 +323,7 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
             key={`pending-${wordIndex}-${pendingHere.start}-${pendingHere.correct}`}
             markType="circle"
             isCorrect={pendingHere.correct}
+            disableCloseUp
             itemId={`${region.id}-${wordIndex}`}
             onSuccess={() => commitCorrect(wordIndex, pendingHere.start)}
             onRetry={() => setPending((current) => (current?.wordIndex === wordIndex ? null : current))}
@@ -260,6 +332,7 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
           <WorkbookPencilMark
             markType="circle"
             status="correct"
+            disableCloseUp
             itemId={`${region.id}-${wordIndex}-restored`}
           />
         )}
@@ -273,6 +346,8 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
       <div className="native-syllable__words">
         {words.map((entry, i) => {
           const retrying = pending?.wordIndex === i && pending.correct === false;
+          const range = activeRangeFor(i);
+          const chars = Array.from(entry.word);
           return (
             <button
               key={`${i}-${entry.word}`}
@@ -287,12 +362,37 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
                 if (event.detail === 0) handleKeyboardActivate(i);
               }}
             >
-              <span className="native-syllable__letters" aria-hidden="true">
-                {Array.from(entry.word).map((letter, position) => (
-                  <span key={position} className="native-syllable__letter">
-                    {letter}
-                  </span>
-                ))}
+              <span
+                className="native-syllable__letters"
+                aria-hidden="true"
+                ref={(el) => {
+                  letterBoxRefs.current[i] = el;
+                }}
+              >
+                {chars.map((letter, position) => {
+                  const spaceLeft = Boolean(range && position === range.start && range.start > 0);
+                  const spaceRight = Boolean(
+                    range &&
+                      position === range.start + range.span - 1 &&
+                      range.start + range.span < chars.length,
+                  );
+                  const letterStyle =
+                    spaceLeft || spaceRight
+                      ? ({
+                          marginLeft: spaceLeft ? "0.5em" : undefined,
+                          marginRight: spaceRight ? "0.5em" : undefined,
+                        } as CSSProperties)
+                      : undefined;
+                  return (
+                    <span
+                      key={position}
+                      className="native-syllable__letter"
+                      style={letterStyle}
+                    >
+                      {letter}
+                    </span>
+                  );
+                })}
                 {overlayFor(i)}
               </span>
             </button>

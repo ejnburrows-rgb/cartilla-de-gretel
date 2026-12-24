@@ -21,7 +21,7 @@ import {
   isCheckpointDone,
   type Point,
 } from "./letter-stroke-templates";
-import { useLetterTapTrace, useTraceInputMode } from "./useLetterTraceInput";
+import { useLetterTapTrace } from "./useLetterTraceInput";
 import { PencilShape } from "./WorkbookPencilMark";
 
 const VIEW_W = 100;
@@ -76,11 +76,8 @@ export function WorkbookLetterTrace({
   const holdTimerRef = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(holdTimerRef.current), []);
 
-  // Default gesture determined by primary pointer (mouse -> tap/checkpoint, touch -> drag/freehand)
-  const defaultMode = useTraceInputMode();
-  // State allows learner override via manual mode toggle
-  const [overrideMode, setOverrideMode] = useActivityState<"drag" | "tap" | null>("userModeOverride", null);
-  const inputMode = overrideMode ?? defaultMode;
+  // Owner decision (Dec 23, 2026): remove "Puntos" tap mode; freehand "libre" drag everywhere.
+  const inputMode = "drag" as const;
 
   /**
    * Single grading + reporting path, shared by BOTH modes so the completion
@@ -288,8 +285,8 @@ export function WorkbookLetterTrace({
     tap.reset();
   }
 
-  // ── Tap mode (mouse-primary): same letter, same template, tapped in order ──
-  const isTap = inputMode === "tap";
+  // Owner decision (Dec 23, 2026): "Puntos" tap mode removed; freehand drag only.
+  const isTap = false;
   const shownCompleted = finishedWork ? strokes : isTap ? tap.completedStrokes : completed;
   const shownCurrent = finishedWork ? [] : isTap ? tap.currentStrokePoints : current;
   const shownStatus: Status = finishedWork
@@ -511,19 +508,6 @@ export function WorkbookLetterTrace({
           <span className="fp-trace__hint fp-trace__hint--ok">¡Muy bien!</span>
         )}
         <div className="fp-trace__actions">
-          <button
-            type="button"
-            className="fp-trace__mode-toggle"
-            onClick={() => {
-              const nextMode = inputMode === "tap" ? "drag" : "tap";
-              setOverrideMode(nextMode);
-              reset();
-            }}
-            aria-label={`Cambiar a modo ${inputMode === "tap" ? "trazo libre" : "puntos"}`}
-            title={`Modo actual: ${inputMode === "tap" ? "Puntos" : "Trazo libre"}. Toca para cambiar.`}
-          >
-            {inputMode === "tap" ? "✍️ Libres" : "🔴 Puntos"}
-          </button>
           {shownStatus !== "idle" && (
             <button
               type="button"

@@ -125,7 +125,7 @@ describe("Track A: Vowels Curriculum Rollout (Lessons 1, 2, 4, 5 and U)", () => 
       expect(canvases.length).toBeGreaterThanOrEqual(2);
     });
 
-    it("Uppercase O trace: sequential tap mode through 9 checkpoints completes and emits activity:complete", async () => {
+    it("Uppercase O trace: freehand drag mode traces the audited O path and completes", async () => {
       const onEvent = vi.fn();
       const { container } = render(
         <ActivityContext.Provider
@@ -141,15 +141,40 @@ describe("Track A: Vowels Curriculum Rollout (Lessons 1, 2, 4, 5 and U)", () => 
       );
 
       const traceRoot = container.querySelector(".fp-trace");
-      expect(traceRoot?.getAttribute("data-mode")).toBe("tap");
+      expect(traceRoot?.getAttribute("data-mode")).toBe("drag");
       expect(traceRoot?.getAttribute("data-status")).toBe("idle");
 
-      // Tap checkpoints sequentially (9 points for O)
-      for (let i = 0; i < 9; i++) {
-        const active = container.querySelector(".fp-trace__dot--active");
-        expect(active).toBeTruthy();
-        fireEvent.click(active!);
+      const svg = container.querySelector(".fp-trace__svg") as SVGSVGElement;
+      expect(svg).toBeTruthy();
+      vi.spyOn(svg, "getBoundingClientRect").mockReturnValue({
+        left: 0,
+        top: 0,
+        width: 100,
+        height: 120,
+        right: 100,
+        bottom: 120,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      });
+      (svg as unknown as { setPointerCapture: ReturnType<typeof vi.fn> }).setPointerCapture = vi.fn();
+
+      const oPoints = [
+        [72, 27],
+        [50, 20],
+        [25, 25],
+        [20, 60],
+        [25, 95],
+        [50, 100],
+        [75, 95],
+        [80, 60],
+        [72, 27],
+      ] as const;
+      fireEvent.pointerDown(svg, { clientX: oPoints[0][0], clientY: oPoints[0][1], pointerId: 1 });
+      for (let i = 1; i < oPoints.length; i++) {
+        fireEvent.pointerMove(svg, { clientX: oPoints[i][0], clientY: oPoints[i][1], pointerId: 1 });
       }
+      fireEvent.pointerUp(svg, { pointerId: 1 });
 
       expect(traceRoot?.getAttribute("data-status")).toBe("done");
       expect(screen.getByRole("button", { name: /Reiniciar el trazo/i })).toBeTruthy();

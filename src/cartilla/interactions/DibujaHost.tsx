@@ -71,7 +71,9 @@ export function DibujaHost({
   useCanvasContinuity(canvasRef, drawingRef, `dibuja:${pageKey}`, () => setStrokePoints(pointsRef.current));
   const [drawDone, setDrawDone] = useActivityState("drawDone", false);
   const hasStroke = strokePoints >= 3;
-  const canFinishDraw = strokePoints >= MIN_STROKE_POINTS;
+  // Decision #5 (Dec 23, 2026): free writing ("Escribe") requires >= 1 stroke; blank = not done.
+  const minFinishPoints = verb === "Escribe" ? 1 : MIN_STROKE_POINTS;
+  const canFinishDraw = strokePoints >= minFinishPoints;
 
   // ── Pick mode state ──────────────────────────────────────────────
   const [pickedId, setPickedId] = useActivityState<string>("pickedId", "");
@@ -230,6 +232,7 @@ export function DibujaHost({
     if (!erasing) pointsRef.current += 1;
     // Throttle React updates so we re-enable Listo without thrashing every move
     if (
+      pointsRef.current === minFinishPoints ||
       pointsRef.current === 3 ||
       pointsRef.current === MIN_STROKE_POINTS ||
       pointsRef.current % 8 === 0
@@ -282,7 +285,7 @@ export function DibujaHost({
     ctx.putImageData(snap.image, 0, 0);
     pointsRef.current = snap.points;
     setStrokePoints(snap.points);
-    if (snap.points < MIN_STROKE_POINTS) {
+    if (snap.points < minFinishPoints) {
       setDrawDone(false);
       gretelEvent("activity:retry", { reason: "work-cleared" });
     }

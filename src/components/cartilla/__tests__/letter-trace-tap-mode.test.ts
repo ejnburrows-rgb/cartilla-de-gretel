@@ -195,9 +195,9 @@ describe("detectTraceInputMode — matchMedia only, never user-agent", () => {
     })) as unknown as typeof window.matchMedia;
   }
 
-  it("mouse-primary (fine, not coarse) gets tap mode", () => {
+  it("mouse-primary (fine, not coarse) also defaults to freehand drag mode (Owner Dec 23)", () => {
     mockPointer({ "(pointer: fine)": true, "(pointer: coarse)": false });
-    expect(detectTraceInputMode()).toBe("tap");
+    expect(detectTraceInputMode()).toBe("drag");
   });
 
   it("touch-primary (coarse) keeps the drag trace", () => {

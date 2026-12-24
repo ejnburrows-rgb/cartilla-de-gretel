@@ -107,7 +107,8 @@ export function usePaintCanvas({
   const paintPixelsRef = useRef(0);
 
   const [color, setColor] = useActivityState<string>("paintColor", BOOK_PAINT_SWATCHES[0]);
-  const [tool, setTool] = useActivityState<Tool>("paintTool", "brush");
+  // Do not persist eraser mode across refreshes so the canvas always reopens ready to draw.
+  const [tool, setTool] = useState<Tool>("brush");
   const [brushSize, setBrushSize] = useActivityState<BrushSize>("paintBrushSize", "normal");
   const [hasPaint, setHasPaint] = useState(false);
   const [done, setDone] = useActivityState("done", false);
@@ -413,6 +414,7 @@ export function usePaintCanvas({
     gretelEvent("activity:retry", { reason: "work-cleared" });
     paintPixelsRef.current = 0;
     setHasPaint(false);
+    setTool("brush");
     setConfirmClear(false);
   };
 

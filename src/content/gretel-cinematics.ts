@@ -125,7 +125,6 @@ export function getCompletionCinematic(
   if (bookFinished && (lesson === lastLesson || !wasDone(lesson))) {
     return GRETEL_CINEMATICS.find((item) => item.id === "cartilla-final") ?? null;
   }
-  // The Lesson 24 milestone text says all 24 are finished, so it never opens early.
-  if (lesson === lastLesson) return null;
-  return GRETEL_CINEMATICS.find((item) => item.kind === "milestone" && item.lesson === lesson) ?? null;
+  // Owner decision (Dec 23, 2026): lesson transition/milestone interstitials removed.
+  return null;
 }
