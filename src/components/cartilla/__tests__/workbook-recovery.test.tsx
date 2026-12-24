@@ -62,9 +62,10 @@ describe("workbook recovery and earned completion", () => {
         meta: expect.objectContaining({ completed: false }),
       }),
     );
-    expect(view.getByRole("button", { name: "avión" })).not.toBeDisabled();
+    expect(view.getByRole("button", { name: "avión" })).not.toHaveAttribute("aria-disabled", "true");
     select("oso");
-    expect(view.getByRole("button", { name: "oso" })).toBeDisabled();
+    expect(view.getByRole("button", { name: "oso" })).toHaveAttribute("aria-disabled", "true");
+    expect(view.getByRole("button", { name: "oso" })).not.toBeDisabled();
     select("olla");
     expect(recordEvent).toHaveBeenLastCalledWith(
       expect.objectContaining({
@@ -73,10 +74,12 @@ describe("workbook recovery and earned completion", () => {
         meta: expect.objectContaining({ completed: true, corrected: true, attempt: 2 }),
       }),
     );
-    expect(view.getByRole("button", { name: "olla" })).toBeDisabled();
-    // An earned, completed exercise cannot be undone by tapping a distractor.
+    expect(view.getByRole("button", { name: "olla" })).toHaveAttribute("aria-disabled", "true");
+    // An earned, completed exercise cannot be undone by tapping a distractor,
+    // while remaining tappable for picture audio (aria-disabled instead of native disabled).
     const finalCount = vi.mocked(recordEvent).mock.calls.length;
-    expect(view.getByRole("button", { name: "avión" })).toBeDisabled();
+    expect(view.getByRole("button", { name: "avión" })).toHaveAttribute("aria-disabled", "true");
+    expect(view.getByRole("button", { name: "avión" })).not.toBeDisabled();
     fireEvent.click(view.getByRole("button", { name: "avión" }));
     act(() => vi.advanceTimersByTime(9000));
     expect(vi.mocked(recordEvent).mock.calls.length).toBe(finalCount);
