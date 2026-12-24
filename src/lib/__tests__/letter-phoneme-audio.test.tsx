@@ -26,6 +26,34 @@ vi.mock("@/lib/piano-audio", () => ({
 }));
 vi.mock("@/lib/student-session", () => ({ recordEvent: vi.fn() }));
 
+function stubPointer(pointer: "fine" | "coarse") {
+  vi.stubGlobal(
+    "matchMedia",
+    vi.fn((q: string) => ({
+      matches: q === `(pointer: ${pointer})`,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    })),
+  );
+}
+
+function renderTrace(activityId: string, modelText: string) {
+  return render(
+    <ActivityContext.Provider value={{ activityId, isolated: true, isCurrent: () => true }}>
+      <WorkbookLetterTrace modelText={modelText} />
+    </ActivityContext.Provider>,
+  );
+}
+
+function drawStroke(svg: SVGSVGElement, points: Array<[number, number]>, pointerId: number) {
+  const [first, ...rest] = points;
+  fireEvent.pointerDown(svg, { clientX: first[0], clientY: first[1], pointerId });
+  for (const [x, y] of rest) {
+    fireEvent.pointerMove(svg, { clientX: x, clientY: y, pointerId });
+  }
+  fireEvent.pointerUp(svg, { pointerId });
+}
+
 describe("letter phoneme audio policy (Owner Decision #4)", () => {
   beforeEach(() => {
     localStorage.clear();
@@ -56,22 +84,8 @@ describe("letter phoneme audio policy (Owner Decision #4)", () => {
   });
 
   it("WorkbookLetterTrace never plays per-dot playNote spam in tap mode and plays completion chord once", () => {
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn((q: string) => ({
-        matches: q === "(pointer: fine)",
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    );
-
-    const { container } = render(
-      <ActivityContext.Provider
-        value={{ activityId: "phoneme-tap-o", isolated: true, isCurrent: () => true }}
-      >
-        <WorkbookLetterTrace modelText="O" />
-      </ActivityContext.Provider>,
-    );
+    stubPointer("fine");
+    const { container } = renderTrace("phoneme-tap-o", "O");
 
     for (let i = 0; i < 8; i++) {
       const active = container.querySelector(".fp-trace__dot--active");
@@ -91,22 +105,8 @@ describe("letter phoneme audio policy (Owner Decision #4)", () => {
   });
 
   it("WorkbookLetterTrace never plays per-checkpoint playNote spam in drag mode and plays completion chord once", () => {
-    vi.stubGlobal(
-      "matchMedia",
-      vi.fn((q: string) => ({
-        matches: q === "(pointer: coarse)",
-        addEventListener: vi.fn(),
-        removeEventListener: vi.fn(),
-      })),
-    );
-
-    const { container } = render(
-      <ActivityContext.Provider
-        value={{ activityId: "phoneme-drag-a", isolated: true, isCurrent: () => true }}
-      >
-        <WorkbookLetterTrace modelText="A" />
-      </ActivityContext.Provider>,
-    );
+    stubPointer("coarse");
+    const { container } = renderTrace("phoneme-drag-a", "A");
 
     const svg = container.querySelector(".fp-trace__svg") as SVGSVGElement;
     vi.spyOn(svg, "getBoundingClientRect").mockReturnValue({
@@ -122,28 +122,17 @@ describe("letter phoneme audio policy (Owner Decision #4)", () => {
     });
     (svg as unknown as { setPointerCapture: () => void }).setPointerCapture = vi.fn();
 
-    // Stroke 0: (50,20) -> (35,60) -> (20,100)
-    fireEvent.pointerDown(svg, { clientX: 50, clientY: 20, pointerId: 1 });
-    fireEvent.pointerMove(svg, { clientX: 35, clientY: 60, pointerId: 1 });
-    fireEvent.pointerMove(svg, { clientX: 20, clientY: 100, pointerId: 1 });
-    fireEvent.pointerUp(svg, { pointerId: 1 });
-    expect(pianoAudio.playNote).not.toHaveBeenCalled();
-    expect(pianoAudio.playCorrectChord).not.toHaveBeenCalled();
+    const strokes: Array<Array<[number, number]>> = [
+      [[50, 20], [35, 60], [20, 100]],
+      [[80, 100], [65, 60], [50, 20]],
+    ];
+    strokes.forEach((pts, i) => {
+      drawStroke(svg, pts, i + 1);
+      expect(pianoAudio.playNote).not.toHaveBeenCalled();
+      expect(pianoAudio.playCorrectChord).not.toHaveBeenCalled();
+    });
 
-    // Stroke 1: (80,100) -> (65,60) -> (50,20)
-    fireEvent.pointerDown(svg, { clientX: 80, clientY: 100, pointerId: 2 });
-    fireEvent.pointerMove(svg, { clientX: 65, clientY: 60, pointerId: 2 });
-    fireEvent.pointerMove(svg, { clientX: 50, clientY: 20, pointerId: 2 });
-    fireEvent.pointerUp(svg, { pointerId: 2 });
-    expect(pianoAudio.playNote).not.toHaveBeenCalled();
-    expect(pianoAudio.playCorrectChord).not.toHaveBeenCalled();
-
-    // Stroke 2: (30,65) -> (50,65) -> (70,65)
-    fireEvent.pointerDown(svg, { clientX: 30, clientY: 65, pointerId: 3 });
-    fireEvent.pointerMove(svg, { clientX: 50, clientY: 65, pointerId: 3 });
-    fireEvent.pointerMove(svg, { clientX: 70, clientY: 65, pointerId: 3 });
-    fireEvent.pointerUp(svg, { pointerId: 3 });
-
+    drawStroke(svg, [[30, 65], [50, 65], [70, 65]], 3);
     expect(pianoAudio.playNote).not.toHaveBeenCalled();
     expect(pianoAudio.playCorrectChord).toHaveBeenCalledTimes(1);
   });
