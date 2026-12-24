@@ -145,31 +145,46 @@
   line-height: 1.1;
 }
 
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-55-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-43-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-47-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-51-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-59-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-63-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-67-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-69-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-71-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-75-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-79-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-83-"] .am-dibuja__paper,
-.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-85-"] .am-dibuja__paper {
-  height: calc(var(--ph) * 0.07);
-  min-height: 36px;
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-55-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-43-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-47-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-51-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-59-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-63-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-67-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-69-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-71-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-75-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-79-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-83-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper,
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-85-"]:not([data-gretel-activity$="-draw"]) .am-dibuja__paper {
+  height: clamp(58px, calc(var(--ph) * 0.095), 112px);
+  min-height: 58px;
   aspect-ratio: auto;
 }
+/* "Haz un dibujo" boxes match the printed book's generous lower drawing frame
+ * instead of inheriting the compact writing-line height. */
+.lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity$="-draw"] .am-dibuja__paper {
+  height: clamp(190px, calc(var(--ph) * 0.30), 360px);
+  min-height: 190px;
+  aspect-ratio: auto;
+}
+@media (max-width: 600px) {
+  .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity$="-draw"] .am-dibuja__paper {
+    height: 240px;
+    min-height: 220px;
+  }
+}
+@media (min-width: 1100px) {
+  .lc-lesson-shell--fit .native-lesson-viewer__content .faithful-page--archetype-5 .am-dibuja__toolbar {
+    zoom: 1;
+  }
+}
 
-/* One compact, horizontally scrollable strip of tools per drawing box:
- * pencil colors, eraser and the "Listo" check stay visible; undo and clear
- * sit just past the right edge on a narrow phone (swipe the strip). The
- * strip keeps the shared zoom compensation, so tools stay true-to-size at
- * every fit scale. */
+/* Toolbars wrap cleanly so colors, eraser, Listo, undo and Limpiar are
+ * always visible without horizontal clipping at phone, tablet and laptop sizes. */
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"] .am-dibuja__toolbar,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"] .am-dibuja__toolbar,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-55-"] .am-dibuja__toolbar,
@@ -185,10 +200,10 @@
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-79-"] .am-dibuja__toolbar,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-83-"] .am-dibuja__toolbar,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-85-"] .am-dibuja__toolbar {
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  overflow: visible;
   gap: 4px;
-  scrollbar-width: none;
+  row-gap: 4px;
 }
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"] .am-dibuja__swatches,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"] .am-dibuja__swatches,
@@ -251,7 +266,7 @@
   min-width: 44px;
   height: 44px;
   padding: 0 10px;
-  font-size: 0;
+  font-size: 12px;
 }
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"] .am-dibuja__done::after,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"] .am-dibuja__done::after,
@@ -268,9 +283,7 @@
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-79-"] .am-dibuja__done::after,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-83-"] .am-dibuja__done::after,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-85-"] .am-dibuja__done::after {
-  content: "✓";
-  font-size: 14px;
-  font-weight: 700;
+  content: none;
 }
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-35-"] .am-dibuja__tool,
 .lc-lesson-shell--fit .native-lesson-viewer__content .gretel-activity[data-gretel-activity^="page-39-"] .am-dibuja__tool,
