@@ -23,8 +23,8 @@ function TeacherFlipchartPage() {
   const currentEntry = CATALOG.find((entry) => entry.n === lessonNumber) ?? CATALOG[0];
 
   return (
-    <div className="space-y-6">
-      <DemoControlCenter currentLesson={lessonNumber} floating />
+    <div className="space-y-4">
+      <DemoControlCenter currentLesson={lessonNumber} placement="docked" />
 
       <section
         aria-label="Rotafolio de Aula en Vivo"
