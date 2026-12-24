@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ActivityCarousel } from "../ActivityCarousel";
 import { DragBuildWord } from "../DragBuildWord";
@@ -26,6 +26,15 @@ describe("ActivityCarousel component remounts", () => {
     color: "#ff0000",
     lessonId: "test-lesson",
   };
+
+  it("uses theme-aware text colors for its heading and progress label", () => {
+    render(<ActivityCarousel {...baseProps} lessonNumber={1} activities={["armar"]} />);
+
+    expect(screen.getByRole("heading", { name: "¡A jugar!" })).toHaveClass(
+      "text-card-foreground",
+    );
+    expect(screen.getByText(/completados/)).toHaveClass("text-muted-foreground");
+  });
 
   it("remounts DragBuildWord when lessonNumber changes", () => {
     const { rerender } = render(

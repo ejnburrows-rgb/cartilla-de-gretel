@@ -263,8 +263,8 @@ export function ActivityCarousel({
             <Sparkles className="h-5 w-5 text-white" />
           </span>
           <div>
-            <h3 className="font-display text-lg font-black leading-tight text-stone-900">¡A jugar!</h3>
-            <p className="text-xs font-bold text-stone-500">
+            <h3 className="font-display text-lg font-black leading-tight text-card-foreground">¡A jugar!</h3>
+            <p className="text-xs font-bold text-muted-foreground">
               {doneCount} de {tabs.length} completados
             </p>
           </div>

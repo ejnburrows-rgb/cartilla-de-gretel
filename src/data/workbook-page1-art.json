@@ -370,21 +370,21 @@
       "embeddedPngSha256": "647b72f72819ffef4b8b637ff4f9ae04877b02e068ad6edd1e161c6e6f55f3da"
     },
     {
-      "src": "/cartilla/art/optimized/workbook/leccion-1/ojos.png",
-      "word": "ojos",
+      "src": "/cartilla/art/approved/lesson-3/ojo.png",
+      "word": "ojo",
       "lessonNumber": 1,
       "pageNumber": 1,
-      "source": "/cartilla/art/optimized/workbook/leccion-1/ojos.png",
-      "sourceSha256": "60d3cef70285b038387bd5a7f37fb66708a9878d0d8da43c9958dfa26f276204",
+      "source": "/cartilla/art/approved/lesson-3/ojo.png",
+      "sourceSha256": "88bf5607881edc8137c2f28ad849d1b9e454a49a701885c7b4d32dda3c1b1195",
       "fragmentCrop": null,
       "trimBox": null,
       "size": [
-        1024,
-        1024
+        1254,
+        608
       ],
       "provenanceStatus": "OWNER-APPROVED-COLOR-2026-10-06",
-      "treatment": "owner-approved regenerated color asset matching the exact Workbook drawing; Flip Chart color treatment; transparent background; optimized 1024px PNG",
-      "embeddedPngSha256": "60d3cef70285b038387bd5a7f37fb66708a9878d0d8da43c9958dfa26f276204"
+      "treatment": "owner-approved single-eye asset (approved/lesson-3/ojo.png)",
+      "embeddedPngSha256": "88bf5607881edc8137c2f28ad849d1b9e454a49a701885c7b4d32dda3c1b1195"
     },
     {
       "src": "/cartilla/art/optimized/workbook/leccion-1/maiz.png",

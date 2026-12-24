@@ -329,12 +329,14 @@ function DroppableEmojiCard({
     >
       {/* Picture display */}
       {pair.illustrationSrc ? (
-        <LivingIllustration
-          src={pair.illustrationSrc}
-          alt={pair.word}
-          className="w-10 h-10 select-none"
-          loading="lazy"
-        />
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center">
+          <LivingIllustration
+            src={pair.illustrationSrc}
+            alt={pair.word}
+            className="select-none"
+            loading="lazy"
+          />
+        </span>
       ) : (
         <span className="text-3xl select-none" role="img" aria-label="dibujo">
           Ilustración no disponible
