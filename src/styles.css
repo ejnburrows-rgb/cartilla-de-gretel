@@ -1,5 +1,11 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* Tutor-only utilities are loaded by the Tutor layout, including direct lesson links. */
+@source not "./components/tutor/**";
+@source not "./routes/tutor*.tsx";
+@source not "./routes/privacy.tutor.tsx";
+@source not "./content/tutor-*/**";
+@source not "./lib/tutor*.ts";
 /* Test fixtures are not shipped screens. Production source remains fully scanned. */
 @source not "./**/__tests__/**";
 @source not "./**/*.test.{ts,tsx}";

@@ -5,6 +5,7 @@ import { ArrowLeft, ShieldCheck } from "lucide-react";
 // regenerated at integration; a typecheck flag on this file's route
 // registration is expected until then.
 export const Route = createFileRoute("/privacy/tutor")({
+  loader: async () => { await import("../components/tutor/tutor-utilities.css"); },
   component: TutorPrivacyPage,
   head: () => ({
     meta: [

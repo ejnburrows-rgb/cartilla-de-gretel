@@ -22,6 +22,7 @@ export const Route = createFileRoute("/tutor")({
   validateSearch: (search: Record<string, unknown>): { demo?: boolean } => ({
     demo: import.meta.env.VITE_CRM_REVIEW === "true" && search.demo === true ? true : undefined,
   }),
+  loader: async () => { await import("../components/tutor/tutor-utilities.css"); },
   component: TutorLayout,
   head: () => ({
     meta: [
