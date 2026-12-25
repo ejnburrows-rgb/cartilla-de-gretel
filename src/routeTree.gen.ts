@@ -21,6 +21,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartillaIndexRouteImport } from './routes/cartilla/index'
 import { Route as RevisionArquetiposRouteImport } from './routes/revision_.arquetipos'
+import { Route as PrototypesPageViewsRouteImport } from './routes/prototypes.page-views'
 import { Route as PrototypeLesson3ARouteImport } from './routes/prototype.lesson-3-a'
 import { Route as CartillaVocesRouteImport } from './routes/cartilla/voces'
 import { Route as CartillaUnirseRouteImport } from './routes/cartilla/unirse'
@@ -126,6 +127,11 @@ const CartillaIndexRoute = CartillaIndexRouteImport.update({
 const RevisionArquetiposRoute = RevisionArquetiposRouteImport.update({
   id: '/revision_/arquetipos',
   path: '/revision/arquetipos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrototypesPageViewsRoute = PrototypesPageViewsRouteImport.update({
+  id: '/prototypes/page-views',
+  path: '/prototypes/page-views',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrototypeLesson3ARoute = PrototypeLesson3ARouteImport.update({
@@ -442,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -499,6 +506,7 @@ export interface FileRoutesByTo {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -555,6 +563,7 @@ export interface FileRoutesById {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision_/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -615,6 +624,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototypes/page-views'
     | '/revision/arquetipos'
     | '/cartilla/'
     | '/cartilla/imprimir/$n'
@@ -672,6 +682,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototypes/page-views'
     | '/revision/arquetipos'
     | '/cartilla'
     | '/cartilla/imprimir/$n'
@@ -727,6 +738,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototypes/page-views'
     | '/revision_/arquetipos'
     | '/cartilla/'
     | '/cartilla/imprimir/$n'
@@ -786,6 +798,7 @@ export interface RootRouteChildren {
   CartillaUnirseRoute: typeof CartillaUnirseRoute
   CartillaVocesRoute: typeof CartillaVocesRoute
   PrototypeLesson3ARoute: typeof PrototypeLesson3ARoute
+  PrototypesPageViewsRoute: typeof PrototypesPageViewsRoute
   RevisionArquetiposRoute: typeof RevisionArquetiposRoute
   CartillaIndexRoute: typeof CartillaIndexRoute
   CartillaImprimirNRoute: typeof CartillaImprimirNRoute
@@ -880,6 +893,13 @@ declare module '@tanstack/react-router' {
       path: '/revision/arquetipos'
       fullPath: '/revision/arquetipos'
       preLoaderRoute: typeof RevisionArquetiposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prototypes/page-views': {
+      id: '/prototypes/page-views'
+      path: '/prototypes/page-views'
+      fullPath: '/prototypes/page-views'
+      preLoaderRoute: typeof PrototypesPageViewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prototype/lesson-3-a': {
@@ -1311,6 +1331,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartillaUnirseRoute: CartillaUnirseRoute,
   CartillaVocesRoute: CartillaVocesRoute,
   PrototypeLesson3ARoute: PrototypeLesson3ARoute,
+  PrototypesPageViewsRoute: PrototypesPageViewsRoute,
   RevisionArquetiposRoute: RevisionArquetiposRoute,
   CartillaIndexRoute: CartillaIndexRoute,
   CartillaImprimirNRoute: CartillaImprimirNRoute,
