@@ -2,6 +2,9 @@ import * as React from "react";
 import { Eraser, PenTool, Type } from "lucide-react";
 import { DRAWING_PALETTE } from "./pageViewsData";
 
+// Hold ink only for this open workbook. No child drawings leave the page.
+export const InkContext = React.createContext<Map<string, HTMLCanvasElement> | null>(null);
+
 interface CanvasPadProps {
   height: number;
   strokeColor: string;
@@ -21,7 +24,9 @@ function PointerCanvasPad({
 }: CanvasPadProps) {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
-  const drawingRef = React.useRef(false);
+  const ink = React.useContext(InkContext);
+  const lastClear = React.useRef(clearSignal);
+  const drawingRef = React.useRef<number | null>(null);
   const lastPointRef = React.useRef<{ x: number; y: number } | null>(null);
 
   const resizeCanvas = React.useCallback(() => {
@@ -32,7 +37,10 @@ function PointerCanvasPad({
     if (!rect.width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const width = container.clientWidth;
-    if (canvas.width === width * dpr && canvas.height === height * dpr) return;
+    if (canvas.width === Math.round(width * dpr) && canvas.height === Math.round(height * dpr)) {
+      canvas.getContext("2d")?.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return;
+    }
 
     // Preserve existing drawing on resize
     const snapshot = document.createElement("canvas");
@@ -43,8 +51,8 @@ function PointerCanvasPad({
       snapCtx.drawImage(canvas, 0, 0);
     }
 
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.scale(dpr, dpr);
@@ -55,14 +63,24 @@ function PointerCanvasPad({
     }
   }, [height]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
+    const pad = canvasRef.current;
+    const saved = ink?.get(ariaLabel);
+    if (pad && saved && saved !== pad) {
+      pad.width = saved.width;
+      pad.height = saved.height;
+      pad.getContext("2d")?.drawImage(saved, 0, 0);
+    }
+    if (pad) ink?.set(ariaLabel, pad);
     resizeCanvas();
     const observer = new ResizeObserver(resizeCanvas);
     if (containerRef.current) observer.observe(containerRef.current);
     return () => observer.disconnect();
-  }, [resizeCanvas]);
+  }, [resizeCanvas, ink, ariaLabel]);
 
   React.useEffect(() => {
+    if (lastClear.current === clearSignal) return;
+    lastClear.current = clearSignal;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -75,12 +93,16 @@ function PointerCanvasPad({
 
   const getPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    return {
+      x: (e.clientX - rect.left) * e.currentTarget.clientWidth / rect.width,
+      y: (e.clientY - rect.top) * height / rect.height,
+    };
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (drawingRef.current !== null) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drawingRef.current = true;
+    drawingRef.current = e.pointerId;
     const pt = getPoint(e);
     lastPointRef.current = pt;
 
@@ -94,7 +116,7 @@ function PointerCanvasPad({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (!drawingRef.current) return;
+    if (drawingRef.current !== e.pointerId) return;
     const pt = getPoint(e);
     const prev = lastPointRef.current;
     const ctx = canvasRef.current?.getContext("2d");
@@ -111,8 +133,9 @@ function PointerCanvasPad({
     lastPointRef.current = pt;
   };
 
-  const handlePointerUp = () => {
-    drawingRef.current = false;
+  const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (drawingRef.current !== e.pointerId) return;
+    drawingRef.current = null;
     lastPointRef.current = null;
   };
 
@@ -130,6 +153,7 @@ function PointerCanvasPad({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handlePointerUp}
         className="relative z-10 h-full w-full cursor-crosshair touch-none"
       />
     </div>

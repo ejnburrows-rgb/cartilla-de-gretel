@@ -16,8 +16,13 @@ import {
 import { WorkbookPageFrame } from "./WorkbookChrome";
 import { Exercises } from "./PageExercises";
 import { useRecordedAudio } from "./useRecordedAudio";
+import { InkContext } from "./InteractiveDrawingCanvas";
 import "./pageViews.css";
 export function PageViewsPrototypeShell() {
+  const [pads] = useState(() => ({
+    6: new Map<string, HTMLCanvasElement>(),
+    22: new Map<string, HTMLCanvasElement>(),
+  }));
   const params = new URLSearchParams(window.location.search);
   const [index, go] = useState(
     Math.max(
@@ -34,6 +39,7 @@ export function PageViewsPrototypeShell() {
   const sound = useRecordedAudio();
   const n = pages[index],
     meta = PAGE_META[n];
+  const ink = n === 6 || n === 22 ? pads[n] : null;
   const count = { 1: 5, 2: 5, 3: 5, 4: 4, 5: 3, 6: 2, 20: 5, 21: 6, 22: 3 }[n];
   function clear() {
     check(false);
@@ -162,6 +168,7 @@ export function PageViewsPrototypeShell() {
             <button
               onClick={() => {
                 start();
+                ink?.clear();
                 reset(revision + 1);
               }}
             >
@@ -182,6 +189,7 @@ export function PageViewsPrototypeShell() {
           </details>
         </aside>
         <WorkbookPageFrame n={n} hideTrace={focus && n === 6 && progress === 1}>
+          <InkContext.Provider value={ink}>
           <Exercises
             key={n + "-" + revision}
             {...{
@@ -196,6 +204,7 @@ export function PageViewsPrototypeShell() {
             }}
             step={focus && !all ? progress : -1}
           />
+          </InkContext.Provider>
         </WorkbookPageFrame>
       </main>
     </div>

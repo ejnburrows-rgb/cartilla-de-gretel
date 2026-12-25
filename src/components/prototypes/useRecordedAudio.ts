@@ -14,6 +14,8 @@ export function useRecordedAudio() {
 
   const stop = React.useCallback(() => {
     if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
       audioRef.current = null;
@@ -22,6 +24,7 @@ export function useRecordedAudio() {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+    setLastStatus(null);
     setActiveId(null);
   }, []);
 
@@ -50,23 +53,16 @@ export function useRecordedAudio() {
         setLastStatus("playing");
 
         const clear = () => {
-          setActiveId((curr) => (curr === slotId ? null : curr));
+          if (audioRef.current === audio) stop();
         };
-
-        audio.onended = clear;
-        audio.onerror = () => {
+        const failed = () => {
+          if (audioRef.current !== audio || timerRef.current !== null) return;
           setLastStatus("silent");
           timerRef.current = window.setTimeout(clear, 650);
         };
-
-        const maybePromise = audio.play();
-        if (maybePromise && typeof maybePromise.catch === "function") {
-          maybePromise.catch(() => {
-            // Autoplay blocked or file unavailable: remain silent with visual ripple only.
-            setLastStatus("silent");
-            timerRef.current = window.setTimeout(clear, 650);
-          });
-        }
+        audio.onended = clear;
+        audio.onerror = failed;
+        audio.play()?.catch(failed);
       } catch {
         setLastStatus("silent");
         timerRef.current = window.setTimeout(() => {
