@@ -20,6 +20,12 @@ import {
   Page22SentenceWriter,
 } from "./InteractiveDrawingCanvas";
 
+// Existing, transcript-verified excerpts of the private owner master.
+// See docs/tutor/recording/ISOLATED-VOWELS.md on the Tutor branch.
+function vowelRecording(letter: string) {
+  return "/audio/voz/tutor/leccion-0/l0-vowel-model-" + letter + ".mp3";
+}
+
 interface Props {
   n: WorkbookPageNumber;
   focus: boolean;
@@ -186,7 +192,12 @@ export function Exercises({
                   aria-label={r.vowel}
                   className={"model vowel" + tone(r.id)}
                   onClick={() =>
-                    sound.play(r.id, focus && pair ? r.anchorAudio : undefined)
+                    sound.play(
+                      r.id,
+                      focus && pair === 2
+                        ? r.anchorAudio
+                        : vowelRecording(r.vowel),
+                    )
                   }
                 >
                   {(!focus || pair !== 2) && r.vowel}
@@ -235,7 +246,7 @@ export function Exercises({
                   row(i) + (selected === v ? " chosen" : "") + tone("v" + v)
                 }
                 onClick={() => {
-                  sound.play("v" + v);
+                  sound.play("v" + v, vowelRecording(v));
                   pick(selected === v ? "" : v);
                   if (step >= 0) setProgress(i);
                 }}
@@ -299,7 +310,7 @@ export function Exercises({
               {"isHub" in a ? (
                 <button
                   className={"hub" + tone("hub")}
-                  onClick={() => sound.play("hub")}
+                  onClick={() => sound.play("hub", vowelRecording("o"))}
                 >
                   Oo
                 </button>

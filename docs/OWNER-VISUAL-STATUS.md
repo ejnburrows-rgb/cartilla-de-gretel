@@ -1,5 +1,18 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+## Preview only • December 24, 2026
+
+| Project | Main | Production | Release |
+|---|---|---|---|
+| La Cartilla de Gretel | cc792b81 | cc792b81 | Unchanged |
+
+| Review | Scope | Location | Evidence |
+|---|---|---|---|
+| Color workbook | Pages 1–6 and 20–22, two modes | preview/gretel-color-9-pages-20261224 | [First verified preview](https://cartilla-de-gretel-rkkbv2imh-ejn.vercel.app/prototypes/page-views) · scoring and navigation checked |
+| Voice recovery | Five isolated vowels used for printed vowel models | Same preview branch | [Source windows and authorization](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/803d851920a6a04c8d56725e38b6564cb248f330/docs/tutor/recording/ISOLATED-VOWELS.md) · 5 original blobs preserved |
+
+Changes remain for preview only. No product release approval. Older snapshots follow.
+
 **Repository:** `https://github.com/ejnburrows-rgb/cartilla-de-gretel`  
 **Authoritative Execution Issue:** [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877)  
 **Official Pencil Cursor Spec:** [PENCIL-CURSOR-SPEC.md](../PENCIL-CURSOR-SPEC.md) (Approved 2026-11-18, locked 2026-11-21)  
