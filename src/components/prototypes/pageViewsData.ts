@@ -126,7 +126,7 @@ const ART = {
   pajaro: "/cartilla/art/delivery/faithful/384/leccion-1/pajaro.webp",
   carro: "/cartilla/art/delivery/faithful/384/leccion-1/carro.webp",
   globo: "/cartilla/art/delivery/faithful/384/leccion-1/globo.webp",
-  caramelo: "/cartilla/art/optimized/flipchart-native/p056-caramelos.webp",
+  caramelo: "/cartilla/art/delivery/faithful/384/leccion-1/dulce.webp",
   iglesia: "/cartilla/art/delivery/faithful/384/vocal-i/iglesia.webp",
   ocho: "/cartilla/art/optimized/flipchart-native/p004-ocho.png",
   arana: "/cartilla/art/optimized/flipchart-native/p005-arana.png",
@@ -201,7 +201,7 @@ export const PAGE_META: Record<
       "La columna izquierda en verde claro es solo el modelo para escuchar; no se puede seleccionar ni marcar.",
       "El estudiante escucha primero la palabra guía y luego toca el dibujo de la derecha que empieza igual.",
       "En la Vista Enfoque Digital, el foco por fila ayuda a los niños de K–1 a no distraerse con las otras hileras.",
-      "Cuando falta una grabación de voz de Gretel, el botón muestra una onda visual silenciosa (nunca voz robótica).",
+      "Cuando falta una grabación de voz de Gretel, el botón muestra una onda visual silenciosa.",
     ],
   },
   2: {
@@ -221,7 +221,7 @@ export const PAGE_META: Record<
     title: "Une la vocal con su dibujo",
     instruction: "Traza una línea de la vocal al dibujo que le corresponde.",
     recommendations: [
-      "Tocar primero una vocal y luego su dibujo (o al revés) traza una línea recta de color único, sin flechas que salten.",
+      "Tocar primero una vocal y luego su dibujo traza una línea recta de color único, sin flechas que salten.",
       "El estudiante puede tocar cualquier pareja conectada para quitar la línea y volver a intentarlo.",
       "La barra central usa letras clásicas Andika ampliadas con la 'a' de un solo piso para facilitar la lectura.",
     ],

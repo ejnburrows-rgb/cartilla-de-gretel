@@ -1,0 +1,916 @@
+.pv {
+  --ink: #173d3c;
+  --teal: #01696f;
+  --green: #2a7d4f;
+  --paper: #fffdf7;
+  --pale: #e4f3e9;
+  --line: #6ca994;
+  min-height: 100dvh;
+  color: var(--ink);
+  background: #edf3ef;
+  font:
+    16px/1.35 Andika,
+    sans-serif;
+  padding-bottom: 22px;
+}
+.pv * {
+  box-sizing: border-box;
+}
+.pv button,
+.pv select,
+.pv summary {
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+  touch-action: manipulation;
+  font-family: inherit;
+}
+.pv button:focus-visible,
+.pv select:focus-visible,
+.pv summary:focus-visible {
+  outline: 3px solid #d4541a;
+  outline-offset: -3px;
+  z-index: 5;
+}
+.pv button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.pv > header,
+.pvbrand,
+.pv .modes,
+.pv .modes button,
+.pv .navrow,
+.pv .actions button,
+.pv summary,
+.pv .pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.pv > header {
+  background: var(--paper);
+  border-bottom: 1px solid #d3ded4;
+  padding: 10px 4%;
+  justify-content: space-between;
+  color: var(--teal);
+}
+.pvbrand {
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+}
+.pvbrand svg {
+  color: #d4541a;
+}
+.pv .modes,
+.pv .pair {
+  padding: 4px;
+  border-radius: 16px;
+  background: #e8f1ed;
+  gap: 2px;
+}
+.pv .modes button,
+.pv .pair button {
+  font-weight: bold;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 0 16px;
+}
+.pv .modes svg {
+  width: 20px;
+}
+.pv .modes small {
+  font-size: inherit;
+}
+.pv .modes [aria-pressed="true"],
+.pv .pair [aria-pressed="true"],
+.pv .trio [aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+}
+.pv main {
+  display: grid;
+  grid-template-columns: minmax(0, 580px) 270px;
+  gap: 32px;
+  max-width: 934px;
+  margin: 18px auto 0;
+  padding: 0 18px;
+  align-items: start;
+}
+.pv aside {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 12px;
+  background: var(--paper);
+  border-radius: 18px;
+  border: 1px solid #d2ded6;
+  padding: 20px;
+  box-shadow: 0 5px 20px #123c3510;
+}
+.pv .where span {
+  color: #a7400d;
+  font-size: 14px;
+  font-weight: bold;
+}
+.pv .where strong {
+  display: block;
+  font-size: 23px;
+  margin: 6px 0 18px;
+  letter-spacing: -0.6px;
+}
+.pv .navrow {
+  justify-content: space-between;
+  gap: 5px;
+}
+.pv .navrow button,
+.pv .steps > button,
+.pv .actions button,
+.pv select {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #b8d3cc;
+  color: var(--teal);
+  border-radius: 12px;
+  font-weight: bold;
+}
+.pv select {
+  text-align: center;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font-size: 16px;
+}
+.pv .steps,
+.pv .actions,
+.pv details {
+  margin-top: 18px;
+  border-top: 1px solid #d3e2da;
+  padding-top: 16px;
+}
+.pv progress {
+  display: block;
+  accent-color: var(--green);
+  height: 10px;
+  width: 100%;
+  margin: 10px 0;
+}
+.pv .actions button,
+.pv .steps > button {
+  width: 100%;
+  font-size: 15px;
+}
+.pv .actions button:first-child {
+  background: var(--teal);
+  color: white;
+  border-color: var(--teal);
+  margin-bottom: 8px;
+}
+.pv .actions svg {
+  width: 19px;
+}
+.pv details {
+  font-size: 14px;
+  padding-top: 6px;
+}
+.pv summary {
+  justify-content: space-between;
+  list-style: none;
+  font-weight: bold;
+  color: var(--teal);
+}
+.pv details[open] svg {
+  transform: rotate(180deg);
+}
+.pv li {
+  margin: 9px 0;
+}
+.pv [role="status"]:not(:empty) {
+  background: #fff1c8;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.pv .folio {
+  position: relative;
+  background: var(--paper);
+  box-shadow:
+    0 2px 2px #193e3426,
+    0 9px 25px #193e3412;
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 22px 40px 13px 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 630px;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+}
+.pv .folio.left {
+  padding-left: 40px;
+  padding-right: 24px;
+}
+.pv .edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  height: 100%;
+  pointer-events: none;
+}
+.pv .right .edge {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.pv .folio footer {
+  font-size: 14px;
+  color: var(--teal);
+  padding-top: 13px;
+  margin-top: auto;
+  font-weight: bold;
+}
+.pv .left footer {
+  text-align: right;
+}
+.pv .folio footer b {
+  position: absolute;
+  bottom: 8px;
+  right: 7px;
+  background: #ffe09a;
+  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  color: #164843;
+}
+.pv .left footer b {
+  right: auto;
+  left: 7px;
+}
+.pv .folio footer span {
+  transform: rotate(-45deg);
+}
+.pv .instructions {
+  font-size: 19px;
+  margin: 0 0 16px;
+  line-height: 1.4;
+  letter-spacing: -0.3px;
+}
+.pv .instructions strong {
+  color: var(--green);
+}
+.pv .folio > p strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 2px;
+}
+.pv .exercise {
+  min-width: 0;
+}
+.pv .pair {
+  margin-bottom: 12px;
+}
+.pv .exercise img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.pv .matrix {
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.pv .strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+.pv .strip button {
+  position: relative;
+  padding: 6px;
+  height: clamp(70px, 22vw, 94px);
+  border-left: 1px solid var(--line);
+}
+.pv .strip button:first-child {
+  border: 0;
+}
+.pv .n4 .strip button {
+  height: clamp(82px, 24vw, 116px);
+}
+.pv .model {
+  background: #def1df;
+}
+.pv .vowel {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: bold;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv .vowel:not(:empty) img {
+  min-width: 0;
+  flex: 1;
+}
+.pv .pic.marked:before,
+.pv .words .marked:before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 3px solid var(--mark, #d4541a);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.pv .marked.good {
+  --mark: #21804b;
+  background-color: #dff2dd;
+}
+.pv .marked.wrong {
+  --mark: #bc3526;
+  background-color: #ffded6;
+}
+.pv .n4 .marked:before {
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(
+      45deg,
+      transparent 48%,
+      var(--mark, #d4541a) 48% 52%,
+      transparent 52%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 48%,
+      var(--mark, #d4541a) 48% 52%,
+      transparent 52%
+    );
+  inset: 9%;
+  filter: drop-shadow(0 0 2px white);
+}
+.pv .match,
+.pv .radial {
+  position: relative;
+  height: clamp(395px, 116vw, 470px);
+  margin: 8px 0 14px;
+}
+.pv .match svg,
+.pv .radial svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+.pv .bar {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  width: 17%;
+  height: 100%;
+  margin: auto;
+  background: #e9f6ec;
+  border: 2px solid var(--green);
+}
+.pv .bar button {
+  position: relative;
+  font-size: 50px;
+  font-weight: bold;
+  color: var(--green);
+}
+.pv .bar button:before,
+.pv .bar button:after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  left: -22%;
+  background: var(--green);
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+}
+.pv .bar button:after {
+  left: auto;
+  right: -22%;
+}
+.pv .bar .chosen {
+  background: #ffe39a;
+}
+.pv .endpoint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 25%;
+  height: 24%;
+  padding: 4px;
+  border-radius: 12px;
+}
+.pv .radial {
+  display: grid;
+  grid-template-columns: repeat(3, 28%);
+  grid-template-rows: repeat(3, 28%);
+  justify-content: space-between;
+  align-content: space-between;
+  height: auto;
+  aspect-ratio: 1.09;
+}
+.pv .cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.pv .radial .pic {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  padding: 6px;
+  position: absolute;
+}
+.pv .radial .pic:before {
+  display: none;
+}
+.pv .hub {
+  background: var(--paper);
+  font-weight: bold;
+  color: var(--green);
+  line-height: 1.1;
+  font-size: clamp(45px, 13vw, 87px);
+  letter-spacing: -3px;
+}
+.pv .n6 .exercise .instructions {
+  margin: 18px 0 8px;
+}
+.pv .branch {
+  display: grid;
+  grid-template-columns: 12% 9% 79%;
+  align-items: center;
+  margin: 4px 0;
+}
+.pv .target {
+  font-size: 32px;
+  color: var(--green);
+  font-weight: bold;
+}
+.pv .branch svg {
+  width: 100%;
+  height: 90px;
+}
+.pv .wordrow {
+  display: flex;
+  justify-content: space-around;
+}
+.pv .words span {
+  display: flex;
+  justify-content: center;
+}
+.pv .words button {
+  font-size: 22px;
+  position: relative;
+  text-align: center;
+  min-width: 48px;
+}
+.pv .syllables {
+  display: grid;
+  grid-template-columns: 22% auto;
+  gap: 9px;
+  align-items: center;
+}
+.pv .medal {
+  grid-row: span 2;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  font-size: 38px;
+  background: #d4efce;
+  box-shadow:
+    inset 0 0 13px #44915488,
+    0 0 13px #71b77a88;
+  font-weight: bold;
+}
+.pv .syllables div,
+.pv .readgrid {
+  display: grid;
+  text-align: center;
+  grid-template-columns: repeat(5, 1fr);
+  font-size: 24px;
+}
+.pv .syllables div {
+  border-radius: 32px;
+  background: #d2efdc;
+  font-weight: bold;
+}
+.pv .syllables div:last-child {
+  background: #a6dac2;
+}
+.pv .readgrid {
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0;
+}
+.pv .sight {
+  display: block;
+  margin: 0 auto 12px;
+  width: 28%;
+  font-size: 28px;
+  font-weight: bold;
+  border: 2px solid var(--line);
+  background: #d4efdf;
+}
+.pv .sentences button {
+  text-align: left;
+  width: 100%;
+  display: block;
+  font-size: 23px;
+  padding: 4px 8px;
+  border-radius: 9px;
+}
+.pv .n21 .marked {
+  background: #ffebaf;
+}
+.pv .trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  text-align: center;
+  font-size: 22px;
+}
+.pv .trio span {
+  min-width: 2.2em;
+  border-bottom: 2px solid var(--teal);
+  display: inline-block;
+  color: var(--green);
+  font-weight: bold;
+}
+.pv .trio button {
+  border-radius: 9px;
+  color: var(--teal);
+}
+.pv .trio .example {
+  display: block;
+  margin: auto;
+  border: 1px solid var(--line);
+  padding: 0 10px;
+  min-width: 75%;
+  background: #e4f3e9;
+}
+.pv .trio > div > div {
+  margin: 13px auto;
+}
+.pv .writing {
+  padding-top: 18px;
+}
+.pv.guided .instructions {
+  font-size: 22px;
+}
+.pv.guided .strip button {
+  height: clamp(80px, 23vw, 116px);
+}
+.pv.guided .readgrid,
+.pv.guided .sentences button,
+.pv.guided .syllables div,
+.pv.guided .words button,
+.pv.guided .trio {
+  font-size: 26px;
+}
+.pv .spot {
+  position: relative;
+  background: #fff2c9;
+  box-shadow: 0 0 0 3px #e8a820;
+  z-index: 1;
+}
+.pv .quiet {
+  opacity: 0.48;
+}
+.pv .quiet:focus-within,
+.pv .quiet:hover {
+  opacity: 1;
+}
+.pv button.ripple {
+  animation: pvflash 0.66s ease-out;
+  background-color: #ffe3a1;
+}
+@keyframes pvflash {
+  from {
+    box-shadow: inset 0 0 0 7px #e8a820;
+  }
+  to {
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+@media (hover: hover) {
+  .pv button:enabled:hover {
+    box-shadow: inset 0 0 0 2px #e8a820;
+  }
+}
+@media (max-width: 920px) {
+  .pv > header {
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pv main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 0 8px;
+    max-width: 620px;
+  }
+  .pv aside,
+  .pv .folio {
+    width: 100%;
+  }
+  .pv aside {
+    display: contents;
+  }
+  .pv .where {
+    display: none;
+  }
+  .pv .navrow {
+    width: 100%;
+    background: var(--paper);
+    border-radius: 12px;
+  }
+  .pv select {
+    flex: none;
+    min-width: 125px;
+  }
+  .pv .actions,
+  .pv details,
+  .pv .steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    order: 3;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+  .pv .actions button:first-child {
+    margin: 0;
+    flex: 1;
+  }
+  .pv .actions button:last-child {
+    width: auto;
+    padding: 0 14px;
+  }
+  .pv details {
+    display: block;
+    padding: 0 8px;
+  }
+  .pv .steps {
+    order: 0;
+  }
+  .pv .steps > button {
+    width: 106px;
+    background: var(--paper);
+  }
+  .pv .steps progress {
+    display: none;
+  }
+  .pv [role="status"] {
+    order: 3;
+    width: 100%;
+  }
+  .pv [role="status"]:empty {
+    display: none;
+  }
+  .pv .folio {
+    min-height: 0;
+  }
+}
+@media (max-width: 600px) {
+  .pvbrand {
+    font-size: 18px;
+  }
+  .pvbrand svg {
+    width: 24px;
+    height: 24px;
+  }
+  .pv .modes {
+    width: 100%;
+  }
+  .pv .modes button,
+  .pv .pair button {
+    flex: 1;
+    font-size: 14px;
+    padding: 0 4px;
+    gap: 4px;
+  }
+  .pv .modes small,
+  .pv .modes svg {
+    display: none;
+  }
+  .pv .folio,
+  .pv .folio.left {
+    padding: 17px 25px 15px 12px;
+  }
+  .pv .folio.left {
+    padding-left: 25px;
+    padding-right: 12px;
+  }
+  .pv .edge {
+    width: 18px;
+  }
+  .pv .folio footer {
+    padding-top: 16px;
+  }
+  .pv .instructions {
+    font-size: 17px;
+  }
+  .pv.guided .instructions {
+    font-size: 19px;
+  }
+  .pv .strip button {
+    padding: 4px;
+  }
+  .pv .vowel {
+    font-size: 40px;
+  }
+  .pv .syllables {
+    grid-template-columns: 21% 1fr;
+    gap: 5px;
+  }
+  .pv .medal {
+    font-size: 25px;
+  }
+  .pv .syllables div,
+  .pv .readgrid,
+  .pv .trio,
+  .pv .sentences button {
+    font-size: 19px;
+  }
+  .pv.guided .syllables div,
+  .pv.guided .readgrid,
+  .pv.guided .trio,
+  .pv.guided .sentences button {
+    font-size: 21px;
+  }
+  .pv .branch {
+    grid-template-columns: 52px auto;
+    margin-bottom: 12px;
+  }
+  .pv .branch svg {
+    height: 48px;
+    width: 48px;
+  }
+  .pv .target {
+    font-size: 26px;
+  }
+  .pv .words {
+    grid-column: 1/-1;
+  }
+  .pv .words button,
+  .pv.guided .words button {
+    font-size: 19px;
+  }
+
+  .pv .trio button {
+    padding: 0;
+  }
+  .pv .n6 .pair button {
+    font-size: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .pv .syllables {
+    display: flex;
+    flex-direction: column;
+  }
+  .pv .trio {
+    font-size: 16px;
+  }
+  .pv .steps b {
+    font-size: 13px;
+  }
+  .pv .bar {
+    width: 19%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pv button.ripple {
+    animation: none;
+  }
+}
+
+.pv .words i {
+  font-style: normal;
+}
+.pv .words button:first-child {
+  text-align: right;
+  padding-right: 2px;
+}
+.pv .words button:last-child {
+  text-align: left;
+  padding-left: 2px;
+}
+.pv .words .marked:before {
+  display: none;
+}
+.pv .words .marked i {
+  outline: 2px solid var(--mark, #d4541a);
+  outline-offset: 1px;
+  border-radius: 50%;
+}
+.pv .words span {
+  min-width: 30%;
+}
+.pv .words span:has(button:nth-child(3)) {
+  min-width: 0;
+}
+.pv .words button {
+  padding: 0;
+}
+.pv .n20 .branch {
+  margin: 9px 0;
+}
+.pv .words button:not(:first-child):not(:last-child) {
+  width: 48px;
+}
+.pv .n3 .bar button {
+  overflow: visible;
+}
+.pv .n5 .cell.spot {
+  box-shadow: none;
+  background: none;
+}
+.pv .n5 .cell.spot button {
+  border-color: #e8a820;
+}
+.pv .n5 .pic.wrong {
+  border-color: #bc3526;
+  background: #ffded6;
+}
+.pv .n5 .pic.good {
+  border-color: var(--green);
+  background: #dff2dd;
+}
+.pv .n5 .radial .pic {
+  min-height: 48px;
+}
+.pv .n6 .exercise button {
+  min-height: 48px;
+}
+.pv .n6 .exercise button[aria-pressed] {
+  min-width: 48px;
+}
+@media (min-width: 384px) and (max-width: 450px) {
+  .pv
+    .n20
+    .wordrow:has(span:nth-child(2) button:nth-child(3)):has(
+      span:nth-child(3) button:nth-child(3)
+    ) {
+    width: 384px;
+    position: relative;
+    left: calc(50% - 198px);
+  }
+  .pv .n20 .wordrow span {
+    min-width: 0;
+  }
+  .pv .n20 .wordrow {
+    justify-content: space-between;
+  }
+  .pv .n20 .wordrow:has(button:nth-child(3)) {
+    justify-content: center;
+  }
+}
+@media (max-width: 383px) {
+  .pv .wordrow {
+    flex-wrap: wrap;
+  }
+}
+.pv .words {
+  min-width: 0;
+}
+.pv .words span:has(button:nth-child(3)) button:first-child i {
+  position: relative;
+  left: 6px;
+}
+.pv .words span:has(button:nth-child(3)) button:last-child i {
+  position: relative;
+  right: 6px;
+}
+@media (min-width: 384px) and (max-width: 450px) {
+  .pv .folio.n20 {
+    width: calc(100% + 16px);
+    margin-left: -8px;
+  }
+  .pv
+    .n20
+    .wordrow:has(span:nth-child(2) button:nth-child(3)):has(
+      span:nth-child(3) button:nth-child(3)
+    ) {
+    left: calc(50% - 198.5px);
+  }
+}

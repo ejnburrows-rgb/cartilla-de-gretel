@@ -1,385 +1,201 @@
-import * as React from "react";
+import { useState, useEffect } from "react";
 import {
   BookOpen,
-  CheckCircle2,
-  ChevronDown,
+  ScanLine,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   RotateCcw,
-  SlidersHorizontal,
+  Check,
+  ChevronDown,
 } from "lucide-react";
 import {
-  PAGE_1_ROWS,
-  PAGE_20_GROUPS,
-  PAGE_22_CARDS,
-  PAGE_2_ROWS,
-  PAGE_3_ITEMS,
-  PAGE_4_ITEMS,
-  PAGE_5_GRID,
   PAGE_META,
-  WORKBOOK_PAGE_ORDER,
-  type PrototypeMode,
+  WORKBOOK_PAGE_ORDER as pages,
   type WorkbookPageNumber,
 } from "./pageViewsData";
 import { WorkbookPageFrame } from "./WorkbookChrome";
+import { Exercises } from "./PageExercises";
 import { useRecordedAudio } from "./useRecordedAudio";
-import {
-  INITIAL_PAGE_STATE,
-  Page1Exercise,
-  Page20Exercise,
-  Page21Exercise,
-  Page22Exercise,
-  Page2Exercise,
-  Page3Exercise,
-  Page4Exercise,
-  Page5Exercise,
-  Page6Exercise,
-  type PageState,
-} from "./PageExercises";
-
-function readInitialMode(): PrototypeMode {
-  if (typeof window === "undefined") return "faithful";
-  const m = new URLSearchParams(window.location.search).get("mode");
-  return m === "focus" ? "focus" : "faithful";
-}
-
-function readInitialPage(): WorkbookPageNumber {
-  if (typeof window === "undefined") return 1;
-  const p = Number(new URLSearchParams(window.location.search).get("page"));
-  return (WORKBOOK_PAGE_ORDER.includes(p as WorkbookPageNumber)
-    ? p
-    : 1) as WorkbookPageNumber;
-}
-
-function computeScore(
-  page: WorkbookPageNumber,
-  state: PageState,
-): { earned: number; total: number } | null {
-  switch (page) {
-    case 1: {
-      const opts = PAGE_1_ROWS.flatMap((r) => r.options);
-      const total = opts.filter((o) => o.correct).length;
-      const earned = opts.filter(
-        (o) => o.correct && state.p1Selected[o.id],
-      ).length;
-      return { earned, total };
-    }
-    case 2: {
-      const opts = PAGE_2_ROWS.flatMap((r) => r.options);
-      const total = opts.filter((o) => o.correct).length;
-      const earned = opts.filter(
-        (o) => o.correct && state.p2Selected[o.id],
-      ).length;
-      return { earned, total };
-    }
-    case 3: {
-      const total = PAGE_3_ITEMS.length;
-      const earned = PAGE_3_ITEMS.filter(
-        (i) => state.p3Connections[i.id] === i.vowel,
-      ).length;
-      return { earned, total };
-    }
-    case 4: {
-      const total = PAGE_4_ITEMS.filter((i) => i.correct).length;
-      const earned = PAGE_4_ITEMS.filter(
-        (i) => i.correct && state.p4Marked[i.id],
-      ).length;
-      return { earned, total };
-    }
-    case 5: {
-      const targets = PAGE_5_GRID.filter(
-        (c): c is Exclude<typeof c, { isHub: true }> =>
-          !("isHub" in c) && Boolean(c.correct) && !c.isExample,
-      );
-      const total = targets.length;
-      const earned = targets.filter((t) => state.p5Connected[t.id]).length;
-      return { earned, total };
-    }
-    case 20: {
-      let total = 0;
-      let earned = 0;
-      for (const g of PAGE_20_GROUPS) {
-        for (const w of g.words) {
-          for (const idx of w.correctIndices) {
-            total += 1;
-            if (state.p20Circled[`${w.id}:${idx}`]) earned += 1;
-          }
-        }
-      }
-      return { earned, total };
-    }
-    case 22: {
-      const total = PAGE_22_CARDS.length;
-      const earned = PAGE_22_CARDS.filter(
-        (c) => state.p22Choices[c.id] === c.correct,
-      ).length;
-      return { earned, total };
-    }
-    default:
-      return null;
-  }
-}
-
+import "./pageViews.css";
 export function PageViewsPrototypeShell() {
-  const [mode, setMode] = React.useState<PrototypeMode>(readInitialMode);
-  const [page, setPage] = React.useState<WorkbookPageNumber>(readInitialPage);
-  const [state, setState] = React.useState<PageState>(INITIAL_PAGE_STATE);
-  const [checkedPages, setCheckedPages] = React.useState<Record<number, boolean>>({});
-  const [recsOpen, setRecsOpen] = React.useState(false);
-  const [resetKey, setResetKey] = React.useState(0);
-  const { play, stop, activeId } = useRecordedAudio();
-
-  const pageIdx = WORKBOOK_PAGE_ORDER.indexOf(page);
-  const meta = PAGE_META[page];
-  const isChecked = Boolean(checkedPages[page]);
-  const score = isChecked ? computeScore(page, state) : null;
-
-  // Sync URL query params for easy sharing and review
-  React.useEffect(() => {
-    if (typeof window === "undefined") return;
-    const url = new URL(window.location.href);
-    url.searchParams.set("mode", mode);
-    url.searchParams.set("page", String(page));
-    window.history.replaceState({}, "", url.toString());
-  }, [mode, page]);
-
-  const goToPage = (next: WorkbookPageNumber) => {
-    stop();
-    setPage(next);
-  };
-
-  const handleResetPage = () => {
-    stop();
-    setResetKey((k) => k + 1);
-    setCheckedPages((prev) => ({ ...prev, [page]: false }));
-    setState((prev) => {
-      switch (page) {
-        case 1:
-          return { ...prev, p1Selected: {} };
-        case 2:
-          return { ...prev, p2Selected: {} };
-        case 3:
-          return { ...prev, p3Connections: {} };
-        case 4:
-          return { ...prev, p4Marked: {} };
-        case 5:
-          return { ...prev, p5Connected: { "p5-ola": true } };
-        case 20:
-          return { ...prev, p20Circled: {} };
-        case 22:
-          return { ...prev, p22Choices: {}, p22Line1: "", p22Line2: "" };
-        default:
-          return prev;
-      }
-    });
-  };
-
-  const handleCheck = () => {
-    setCheckedPages((prev) => ({ ...prev, [page]: true }));
-  };
-
-  const sharedProps = {
-    mode,
-    state,
-    setState,
-    checked: isChecked,
-    resetKey,
-    activeAudioId: activeId,
-    playAudio: play,
-  };
-
+  const params = new URLSearchParams(window.location.search);
+  const [index, go] = useState(
+    Math.max(
+      0,
+      pages.indexOf(Number(params.get("page")) as WorkbookPageNumber),
+    ),
+  );
+  const [focus, setFocus] = useState(params.get("mode") === "focus");
+  const [revision, reset] = useState(0);
+  const [checked, check] = useState(false);
+  const [msg, report] = useState("");
+  const [progress, setProgress] = useState(0);
+  const [all, showAll] = useState(false);
+  const sound = useRecordedAudio();
+  const n = pages[index],
+    meta = PAGE_META[n];
+  const count = { 1: 5, 2: 5, 3: 5, 4: 4, 5: 3, 6: 2, 20: 5, 21: 6, 22: 3 }[n];
+  function clear() {
+    check(false);
+    report("");
+  }
+  function start() {
+    sound.stop();
+    clear();
+    setProgress(0);
+    showAll(false);
+    window.scrollTo(0, 0);
+  }
+  useEffect(() => {
+    const u = new URL(location.href);
+    u.searchParams.set("page", String(n));
+    u.searchParams.set("mode", focus ? "focus" : "faithful");
+    history.replaceState(history.state, "", u);
+  }, [n, focus]);
+  const modes = ["Vista Página Completa", "Vista Enfoque Digital"];
   return (
-    <div
-      className="min-h-screen w-full overflow-x-hidden pb-12"
-      style={{
-        backgroundColor: "#f3efe4",
-        fontFamily: '"Andika", ui-rounded, system-ui, sans-serif',
-      }}
-    >
-      {/* Top Control Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#d7cebc] bg-[#fffdf7]/95 backdrop-blur">
-        <div className="mx-auto max-w-[1040px] space-y-2.5 px-3 py-3 sm:px-6">
-          {/* Row 1: Brand + Prototype 1 vs Prototype 2 Switcher */}
-          <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#01696f] text-lg font-bold text-white">
-                G
-              </span>
-              <div className="min-w-0">
-                <h1 className="truncate text-base font-bold text-[#01696f] sm:text-lg">
-                  La Cartilla de Gretel — Prototipos
-                </h1>
-                <p className="text-xs text-[#526369]">
-                  Páginas 1–6 y 20–22 · Voz grabada solamente (sin voz robótica)
-                </p>
-              </div>
-            </div>
-
-            <div
-              className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#c6d6d2] bg-[#eaf3f1] p-1"
-              role="tablist"
-              aria-label="Cambiar entre Prototipo 1 y Prototipo 2"
+    <div className={"pv " + (focus ? "guided" : "classic")} lang="es">
+      <header>
+        <div className="pvbrand">
+          <BookOpen size={30} />
+          La Cartilla de Gretel
+        </div>
+        <div className="modes">
+          {modes.map((name, i) => (
+            <button
+              key={name}
+              aria-label={name}
+              aria-pressed={focus === !!i}
+              onClick={() => {
+                start();
+                setFocus(!!i);
+              }}
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === "faithful"}
-                onClick={() => setMode("faithful")}
-                className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
-                  mode === "faithful"
-                    ? "bg-[#01696f] text-white shadow-sm"
-                    : "text-[#01696f] hover:bg-white/70"
-                }`}
-              >
-                <BookOpen className="h-4 w-4 shrink-0" />
-                <span>Prototipo 1 · Página Completa</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={mode === "focus"}
-                onClick={() => setMode("focus")}
-                className={`inline-flex min-h-12 items-center justify-center gap-1.5 rounded-lg px-2.5 text-xs font-bold transition sm:px-4 sm:text-sm ${
-                  mode === "focus"
-                    ? "bg-[#01696f] text-white shadow-sm"
-                    : "text-[#01696f] hover:bg-white/70"
-                }`}
-              >
-                <SlidersHorizontal className="h-4 w-4 shrink-0" />
-                <span>Prototipo 2 · Enfoque Digital</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Row 2: Page Switcher Pills + Prev/Next */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-              {WORKBOOK_PAGE_ORDER.map((num) => {
-                const active = num === page;
-                return (
-                  <button
-                    key={num}
-                    type="button"
-                    onClick={() => goToPage(num)}
-                    aria-current={active ? "page" : undefined}
-                    className={`flex h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border text-sm font-bold transition ${
-                      active
-                        ? "border-[#01696f] bg-[#01696f] text-white shadow-sm"
-                        : "border-[#cfc6b4] bg-white text-[#223035] hover:border-[#138a72]"
-                    }`}
-                  >
-                    {num}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={pageIdx === 0}
-                onClick={() => goToPage(WORKBOOK_PAGE_ORDER[pageIdx - 1])}
-                className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#cfc6b4] bg-white px-3 text-xs font-bold text-[#01696f] transition hover:bg-[#eef6f4] disabled:opacity-40 sm:text-sm"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span>Anterior</span>
-              </button>
-              <button
-                type="button"
-                disabled={pageIdx === WORKBOOK_PAGE_ORDER.length - 1}
-                onClick={() => goToPage(WORKBOOK_PAGE_ORDER[pageIdx + 1])}
-                className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[#cfc6b4] bg-white px-3 text-xs font-bold text-[#01696f] transition hover:bg-[#eef6f4] disabled:opacity-40 sm:text-sm"
-              >
-                <span>Siguiente</span>
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+              {i ? <ScanLine /> : <BookOpen />}
+              <span>
+                <small>Vista </small>
+                {name.slice(6)}
+              </span>
+            </button>
+          ))}
         </div>
       </header>
-
-      {/* Main Content Area */}
-      <main className="mx-auto max-w-[1040px] space-y-4 px-2.5 pt-4 sm:px-6 sm:pt-6">
-        {/* Action Bar: Check Answers, Reset, Score, Collapsible Page Recommendations */}
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#dcd3c0] bg-[#fffdf7] px-3 py-2.5 sm:px-4">
-          <div className="flex flex-wrap items-center gap-2">
-            {page !== 6 && page !== 21 && (
-              <button
-                type="button"
-                onClick={handleCheck}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#2a7d4f] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#236942]"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                Revisar respuestas
-              </button>
-            )}
+      <main>
+        <aside>
+          <div className="where">
+            <span>Lección {meta.lesson}</span>
+            <strong>{meta.title}</strong>
+          </div>
+          <div className="navrow">
             <button
-              type="button"
-              onClick={handleResetPage}
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#d4541a]/40 bg-[#fff3ec] px-4 text-sm font-bold text-[#d4541a] transition hover:bg-[#ffe5d6]"
+              aria-label="Página anterior"
+              disabled={!index}
+              onClick={() => {
+                start();
+                go(index - 1);
+              }}
             >
-              <RotateCcw className="h-4 w-4" />
+              <ChevronLeft />
+            </button>
+            <select
+              aria-label="Página"
+              value={index}
+              onChange={(e) => {
+                start();
+                go(+e.target.value);
+              }}
+            >
+              {pages.map((p, i) => (
+                <option key={p} value={i}>
+                  Página {p}
+                </option>
+              ))}
+            </select>
+            <button
+              aria-label="Página siguiente"
+              disabled={index === pages.length - 1}
+              onClick={() => {
+                start();
+                go(index + 1);
+              }}
+            >
+              <ChevronRight />
+            </button>
+          </div>
+          {focus && n !== 6 && (
+            <div className="steps">
+              <div className="navrow">
+                <button
+                  disabled={all || progress === 0}
+                  aria-label="Paso anterior"
+                  onClick={() => setProgress(progress - 1)}
+                >
+                  <ChevronLeft />
+                </button>
+                <b>
+                  {all
+                    ? "Vista general"
+                    : (n === 21 ? "Oración " : n === 22 ? "Paso " : "Fila ") +
+                      (progress + 1) +
+                      " de " +
+                      count}
+                </b>
+                <button
+                  disabled={all || progress === count - 1}
+                  aria-label="Paso siguiente"
+                  onClick={() => setProgress(progress + 1)}
+                >
+                  <ChevronRight />
+                </button>
+              </div>
+              <progress value={all ? count : progress + 1} max={count} />
+              <button aria-pressed={all} onClick={() => showAll(!all)}>
+                {all ? "Volver al enfoque" : "Ver todo"}
+              </button>
+            </div>
+          )}
+          <div className="actions">
+            <button onClick={() => check(true)}>
+              <Check />
+              Revisar respuestas
+            </button>
+            <button
+              onClick={() => {
+                start();
+                reset(revision + 1);
+              }}
+            >
+              <RotateCcw />
               Reiniciar
             </button>
-            {score && (
-              <span
-                className={`inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-bold ${
-                  score.earned === score.total
-                    ? "bg-[#e6f4ee] text-[#2a7d4f]"
-                    : "bg-[#fef3d6] text-[#9a6300]"
-                }`}
-              >
-                {score.earned} / {score.total} correctas
-              </span>
-            )}
           </div>
-
-          <button
-            type="button"
-            onClick={() => setRecsOpen((v) => !v)}
-            aria-expanded={recsOpen}
-            className="inline-flex min-h-12 items-center gap-1.5 rounded-xl border border-[#01696f]/30 bg-[#eef6f4] px-3.5 text-sm font-bold text-[#01696f] transition hover:bg-[#dff0ec]"
-          >
-            <span>Page Recommendations</span>
-            {recsOpen ? (
-              <ChevronUp className="h-4 w-4" />
-            ) : (
-              <ChevronDown className="h-4 w-4" />
-            )}
-          </button>
-        </div>
-
-        {recsOpen && (
-          <section className="rounded-2xl border border-[#b9d4ce] bg-[#eef6f4] p-4 text-sm text-[#223035]">
-            <h2 className="mb-2 font-bold text-[#01696f]">
-              Recomendaciones — Página {page} (Lección {meta.lesson})
-            </h2>
-            <ul className="list-disc space-y-1.5 pl-5">
-              {meta.recommendations.map((rec, idx) => (
-                <li key={idx}>{rec}</li>
+          <div role="status">{checked && msg}</div>
+          <details>
+            <summary>
+              Recomendaciones <ChevronDown size={18} />
+            </summary>
+            <ul>
+              {meta.recommendations.map((s) => (
+                <li key={s}>{s}</li>
               ))}
             </ul>
-          </section>
-        )}
-
-        {/* Active Workbook Page */}
-        <WorkbookPageFrame
-          pageNumber={page}
-          lesson={meta.lesson}
-          borderSide={meta.borderSide}
-          mode={mode}
-          instruction={meta.instruction}
-        >
-          {page === 1 && <Page1Exercise {...sharedProps} />}
-          {page === 2 && <Page2Exercise {...sharedProps} />}
-          {page === 3 && <Page3Exercise {...sharedProps} />}
-          {page === 4 && <Page4Exercise {...sharedProps} />}
-          {page === 5 && <Page5Exercise {...sharedProps} />}
-          {page === 6 && <Page6Exercise {...sharedProps} />}
-          {page === 20 && <Page20Exercise {...sharedProps} />}
-          {page === 21 && <Page21Exercise {...sharedProps} />}
-          {page === 22 && <Page22Exercise {...sharedProps} />}
+          </details>
+        </aside>
+        <WorkbookPageFrame n={n} hideTrace={focus && n === 6 && progress === 1}>
+          <Exercises
+            key={n + "-" + revision}
+            {...{
+              n,
+              focus,
+              sound,
+              checked,
+              report,
+              clear,
+              progress,
+              setProgress,
+            }}
+            step={focus && !all ? progress : -1}
+          />
         </WorkbookPageFrame>
       </main>
     </div>
