@@ -53,7 +53,6 @@ import {
   type TutorPipSize,
   type TutorSessionController,
 } from "@/lib/tutor-session";
-import "./tutor-stage.css";
 
 export interface TutorCallShellProps {
   controller: TutorSessionController;

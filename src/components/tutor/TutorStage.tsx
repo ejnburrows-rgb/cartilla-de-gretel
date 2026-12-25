@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import "./tutor-stage.css";
 
 export interface TutorStageProps {
   gretel: ReactNode;

@@ -122,6 +122,9 @@ export const Route = createFileRoute("/tutor/$n")({
         ? 1
         : undefined,
   }),
+  loader: async () => {
+    await import("../components/tutor/tutor-stage.css");
+  },
   component: TutorSessionScreen,
   head: () => ({
     meta: [
