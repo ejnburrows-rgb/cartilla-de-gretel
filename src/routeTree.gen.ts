@@ -21,6 +21,9 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartillaIndexRouteImport } from './routes/cartilla/index'
 import { Route as RevisionArquetiposRouteImport } from './routes/revision_.arquetipos'
+import { Route as TutorRouteImport } from './routes/tutor'
+import { Route as TutorNRouteImport } from './routes/tutor.$n'
+import { Route as PrivacyTutorRouteImport } from './routes/privacy.tutor'
 import { Route as PrototypesPageViewsRouteImport } from './routes/prototypes.page-views'
 import { Route as PrototypeLesson3ARouteImport } from './routes/prototype.lesson-3-a'
 import { Route as CartillaVocesRouteImport } from './routes/cartilla/voces'
@@ -127,6 +130,21 @@ const CartillaIndexRoute = CartillaIndexRouteImport.update({
 const RevisionArquetiposRoute = RevisionArquetiposRouteImport.update({
   id: '/revision_/arquetipos',
   path: '/revision/arquetipos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorRoute = TutorRouteImport.update({
+  id: '/tutor',
+  path: '/tutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorNRoute = TutorNRouteImport.update({
+  id: '/$n',
+  path: '/$n',
+  getParentRoute: () => TutorRoute,
+} as any)
+const PrivacyTutorRoute = PrivacyTutorRouteImport.update({
+  id: '/privacy/tutor',
+  path: '/privacy/tutor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrototypesPageViewsRoute = PrototypesPageViewsRouteImport.update({
@@ -448,6 +466,9 @@ export interface FileRoutesByFullPath {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/tutor': typeof TutorRouteWithChildren
+  '/tutor/$n': typeof TutorNRoute
+  '/privacy/tutor': typeof PrivacyTutorRoute
   '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
@@ -506,6 +527,9 @@ export interface FileRoutesByTo {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/tutor': typeof TutorRouteWithChildren
+  '/tutor/$n': typeof TutorNRoute
+  '/privacy/tutor': typeof PrivacyTutorRoute
   '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla': typeof CartillaIndexRoute
@@ -563,6 +587,9 @@ export interface FileRoutesById {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/tutor': typeof TutorRouteWithChildren
+  '/tutor/$n': typeof TutorNRoute
+  '/privacy/tutor': typeof PrivacyTutorRoute
   '/prototypes/page-views': typeof PrototypesPageViewsRoute
   '/revision_/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
@@ -624,6 +651,9 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/tutor'
+    | '/tutor/$n'
+    | '/privacy/tutor'
     | '/prototypes/page-views'
     | '/revision/arquetipos'
     | '/cartilla/'
@@ -682,6 +712,9 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/tutor'
+    | '/tutor/$n'
+    | '/privacy/tutor'
     | '/prototypes/page-views'
     | '/revision/arquetipos'
     | '/cartilla'
@@ -738,6 +771,9 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/tutor'
+    | '/tutor/$n'
+    | '/privacy/tutor'
     | '/prototypes/page-views'
     | '/revision_/arquetipos'
     | '/cartilla/'
@@ -798,6 +834,8 @@ export interface RootRouteChildren {
   CartillaUnirseRoute: typeof CartillaUnirseRoute
   CartillaVocesRoute: typeof CartillaVocesRoute
   PrototypeLesson3ARoute: typeof PrototypeLesson3ARoute
+  TutorRoute: typeof TutorRouteWithChildren
+  PrivacyTutorRoute: typeof PrivacyTutorRoute
   PrototypesPageViewsRoute: typeof PrototypesPageViewsRoute
   RevisionArquetiposRoute: typeof RevisionArquetiposRoute
   CartillaIndexRoute: typeof CartillaIndexRoute
@@ -893,6 +931,27 @@ declare module '@tanstack/react-router' {
       path: '/revision/arquetipos'
       fullPath: '/revision/arquetipos'
       preLoaderRoute: typeof RevisionArquetiposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutor': {
+      id: '/tutor'
+      path: '/tutor'
+      fullPath: '/tutor'
+      preLoaderRoute: typeof TutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutor/$n': {
+      id: '/tutor/$n'
+      path: '/$n'
+      fullPath: '/tutor/$n'
+      preLoaderRoute: typeof TutorNRouteImport
+      parentRoute: typeof TutorRoute
+    }
+    '/privacy/tutor': {
+      id: '/privacy/tutor'
+      path: '/privacy/tutor'
+      fullPath: '/privacy/tutor'
+      preLoaderRoute: typeof PrivacyTutorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prototypes/page-views': {
@@ -1305,6 +1364,16 @@ const CartillaTeacherRouteRouteChildren: CartillaTeacherRouteRouteChildren = {
 const CartillaTeacherRouteRouteWithChildren =
   CartillaTeacherRouteRoute._addFileChildren(CartillaTeacherRouteRouteChildren)
 
+interface TutorRouteChildren {
+  TutorNRoute: typeof TutorNRoute
+}
+
+const TutorRouteChildren: TutorRouteChildren = {
+  TutorNRoute: TutorNRoute,
+}
+
+const TutorRouteWithChildren = TutorRoute._addFileChildren(TutorRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BookRoute: BookRoute,
@@ -1331,6 +1400,8 @@ const rootRouteChildren: RootRouteChildren = {
   CartillaUnirseRoute: CartillaUnirseRoute,
   CartillaVocesRoute: CartillaVocesRoute,
   PrototypeLesson3ARoute: PrototypeLesson3ARoute,
+  TutorRoute: TutorRouteWithChildren,
+  PrivacyTutorRoute: PrivacyTutorRoute,
   PrototypesPageViewsRoute: PrototypesPageViewsRoute,
   RevisionArquetiposRoute: RevisionArquetiposRoute,
   CartillaIndexRoute: CartillaIndexRoute,
