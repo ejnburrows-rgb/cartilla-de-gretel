@@ -26,6 +26,15 @@ function vowelRecording(letter: string) {
   return "/audio/voz/tutor/leccion-0/l0-vowel-model-" + letter + ".mp3";
 }
 
+// Keep the original as a fallback. Use the original pixels for bitmap SVGs.
+function picture(src?: string) {
+  if (!src || !import.meta.env.PROD) return { src };
+  const file = (size: number) => "/workbook-preview/" + size + src + ".webp";
+  if (src.endsWith(".svg")) return { src, srcSet: file(0) + " 1x" };
+  if (src.endsWith(".png")) return { src, srcSet: file(384) + " 1x, " + file(768) + " 2x" };
+  return { src };
+}
+
 interface Props {
   n: WorkbookPageNumber;
   focus: boolean;
@@ -133,7 +142,7 @@ export function Exercises({
           if (!anchor && !isExample) mark(id);
         }}
       >
-        <img draggable={false} alt={label} src={image} />
+        <img draggable={false} alt={label} {...picture(image)} />
       </button>
     );
   }
@@ -202,7 +211,7 @@ export function Exercises({
                 >
                   {(!focus || pair !== 2) && r.vowel}
                   {focus && pair > 0 && (
-                    <img alt={r.anchorLabel} src={r.anchorImage} />
+                    <img alt={r.anchorLabel} {...picture(r.anchorImage)} />
                   )}
                 </button>
                 {r.options.map((a) => tile(a))}
@@ -273,7 +282,7 @@ export function Exercises({
                 pick("");
               }}
             >
-              <img src={a.image} alt={a.label} />
+              <img {...picture(a.image)} alt={a.label} />
             </button>
           ))}
         </div>

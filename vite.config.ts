@@ -9,6 +9,9 @@ import { gzipSync, brotliCompressSync } from "zlib";
 import fs from "node:fs";
 import path from "node:path";
 
+import { tutorBuildId, tutorPackPlugin } from "./scripts/vite-tutor-pack";
+import sharp from "sharp";
+
 function compressPlugin() {
   return {
     name: "compress-plugin",
@@ -56,6 +59,7 @@ function compressPlugin() {
 }
 
 export default defineConfig(({ mode }) => {
+  const tutorId = tutorBuildId();
   const root = fs.existsSync(process.cwd()) ? fs.realpathSync(process.cwd()) : process.cwd();
   return {
     root,
@@ -91,6 +95,7 @@ export default defineConfig(({ mode }) => {
         : {}),
     },
   define: {
+    "import.meta.env.VITE_TUTOR_BUILD_ID": JSON.stringify(tutorId),
     // Open access (no login) is the shipped product decision, so this stays
     // "true" by default for every build, including production. It is only
     // overridable so the E2E lane can boot a second, login-gated server and
@@ -114,6 +119,26 @@ export default defineConfig(({ mode }) => {
         : {}),
     }),
     viteReact(),
+    tutorPackPlugin(tutorId),
+    {
+      name: "workbook-preview-images",
+      apply: "build",
+      async buildStart() {
+        const data = fs.readFileSync(path.join(root, "src/components/prototypes/pageViewsData.ts"), "utf8");
+        const sources = new Set(Array.from(data.matchAll(/"(\/cartilla\/art\/[^"]+\.(?:svg|png))"/g), m => m[1]));
+        for (const src of sources) {
+          const raw = fs.readFileSync(path.join(root, "public", src));
+          const embedded = src.endsWith(".svg") ? raw.toString().match(/data:image\/png;base64,([^"]+)/)?.[1] : null;
+          const bytes = embedded ? Buffer.from(embedded, "base64") : raw;
+          for (const size of embedded ? [0] : [384, 768]) {
+            const output = sharp(bytes);
+            if (size) output.resize(size, size, { fit: "inside", withoutEnlargement: true });
+            const source = await output.webp({ lossless: true, alphaQuality: 100 }).toBuffer();
+            this.emitFile({ type: "asset", fileName: "workbook-preview/" + size + src + ".webp", source });
+          }
+        }
+      },
+    },
     tailwindcss(),
     tsConfigPaths(),
     compressPlugin(),
