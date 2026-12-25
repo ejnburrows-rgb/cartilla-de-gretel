@@ -1,5 +1,24 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+## December 25, 2026 · Preview only
+
+[Workbook](https://cartilla-de-gretel-82wvpub8c-ejn.vercel.app/prototypes/page-views) · [Tutor](https://cartilla-de-gretel-82wvpub8c-ejn.vercel.app/tutor) · [Tested build](https://github.com/ejnburrows-rgb/cartilla-de-gretel/commit/23b86bf73ff7d2a49e5f8d83d8fe379a9c3e10dd)
+
+| Project | Verified | Open |
+|---|---|---|
+| Main and production | cc792b81 unchanged | Release withheld |
+| Preview | Vercel READY, 2,340 tests passed, 2 expected failures | No physical-device certification |
+| Tutor | 24 classrooms opened, 157/898 items report audio | Voice gaps, microphone and disconnected restart tests |
+| Flipchart | Sheets 3–62 opened across all 24 lessons on 679af156 | Sheets 1–2 are catalogued under lesson 0 |
+
+| Session checks | Outcome |
+|---|---|
+| Workbook | 9 pages × 2 modes × 7 sizes. Page 6 retained ink across navigation and rotation in 679af156. |
+| Audio | 37/40 picture names mapped. Exact ojo, elote and caramelo missing. No substitutions. |
+| Art | Compared 14 pairs. Larger aro, uniforme and elefante selected. Eleven designs retained. |
+| Offline | 464/464 files, 71.9 MB and 24/24 lessons reported ready in the preview browser. |
+| Editorial | Page 20 accepts mí in mío but excludes final má and mí in mamá and Mimí. Key preserved for review. |
+
 ## Preview only • December 24, 2026
 
 | Project | Main | Production | Release |
