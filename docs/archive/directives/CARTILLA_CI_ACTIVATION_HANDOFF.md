@@ -1,3 +1,5 @@
+> HISTORICAL — superseded as an operating directive by root AGENTS.md (2026-12-25). Retained for rollback and evidence; not current authorization.
+
 # Cartilla — Activate GitHub PR Quality Gates (Controlled Handoff)
 
 **Repository:** `ejnburrows-rgb/cartilla-de-gretel`  

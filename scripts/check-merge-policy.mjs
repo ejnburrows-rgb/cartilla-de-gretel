@@ -116,7 +116,8 @@ export const OWNER_CONTRACT = [
   [/recorded controller review receipt/i, 'controller review receipt'],
   [/No self-approval/i, 'no self-approval'],
   [/Never deploy unless the owner says exactly "deploy it"/i, 'separate release approval'],
-  [/git\.deploymentEnabled:false/i, 'disabled automatic deployment'],
+  [/git\.deploymentEnabled:true/i, 'explicit enabled automatic deployment setting'],
+  [/Do not change deploymentEnabled, merge to main or trigger deployment without/i, 'auto-deploy merge gate'],
   [/Never invent art, voice or educational content/i, 'authentic source safeguard'],
   [/No device TTS/i, 'no device TTS safeguard'],
   [/do not edit its assets/i, 'Mariposas asset safeguard'],
@@ -206,8 +207,8 @@ export function validateActiveDocumentation(docs) {
 }
 
 export function validateDeploymentConfig(config) {
-  const errors = config?.git?.deploymentEnabled === false ? [] :
-    ['vercel.json: automatic Git deployment must remain explicitly disabled'];
+  const errors = config?.git?.deploymentEnabled === true ? [] :
+    ['vercel.json: automatic Git deployment must remain explicitly enabled as locked by owner'];
   return {ok:errors.length===0,errors};
 }
 
