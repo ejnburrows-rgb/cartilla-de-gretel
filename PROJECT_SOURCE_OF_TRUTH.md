@@ -2,7 +2,7 @@
 
 This document governs approved product content and presentation, not agent orchestration.
 
-For permanent working rules use [AGENTS.md](AGENTS.md). For current work, approvals and proof use [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877). This specification does not assign workers or define execution order.
+For permanent working rules use [AGENTS.md](AGENTS.md). For current work, approvals and proof use [OWNER-STATUS.md](OWNER-STATUS.md). This specification does not assign workers or define execution order.
 
 ## Goal
 
@@ -53,9 +53,9 @@ Current mapping evidence identifies page 3 as archetype 3 and pages 5, 8, 11, 14
 
 The shared student interaction kernel remains the dependency for common Pencil/Eraser feedback. Visual archetype work, source mapping, responsive styling, and isolated adapters may proceed concurrently whenever files and dependencies do not overlap. AGENTS.md alone controls current worker concurrency; this file defines no fixed numeric Jules implementation cap.
 
-Historical verification references: #587 and #389 record earlier harness work; #454 and #588 record earlier artwork work. They are not current assignments. Use #877 for current ownership, authentic source holds and the next eligible action; reuse only still-valid source-preserving evidence.
+Historical verification references: #587 and #389 record earlier harness work; #454 and #588 record earlier artwork work. They are not current assignments. Use OWNER-STATUS.md for current ownership, authentic source holds and the next eligible action; reuse only still-valid source-preserving evidence.
 
-**Existing verification is not a new assignment:** #450/#641 and earlier teacher/Flip Chart, performance, Gretel and page-turn records are historical proof; check continuing applicability rather than restarting them. Earlier #458/#588/#589 records do not assign current work. #877 owns current release/art/audio routing; original Gretel audio recovery uses existing #769. The finish contract still governs full-product proof; the optional welcome loop does not block completion.
+**Existing verification is not a new assignment:** #450/#641 and earlier teacher/Flip Chart, performance, Gretel and page-turn records are historical proof; check continuing applicability rather than restarting them. Earlier #458/#588/#589 records do not assign current work. Issue #877 is historical. See OWNER-STATUS.md for release, artwork and audio priorities. original Gretel audio recovery uses existing #769. The finish contract still governs full-product proof; the optional welcome loop does not block completion.
 
 **Approved visual direction must be retained:** the richer Flip Chart and related section presentations refer to the **six owner-presented, owner-approved visual manifestation guides**, not to an instruction to add default scenic wallpaper or redesign the curriculum. These guides establish the intended polished, optimized, living-book appearance for their respective sections while keeping the physical source books authoritative for content, structure, original artwork and educational meaning. Preserve the approved look and approved page-specific exceptions; do not replace them with a stripped-down, generic clean-paper screen.
 
@@ -63,13 +63,13 @@ Supabase/live-auth expansion remains deferred from the current product-completio
 
 ## Verification and execution references
 
-[AGENTS.md](AGENTS.md) owns execution, review, reporting and approval rules. [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877) owns current work and proof. [PROJECT_FINISH_DEFINITION.md](PROJECT_FINISH_DEFINITION.md) owns completion. SonarCloud/SonarQube is advisory and non-blocking; actual defects and required safeguards remain gates.
+[AGENTS.md](AGENTS.md) owns execution, review, reporting and approval rules. [OWNER-STATUS.md](OWNER-STATUS.md) owns current work and proof. [PROJECT_FINISH_DEFINITION.md](PROJECT_FINISH_DEFINITION.md) owns completion. SonarCloud/SonarQube is advisory and non-blocking; actual defects and required safeguards remain gates.
 
 ## Preserved owner decisions
 
 These are product decisions, not current assignment or completion claims. Newer explicit owner chat decisions prevail.
 - Product: Spanish K–2 reading book and classroom app; retain both Workbook and teacher experience.
-- Games: retain Cow, Rima, Palabras por minuto, Chano and Mariposas. Accepted Chano direction does not prove the delivered gameplay. Preserve existing work; reconcile overlapping candidates before any integration.
+- Games: retain exactly Cow, Payaso Chano, Mariposas (Butterfly Garden), Palabras por minuto (Speed Reader), and Piano Hablador. Rima and old standalone games are retired from the approved lineup. Accepted Chano direction does not prove the delivered gameplay. Preserve existing work; reconcile overlapping candidates before any integration.
 - Voice: recover existing authentic recordings rather than defaulting to owner rerecording or generated speech. Lesson narration remains silent when a verified phrase is missing.
 - Artwork: present each proposed picture beside its authentic original for owner acceptance before page integration. The seven Flip Chart fixes accepted October 20 remain approved decisions, not a current wiring claim.
 - Wording: singular `ojo` with `ojo.png` in both approved positions; the conflicting `ojos` proposal requires an explicit owner reversal.

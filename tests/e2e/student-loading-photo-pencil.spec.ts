@@ -8,11 +8,14 @@ for (const viewport of [
   { width: 1366, height: 768 },
 ]) {
   test.describe(`${viewport.width}px`, () => {
-    test.use({ viewport });
+    test.use({ viewport, userAgent: "Mozilla/5.0 Chrome/135.0.0.0 Safari/537.36" });
     test("hung local-speech discovery cannot leave the Workbook blank", async ({ page }, info) => {
       await page.addInitScript(() => {
         class NeverReady {
-          static available = () => new Promise<string>(() => {});
+          static available = () => {
+            document.documentElement.dataset.discovery = "started";
+            return new Promise<string>(() => {});
+          };
           processLocally = true;
           start() {
             throw new Error("microphone must remain off");
@@ -28,7 +31,8 @@ for (const viewport of [
           value: NeverReady,
         });
       });
-      await page.goto("/cartilla/leccion/2");
+      await page.goto("/cartilla/leccion/7");
+      await expect(page.locator("html")).toHaveAttribute("data-discovery", "started");
       await expect(page.locator(".native-lesson-viewer")).toBeVisible({ timeout: 15000 });
       await page.screenshot({ path: info.outputPath("workbook-after-hung-discovery.png") });
       await page.goto("/cartilla/practica?family=1&lesson=9&activity=piano");
@@ -62,7 +66,7 @@ for (const viewport of [
         timeout: 15000,
       });
       const trace = page.locator(".fp-trace").first();
-      await expect(trace).toHaveAttribute("data-mode", "tap");
+      await expect(trace).toHaveAttribute("data-mode", "drag");
       await expect(trace.getByTestId("contract-pencil-photo-head")).toHaveCount(0);
       const cursor = page.locator(".contract-pencil-cursor");
       await expect(cursor).toHaveCount(1);
@@ -70,10 +74,21 @@ for (const viewport of [
       await expect(cursor.locator("svg").first()).toHaveAttribute("width", "252");
       await expect(cursor).toHaveCSS("position", "fixed");
       await expect(cursor.locator("svg").first()).toHaveCSS("overflow", "visible");
-      await trace.locator(".fp-trace__dot--active").click();
+      await trace.scrollIntoViewIfNeeded();
+      const start = await trace
+        .locator(".fp-trace__svg path")
+        .first()
+        .evaluate((node) => {
+          const path = node as SVGPathElement;
+          const point = path.getPointAtLength(0).matrixTransform(path.getScreenCTM()!);
+          return { x: point.x, y: point.y };
+        });
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
       await expect(trace).toHaveAttribute("data-status", "tracing");
       await expect(cursor).toHaveAttribute("data-visible", "true");
       await page.screenshot({ path: info.outputPath("approved-photo-pencil-tracing.png") });
+      await page.mouse.up();
       await page.goto("/cartilla/leccion/2?cursor=normal");
       await expect(page.locator(".contract-pencil-cursor")).toHaveCount(0);
       await expect(page.locator(".fp-trace [data-testid=contract-pencil-photo-head]")).toHaveCount(

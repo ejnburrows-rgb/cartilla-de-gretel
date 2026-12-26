@@ -62,7 +62,7 @@ export function Leccion() {
   // Build this lesson from the canonical structured workbook page data.
   // All instructional pages render through the native learning surface.
   // A hidden Piano must not leave an empty leaf after the last printed page.
-  const { supported: pianoSupported, processing: pianoProcessing } = usePianoListening({ lang: "es-MX", onFinal: () => {} });
+  const { supported: pianoSupported, processing: pianoProcessing } = usePianoListening({ enabled: PIANO_LESSONS.has(n), lang: "es-MX", onFinal: () => {} });
   // A late Piano response must never shift a page the child already turned.
   const [turnedWhileChecking, setTurnedWhileChecking] = useState<string>();
   const readingKey = JSON.stringify([scope, n]);

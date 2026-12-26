@@ -37,10 +37,10 @@ export function validatePolicy(docs) {
       [/no self-approval/i, 'no self-approval guard'],
       [/Mariposas is included/i, 'owner decision to retain Mariposas'],
     ],
-    'PROJECT_SOURCE_OF_TRUTH.md': [[/#877/, 'canonical issue #877']],
-    'PROJECT_FINISH_DEFINITION.md': [[/#877/, 'canonical issue #877']],
+    'PROJECT_SOURCE_OF_TRUTH.md': [[/#877/, 'historical reference #877']],
+    'PROJECT_FINISH_DEFINITION.md': [[/#877/, 'historical reference #877']],
     'tasks/plan.md': [
-      [/#877/, 'canonical issue #877'],
+      [/#877/, 'historical reference #877'],
       [/immediately continue the next independent eligible task/i, 'continue independent work after a hold'],
     ],
   };
@@ -81,7 +81,7 @@ export function validateRouting(docs) {
     const raw = docs?.[name];
     const text = activeInstructions(raw);
     if (typeof raw !== 'string' || !text.trim()) { errors.push(`${name}: missing or empty`); continue; }
-    if (!/#877/.test(text)) errors.push(`${name}: missing canonical issue #877`);
+    if (!/#877/.test(text)) errors.push(`${name}: missing historical reference #877`);
     for (const [pattern, label] of stale) if (pattern.test(text)) errors.push(`${name}: ${label}`);
   }
   const memory = docs?.['.agents/PROJECT_MEMORY.md'];
@@ -99,24 +99,19 @@ export function activeInstructions(text) {
 }
 
 export const OWNER_CONTRACT = [
-  [/OWNER VISIBILITY & NONTECHNICAL COMMUNICATION — MANDATORY/i, 'owner visibility section'],
-  [/Book Cover & Opening/i, 'cover section'],
+  [/Owner communication/i, 'owner visibility section'],
   [/Student Workbook/i, 'Workbook section'],
   [/Teacher Flip Chart/i, 'Flip Chart section'],
-  [/Artwork & Motion/i, 'artwork section'],
-  [/Gretel Voice & Tutor/i, 'voice and Tutor section'],
-  [/Games & Activities/i, 'games section'],
-  [/Website & Publication/i, 'publication section'],
-  [/Every final Cartilla reply and completion handback must begin with an actual mobile-readable visual diagram/i, 'visual in every final Cartilla reply'],
-  [/showing what changed, what was checked, what is active, and what remains/i, 'visual of actual changes and verification'],
-  [/DONE and live.*DONE but not live.*WAITING.*NOT TESTED/i, 'owner status labels'],
+  [/OWNER-STATUS[.]md/i, 'single owner status file'],
+  [/390×844.*1366×768/i, 'phone and laptop verification'],
   [/screenshots.*recordings.*previews/i, 'visible proof requirement'],
-  [/explicit yes for that PR/i, 'specific owner merge approval'],
+  [/explicit approval for each merge/i, 'specific owner merge approval'],
   [/independent material technical review of the exact head/i, 'independent exact-head technical review'],
   [/recorded controller review receipt/i, 'controller review receipt'],
   [/No self-approval/i, 'no self-approval'],
-  [/Never deploy unless the owner says exactly "deploy it"/i, 'separate release approval'],
-  [/git\.deploymentEnabled:false/i, 'disabled automatic deployment'],
+  [/Publication requires separate named approval/i, 'separate release approval'],
+  [/git\.deploymentEnabled:false/i, 'automatic deployment disabled'],
+  [/Do not change deploymentEnabled, merge to main or trigger deployment without/i, 'auto-deploy merge gate'],
   [/Never invent art, voice or educational content/i, 'authentic source safeguard'],
   [/No device TTS/i, 'no device TTS safeguard'],
   [/do not edit its assets/i, 'Mariposas asset safeguard'],
@@ -207,7 +202,7 @@ export function validateActiveDocumentation(docs) {
 
 export function validateDeploymentConfig(config) {
   const errors = config?.git?.deploymentEnabled === false ? [] :
-    ['vercel.json: automatic Git deployment must remain explicitly disabled'];
+    ['vercel.json: automatic Git deployment must remain explicitly disabled by owner'];
   return {ok:errors.length===0,errors};
 }
 

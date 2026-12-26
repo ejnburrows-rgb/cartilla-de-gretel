@@ -51,6 +51,25 @@ describe("usePianoListening", () => {
     vi.useRealTimers();
   });
 
+  it("does not ask for voice availability on printed-only lessons", () => {
+    const { result } = renderHook(() => usePianoListening({ enabled: false, onFinal: vi.fn() }));
+    expect(FakeRecognition.available).not.toHaveBeenCalled();
+    expect(result.current.supported).toBe(false);
+    expect(result.current.processing).toBe("unavailable");
+  });
+
+  it("keeps the mic off in Chromium shells that lack a speech service", () => {
+    const ua = vi.spyOn(navigator, "userAgent", "get").mockReturnValue("HeadlessChrome/158.0");
+    try {
+      const { result } = renderHook(() => usePianoListening({ onFinal: vi.fn() }));
+      expect(FakeRecognition.available).not.toHaveBeenCalled();
+      expect(result.current.processing).toBe("unavailable");
+      expect(result.current.supported).toBe(false);
+    } finally {
+      ua.mockRestore();
+    }
+  });
+
   it("opens one continuous es-MX session, on-device when available, and delivers each final once", async () => {
     const onFinal = vi.fn();
     const onInterim = vi.fn();

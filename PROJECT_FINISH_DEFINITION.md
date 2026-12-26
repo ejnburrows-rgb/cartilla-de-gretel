@@ -1,6 +1,6 @@
 # PROJECT_FINISH_DEFINITION.md — canonical definition of finished
 
-This file defines **what complete means**, not agent dispatch or today's PR statuses. For execution use [AGENTS.md](AGENTS.md); for live assignments and evidence use [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877). No historical note or task lowers the finish requirements below.
+This file defines **what complete means**, not agent dispatch or today's PR statuses. For execution use [AGENTS.md](AGENTS.md); for live assignments and evidence use [OWNER-STATUS.md](OWNER-STATUS.md). No historical note or task lowers the finish requirements below.
 
 ## Finished product
 
@@ -173,7 +173,7 @@ Owner-visible decisions for the finished product (do not repeat already accepted
 1. **Workbook archetype implementation proof:** the eight recurring visual directions are already owner-locked in `WORKBOOK_ARCHETYPE_STANDARD.md`; each implemented family must visibly match that standard and its exact physical source before whole-family rollout. The numbered teal title bars on the owner's reference board are annotation labels only and must not appear in production.
 2. **Final assembled-product approval** before the intentional final production release.
 
-**Merge authorization is separate:** owner acceptances A–E and routine implementation choices are settled, but any merge requires the applicable explicit exact-change authorization, independent technical review, and adherence to the actual effective branch-protection rules under AGENTS.md (no worker self-approval, no protection bypass). Technical review alone does not authorize a merge without the owner's exact-change authorization. Hold an unauthorized merge, not unrelated work.
+**Merge authorization is separate:** owner acceptances A–E and routine implementation choices are settled, but any merge requires the applicable explicit exact-change authorization, independent technical review, and adherence to the actual effective branch-protection rules under AGENTS.md (no worker self-approval, no protection bypass). Technical review alone does not authorize a merge without the owner's exact-change authorization. Keep automatic publishing off. Obtain separate permission for each named publication and verify the result live.
 
 ## 12. Production release and final declaration — REQUIRED
 
@@ -208,7 +208,9 @@ If another active document describes current state, priorities, implementation d
 
 - PROJECT_FINISH_DEFINITION.md for **what must ultimately be true**;
 - PROJECT_SOURCE_OF_TRUTH.md for **approved curriculum, source fidelity and owner-decided product scope**;
-- GitHub issue #877, reconciled with current GitHub and published-app evidence, for **current work and how gaps are being closed**; AGENTS.md governs execution and approvals;
+- OWNER-STATUS.md, reconciled with current GitHub and published-app evidence, for **current work and how gaps are being closed**; AGENTS.md governs execution and approvals;
 - specialized canonical directives for **how specific work must be implemented**.
 
 No issue, PR, worker prompt, archived document, or stale status report may lower this finish bar.
+
+Issue #877 is historical. See [OWNER-STATUS.md](OWNER-STATUS.md) for current status.

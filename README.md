@@ -1,6 +1,6 @@
 # La Cartilla de Gretel
 
-> **Execution policy:** [AGENTS.md](AGENTS.md). **Current assignments/status:** [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877). Historical directives below are context, not independent controller instructions.
+> **Execution policy:** [AGENTS.md](AGENTS.md). **Current assignments/status:** [Current work and proof](OWNER-STATUS.md). Historical directives below are context, not independent controller instructions.
 
 Digital classroom edition of *La Cartilla de Gretel* by Leonor Lopetegui.
 
@@ -9,7 +9,7 @@ Digital classroom edition of *La Cartilla de Gretel* by Leonor Lopetegui.
 - [Working rules and approvals](AGENTS.md)
 - [What the finished product must include](PROJECT_FINISH_DEFINITION.md)
 - [Approved curriculum and product decisions](PROJECT_SOURCE_OF_TRUTH.md)
-- [Current work and proof — #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877)
+- [Current work and proof](OWNER-STATUS.md)
 - [Existing visual operations hub](https://nbo-operations-hub.vercel.app/) — check the evidence date; source changes do not prove publication.
 
 These links have separate responsibilities; this README is not a status tracker.

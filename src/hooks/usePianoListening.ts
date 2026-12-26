@@ -64,6 +64,8 @@ type RecognitionCtorWithAvailability = (new () => PianoRecognition) & {
 
 export interface PianoListeningOptions {
   lang?: string;
+  /** Skip discovery outside lessons with an inline Piano. */
+  enabled?: boolean;
   /** Called once per final recognizer result. */
   onFinal: (transcript: string) => void;
   /** Provisional text while the recognizer is still deciding. */
@@ -103,6 +105,7 @@ const ERROR_MAP: Record<string, PianoListenProblem> = {
 
 export function usePianoListening({
   lang = "es-MX",
+  enabled = true,
   onFinal,
   onInterim,
   maxSessionMs = 15000,
@@ -136,12 +139,15 @@ export function usePianoListening({
       setProcessing("unavailable");
       setProblem("no-local");
     };
-    if (!Ctor) {
+    if (!enabled || !Ctor) {
       setProcessing("unavailable");
       setProblem("unsupported");
       return;
     }
-    if (typeof Ctor.available !== "function") {
+    // Chromium's headless shell advertises the native speech API without a
+    // speech service. Calling it can terminate the renderer before a rejection
+    // or timeout. Keep the touch Piano available in that environment.
+    if (typeof Ctor.available !== "function" || /HeadlessChrome\//.test(navigator.userAgent)) {
       // The browser cannot promise on-device recognition: never start it.
       unavailable();
       return;
@@ -182,7 +188,7 @@ export function usePianoListening({
       cancelled = true;
       window.clearTimeout(availabilityTimer);
     };
-  }, [lang]);
+  }, [lang, enabled]);
 
   const clearTimer = () => {
     if (timerRef.current) clearTimeout(timerRef.current);

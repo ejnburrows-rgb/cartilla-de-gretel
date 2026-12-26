@@ -1,5 +1,7 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+> Historical snapshot from November 2026. See [OWNER-STATUS.md](../OWNER-STATUS.md) for the current classroom review.
+
 **Repository:** `https://github.com/ejnburrows-rgb/cartilla-de-gretel`  
 **Authoritative Execution Issue:** [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877)  
 **Official Pencil Cursor Spec:** [PENCIL-CURSOR-SPEC.md](../PENCIL-CURSOR-SPEC.md) (Approved 2026-11-18, locked 2026-11-21)  
