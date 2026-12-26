@@ -16,21 +16,11 @@ export type StudentSession = {
 
 const KEY = "cartilla.student-session.v1";
 
-function openStudentAccessActive(): boolean {
-  return (
-    import.meta.env.VITE_CRM_REVIEW === "true" &&
-    import.meta.env.MODE !== "test"
-  );
-}
-
 export function getStudentSession(): StudentSession | null {
   if (typeof window === "undefined") return null;
+  // An explicit demo student session temporarily takes precedence without
+  // erasing a stored real student session.
   if (getDemoStudentSession()) return null;
-  if (openStudentAccessActive()) {
-    // Open mode never activates a cloud identity. Retain an older real session
-    // untouched so trying the isolated demo cannot erase its identity.
-    return null;
-  }
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return null;
@@ -55,9 +45,7 @@ export function getStudentSession(): StudentSession | null {
 
 export function setStudentSession(s: StudentSession | null) {
   if (typeof window === "undefined") return;
-  if (openStudentAccessActive()) {
-    localStorage.removeItem(KEY);
-  } else if (s) localStorage.setItem(KEY, JSON.stringify(s));
+  if (s) localStorage.setItem(KEY, JSON.stringify(s));
   else localStorage.removeItem(KEY);
   window.dispatchEvent(new Event("cartilla:student-session"));
 }

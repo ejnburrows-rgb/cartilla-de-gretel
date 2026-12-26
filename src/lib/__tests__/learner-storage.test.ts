@@ -6,17 +6,13 @@ import { learnerScope } from "../learner-storage";
 import * as demoSession from "../demo-student-session";
 
 describe("learnerScope", () => {
-  let originalMode: string;
 
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
-    originalMode = import.meta.env.MODE;
   });
 
   afterEach(() => {
-    // @ts-ignore
-    import.meta.env.MODE = originalMode;
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
   });
@@ -42,10 +38,21 @@ describe("learnerScope", () => {
   it("returns 'anonymous' when VITE_CRM_REVIEW is true and MODE is not test", () => {
     vi.spyOn(demoSession, "getDemoStudentSession").mockReturnValue(null);
     vi.stubEnv("VITE_CRM_REVIEW", "true");
-    // @ts-ignore
-    import.meta.env.MODE = "production";
+    vi.stubEnv("MODE", "production");
 
     expect(learnerScope()).toBe("anonymous");
+  });
+
+  it("returns student scope when a real session exists even when VITE_CRM_REVIEW is true in production", () => {
+    vi.spyOn(demoSession, "getDemoStudentSession").mockReturnValue(null);
+    vi.stubEnv("VITE_CRM_REVIEW", "true");
+    vi.stubEnv("MODE", "production");
+    localStorage.setItem("cartilla.student-session.v1", JSON.stringify({
+      classId: "class-real",
+      studentId: "student-real",
+    }));
+
+    expect(learnerScope()).toBe("student:class-real:student-real");
   });
 
   it("returns student scope when valid session exists in localStorage", () => {

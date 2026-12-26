@@ -149,14 +149,14 @@ function PracticeMiniGames() {
   const letter = entry.kind === "consonant" ? entry.letter : entry.kind === "vowel" ? entry.vowel : "";
 
   return (
-    <section className="mt-8 kid-card space-y-4 p-5" aria-label="Minijuegos de la cartilla">
+    <section className="mt-8 kid-card space-y-4 p-5" aria-label="Actividades de la cartilla">
       <div>
-        <h2 className="text-xl font-black">Minijuegos de la cartilla</h2>
+        <h2 className="text-xl font-black">Actividades de la cartilla</h2>
         <p className="mt-1 text-sm text-foreground">Practica con sílabas y palabras auténticas de una lección.</p>
       </div>
       <label className="flex flex-wrap items-center gap-3 text-sm font-bold">
         Lección
-        <select aria-label="Lección para los minijuegos" value={lessonNumber} onChange={(event) => setLessonNumber(Number(event.currentTarget.value))}
+        <select aria-label="Lección para las actividades" value={lessonNumber} onChange={(event) => setLessonNumber(Number(event.currentTarget.value))}
           className="min-h-11 rounded-xl border border-foreground/20 bg-white px-3 py-2">
           {CATALOG.map((lesson) => <option key={lesson.n} value={lesson.n}>Lección {lesson.n}: {lesson.title}</option>)}
         </select>
@@ -472,6 +472,21 @@ export function Practica() {
           </section>
         )}
 
+        <nav aria-label="Juegos" className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {[
+            ["La vaca", "cow-game-m"],
+            ["Payaso Chano", "payaso-chano-ss"],
+            ["Mariposas", "mariposas-p"],
+            ["Lectura rápida", "palabras-minuto-p"],
+          ].map(([name, gameId]) => (
+            <Link key={gameId} className="kid-card p-4 text-center font-bold" to="/cartilla/juego/$gameId" params={{ gameId }}>
+              {name}
+            </Link>
+          ))}
+          <a className="kid-card p-4 text-center font-bold" href="/cartilla/practica?modo=piano">
+            Piano Hablador
+          </a>
+        </nav>
         <PracticeMiniGames />
       </div>
     </main>

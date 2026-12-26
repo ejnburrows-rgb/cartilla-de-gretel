@@ -1032,7 +1032,7 @@
             },
             {
               "caption": "unicornio",
-              "illustrationSrc": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+              "illustrationSrc": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
               "correct": false
             },
             {
@@ -1413,7 +1413,7 @@
           "cells": [
             {
               "caption": "unicornio",
-              "illustrationSrc": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+              "illustrationSrc": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
               "correct": true
             },
             {
@@ -1535,7 +1535,7 @@
             },
             {
               "caption": "unicornio",
-              "illustrationSrc": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+              "illustrationSrc": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
               "correct": true
             },
             {
@@ -7928,7 +7928,7 @@
           "sentences": [
             "Cuco Casanova es un buen amigo del",
             "papá y de la mamá de Paco. El señor",
-            "Casanova es cubano. El vive en el",
+            "Casanova es cubano. Él vive en el",
             "campo, vive con Doña María, su mamá.",
             "Cuco Casanova juega con los niños y los",
             "cuida también. Todos en la casa de",

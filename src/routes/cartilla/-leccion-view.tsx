@@ -8,13 +8,15 @@ import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@/lib/useServerFn";
 import { ArrowLeft } from "lucide-react";
 import { CATALOG, TOTAL_LESSONS, consonantPrintedLetter, type CatalogEntry } from "@/lib/lesson-catalog";
-import { useLessonProgress, isLessonCompleted, isLessonUnlocked, markLessonCompleted } from "@/lib/lesson-progress";
+import { useLessonProgress, isDemoNavigationEnabled, isLessonCompleted, isLessonUnlocked, markLessonCompleted } from "@/lib/lesson-progress";
 import { recordEvent, useStudentSession } from "@/lib/student-session";
+import { pageCompletionState } from "@/lib/page-completion";
+import { computeLessonStatus, type LessonProgressRow } from "@/lib/progress-calculation";
 import { listMyAssignments } from "@/lib/assignments.functions";
 import { getMyProgress, saveLastPage } from "@/lib/student.functions";
 import { useLanguage } from "@/context/LanguageContext";
 import { sCopy } from "@/content/student-copy";
-import { useLearnerScope } from "@/lib/learner-storage";
+import { learnerScope, useLearnerScope } from "@/lib/learner-storage";
 import { readLearnerResume, saveLearnerResume } from "@/lib/learner-resume";
 import { gretelEvent } from "@/lib/gretel-bus";
 
@@ -29,7 +31,7 @@ import { ActivityCarousel } from "@/components/cartilla/ActivityCarousel";
 import { getPracticePictureWords } from "@/lib/vocabulary-sources";
 import { usePianoListening } from "@/hooks/usePianoListening";
 import { GretelCinematic } from "@/components/gretel/GretelCinematic";
-import { getCompletionCinematic, getLessonCinematic, type GretelCinematic as GretelCinematicSpec } from "@/content/gretel-cinematics";
+import { getCompletionCinematic, type GretelCinematic as GretelCinematicSpec } from "@/content/gretel-cinematics";
 import { GardenScene } from "@/components/cartilla/GardenScene";
 import "@/styles/interactive-exercises.css";
 import "@/styles/gretel.css";
@@ -48,7 +50,6 @@ export function Leccion() {
   const { n: nParam } = useParams({ from: "/cartilla/leccion/$n" });
   const navigate = useNavigate();
   const n = Number(nParam);
-  const [showIntro, setShowIntro] = useState(false);
   const [lessonTab, setLessonTab] = useState<"book" | "piano" | "review">(readInitialLessonTab);
   const [reviewStarted, setReviewStarted] = useState(false);
   const [completionCinematic, setCompletionCinematic] = useState<GretelCinematicSpec | null>(null);
@@ -62,7 +63,11 @@ export function Leccion() {
   // All instructional pages render through the native learning surface.
   // A hidden Piano must not leave an empty leaf after the last printed page.
   const { supported: pianoSupported, processing: pianoProcessing } = usePianoListening({ lang: "es-MX", onFinal: () => {} });
-  const pages = useMemo(() => buildPageArray(n, pianoSupported), [n, pianoSupported]);
+  // A late Piano response must never shift a page the child already turned.
+  const [turnedWhileChecking, setTurnedWhileChecking] = useState<string>();
+  const readingKey = JSON.stringify([scope, n]);
+  const includePiano = pianoSupported && turnedWhileChecking !== readingKey;
+  const pages = useMemo(() => buildPageArray(n, includePiano), [n, includePiano]);
   const printedPages = pages.map((page) => page.pageNumber).filter((page): page is number => typeof page === "number");
   const pageRange = printedPages.length ? `${printedPages[0]}-${printedPages.at(-1)}` : entry?.pages;
 
@@ -105,7 +110,7 @@ export function Leccion() {
   });
   // Without a session, render immediately. With a session, wait until the
   // query settles (success OR error) so a dead backend can't blank the page.
-  const progressReady = pianoProcessing !== "checking" && (!session || isFetched || isError);
+  const progressReady = !session || isFetched || isError;
   const initialPage = useMemo(() => {
     // Old lesson-24 bookmarks numbered the missing page 87 at index 0. New
     // bookmarks carry the printed page, so this fallback migration runs once.
@@ -149,7 +154,6 @@ export function Leccion() {
     return pages.every((page) => page.id !== local.pageId);
   }, [scope, n, pages]);
 
-  useEffect(() => { if (progressReady && !storedPianoBookmarkUnavailable) saveLearnerResume(n, initialPage, pages[initialPage]?.pageNumber, pages[initialPage]?.id); }, [scope, n, progressReady, initialPage, pages, storedPianoBookmarkUnavailable]);
   useEffect(() => {
     setLessonTab(readInitialLessonTab());
     setReviewStarted(false);
@@ -184,7 +188,9 @@ export function Leccion() {
 
   const gardenRef = useRef<HTMLDivElement>(null);
   const saveLastPageFn = useServerFn(saveLastPage);
+  useEffect(() => setTurnedWhileChecking(undefined), [readingKey]);
   const handlePageChange = (index: number) => {
+    if (pianoProcessing === "checking") setTurnedWhileChecking(readingKey);
     // Slight page-movement parallax on the garden scene — set imperatively so
     // the workbook and its interactive flip never re-render. CSS caps + eases
     // it and disables it under prefers-reduced-motion (garden-scene.css).
@@ -204,21 +210,80 @@ export function Leccion() {
     });
   };
 
-  const unlocked = typeof window === "undefined" || isLessonUnlocked(n);
+  // A signed-in student may have finished the previous or current lesson on another device.
+  const accountCompletedPrevious = useMemo(() => {
+    const data = progressData as {
+      events?: Array<{ event_kind: string; lesson_id: string }>;
+      lessonProgress?: LessonProgressRow[];
+    } | null;
+    if (!data || n <= 1) return false;
+    const previous = String(n - 1);
+    return (
+      (data.events ?? []).some((e) => e.event_kind === "lesson_completed" && e.lesson_id === previous) ||
+      (data.lessonProgress ?? []).some(
+        (row) => row.lesson_id === previous && computeLessonStatus(row) === "completed",
+      )
+    );
+  }, [progressData, n]);
+  const accountCompletedCurrent = useMemo(() => {
+    const data = progressData as {
+      events?: Array<{ event_kind: string; lesson_id: string }>;
+      lessonProgress?: LessonProgressRow[];
+    } | null;
+    if (!data) return false;
+    const current = String(n);
+    return (
+      (data.events ?? []).some((e) => e.event_kind === "lesson_completed" && e.lesson_id === current) ||
+      (data.lessonProgress ?? []).some(
+        (row) => row.lesson_id === current && computeLessonStatus(row) === "completed",
+      )
+    );
+  }, [progressData, n]);
+  // Pages strictly before the cloud-saved resume page were already passed on
+  // another device; pages at or after it stay gated locally.
+  const cloudResumeIndex = useMemo(() => {
+    if (!session || !progressData) return 0;
+    const lessonProgress =
+      (
+        progressData as {
+          lessonProgress?: Array<{ lesson_id: string; last_page?: number | null }>;
+        } | null
+      )?.lessonProgress ?? [];
+    const row = lessonProgress.find((p) => p.lesson_id === String(n));
+    if (!row || typeof row.last_page !== "number" || row.last_page <= 0) return 0;
+    const migrated = n === 24 ? Math.max(0, row.last_page - 1) : row.last_page;
+    return Math.min(Math.max(0, migrated), pages.length);
+  }, [session, progressData, n, pages.length]);
+  // Voice capability can delay bookmark migration, never the printed pages.
+  const accessDecided = progressReady;
+  const unlocked = typeof window === "undefined" || isLessonUnlocked(n) || accountCompletedPrevious;
+  const demoNavigation = typeof window !== "undefined" && isDemoNavigationEnabled();
   const startedAt = useRef<number>(Date.now());
 
+  // A rejected direct link must not replace the learner's Continue bookmark.
   useEffect(() => {
-    if (entry && !unlocked) navigate({ to: "/cartilla/lecciones" });
-  }, [entry, navigate, unlocked]);
+    if (entry && accessDecided && unlocked && turnedWhileChecking !== readingKey && pianoProcessing !== "checking" && !storedPianoBookmarkUnavailable) {
+      saveLearnerResume(n, initialPage, pages[initialPage]?.pageNumber, pages[initialPage]?.id);
+    }
+  }, [scope, n, entry, accessDecided, unlocked, turnedWhileChecking, readingKey, pianoProcessing, initialPage, pages, storedPianoBookmarkUnavailable]);
+
+  useEffect(() => {
+    if (entry && accessDecided && !unlocked) navigate({ to: "/cartilla/lecciones" });
+  }, [entry, navigate, unlocked, accessDecided]);
 
 
   useEffect(() => {
-    startedAt.current = Date.now();
+    const ownerScope = scope;
+    const ownerLesson = String(n);
+    const intervalStart = Date.now();
+    startedAt.current = intervalStart;
     return () => {
-      const secs = Math.round((Date.now() - startedAt.current) / 1000);
-      if (secs >= 5) recordEvent({ lessonId: String(n), kind: "time", timeSeconds: secs });
+      // Never attribute elapsed time from a previous demo/student scope to a newly restored learner.
+      if (learnerScope() !== ownerScope) return;
+      const secs = Math.round((Date.now() - intervalStart) / 1000);
+      if (secs >= 5) recordEvent({ lessonId: ownerLesson, kind: "time", timeSeconds: secs });
     };
-  }, [n]);
+  }, [n, scope]);
 
   if (!entry || !unlocked) return null;
 
@@ -245,6 +310,26 @@ export function Leccion() {
       setLessonTab("review");
       return;
     }
+    // Completed lessons can be revisited and finished without repeating cleared work
+    // or awarding a duplicate completion event.
+    if (isLessonCompleted(n) || accountCompletedCurrent) {
+      advanceAfterCompletion();
+      return;
+    }
+    // Recheck every required page at the award boundary for unfinished lessons.
+    // Demo navigation may browse onward, but must never award unfinished work.
+    // Pages strictly before a cloud-resumed page were already passed on another device.
+    const allPagesComplete = pages.every(
+      (page, index) =>
+        typeof page.pageNumber !== "number" ||
+        index < cloudResumeIndex ||
+        pageCompletionState(page.pageNumber, n).complete,
+    );
+    if (!allPagesComplete) {
+      if (demoNavigation) advanceAfterCompletion();
+      else setLessonTab("book");
+      return;
+    }
     // Read the saved progress before this lesson joins it.
     const cinematic = getCompletionCinematic(n, isLessonCompleted);
     markLessonCompleted(n);
@@ -253,6 +338,19 @@ export function Leccion() {
     if (cinematic) {
       setCompletionCinematic(cinematic);
       return;
+    }
+    if (isLast) {
+      const doneCount = CATALOG.filter((item) => item.n === n || isLessonCompleted(item.n)).length;
+      if (doneCount < TOTAL_LESSONS) {
+        try {
+          window.sessionStorage.setItem(
+            "cartilla.lesson-ack.v1",
+            JSON.stringify({ lesson: n, doneCount }),
+          );
+        } catch {
+          /* ignore storage errors */
+        }
+      }
     }
     advanceAfterCompletion();
   };
@@ -267,26 +365,36 @@ export function Leccion() {
         >
           <ArrowLeft className="w-5 h-5" /> Mis lecciones
         </Link>
-        <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
-          <span>Ir a lección:</span>
-          <select
-            aria-label="Cambiar de lección"
-            value={String(n)}
-            onChange={(e) => {
-              const targetN = e.target.value;
-              if (targetN) {
-                navigate({ to: "/cartilla/leccion/$n", params: { n: targetN } });
-              }
-            }}
-            className="rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 shadow-2xs"
+        {session && !demoNavigation && (
+          <Link
+            to="/cartilla/unirse"
+            className="no-print rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-700 hover:bg-stone-50"
           >
-            {CATALOG.map((item) => (
-              <option key={item.n} value={String(item.n)}>
-                Lección {item.n} — {item.title}
-              </option>
-            ))}
-          </select>
-        </label>
+            Cambiar alumno / Salir
+          </Link>
+        )}
+        {demoNavigation && (
+          <label className="no-print flex items-center gap-2 text-xs font-bold text-stone-700">
+            <span>Ir a lección:</span>
+            <select
+              aria-label="Cambiar de lección"
+              value={String(n)}
+              onChange={(e) => {
+                const targetN = e.target.value;
+                if (targetN) {
+                  navigate({ to: "/cartilla/leccion/$n", params: { n: targetN } });
+                }
+              }}
+              className="rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-900 shadow-2xs"
+            >
+              {CATALOG.map((item) => (
+                <option key={item.n} value={String(item.n)}>
+                  Lección {item.n} — {item.title}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </header>
       <DemoControlCenter currentLesson={n} floating />
       {saveFailed && <p role="alert" className="mx-3 rounded-xl bg-amber-100 p-3 text-amber-950">No se pudo guardar tu trabajo. Mantén esta página abierta y libera espacio en este navegador antes de salir.</p>}
@@ -335,12 +443,6 @@ export function Leccion() {
 
         {/* Native workbook pages remain in the canonical lesson order. */}
         <div className="w-full">
-          {progressReady && showIntro && (
-            <GretelCinematic
-              cinematic={getLessonCinematic(n)}
-              onComplete={() => setShowIntro(false)}
-            />
-          )}
           {progressReady && completionCinematic && (
             <GretelCinematic
               cinematic={completionCinematic}
@@ -351,13 +453,14 @@ export function Leccion() {
             {!progressReady && <p role="status" className="p-6 text-center">Preparando las páginas…</p>}
             {progressReady && lessonTab === "book" && (
               <NativeLessonViewer
-                key={`${n}:${scope}`}
+                key={`${n}:${scope}:${pages[initialPage]?.id === "piano-lesson-" + n ? "piano" : "print"}`}
                 pages={pages}
                 chapterLabel={`${t.leccion[lang]} ${n} · ${entry.kind === "consonant" ? consonantPrintedLetter(entry.letter) : entry.title}`}
                 initialPage={initialPage}
                 onPageChange={handlePageChange}
                 onFinish={goNext}
                 lessonNumber={n}
+                demoUnlocked={demoNavigation}
                 autoTurn
                 swipe
               />

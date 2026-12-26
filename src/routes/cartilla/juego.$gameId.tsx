@@ -1,19 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { GameShell } from "@/components/cartilla/games/GameShell";
-import { PayasoChano } from "@/components/cartilla/games/PayasoChano";
-import { SyllableBuilder } from "@/components/cartilla/games/SyllableBuilder";
-import { CoreGame } from "@/components/cartilla/games/CoreGames";
+import { WordsPerMinuteGame } from "@/components/cartilla/games/CoreGames";
 import { CowGame } from "@/components/cartilla/games/CowGame";
 import { ButterflyGarden } from "@/components/cartilla/games/ButterflyGarden";
 import { PAYASO_CHANO_SS } from "@/content/games/payaso-chano-ss";
-import { SYLLABLE_BUILDER_PILOT } from "@/content/games/syllable-builder-pilot";
-import { CORE_THEMED_GAMES } from "@/content/games/core-games";
+import { MARIPOSAS_P, PALABRAS_MINUTO_P } from "@/content/games/core-games";
 import { COW_GAMES } from "@/content/games/cow-game";
-import { COMPLETAR_PALABRAS_M } from "@/content/games/completar-palabras";
-import { CompletarPalabras } from "@/components/cartilla/games/CompletarPalabras";
-import type { CompletarPalabrasContent } from "@/content/games/completar-palabras";
 import type { GameContent } from "@/lib/games/gameContent";
+import { ChanoScene } from "@/components/cartilla/games/chano/ChanoScene";
 
 export const Route = createFileRoute("/cartilla/juego/$gameId")({
   component: Juego,
@@ -21,39 +16,16 @@ export const Route = createFileRoute("/cartilla/juego/$gameId")({
 
 export const LIVE_GAMES: GameContent[] = [
   PAYASO_CHANO_SS,
-  ...SYLLABLE_BUILDER_PILOT,
-  ...CORE_THEMED_GAMES,
-  COMPLETAR_PALABRAS_M,
+  MARIPOSAS_P,
+  PALABRAS_MINUTO_P,
   ...COW_GAMES,
 ];
 
-const GAMES: Record<string, GameContent> = Object.fromEntries(
-  LIVE_GAMES.map((game) => [game.id, game]),
-);
-
-function renderGame(content: GameContent) {
-  switch (content.type) {
-    case "payaso-chano":
-      return <PayasoChano content={content} />;
-    case "completar-palabras":
-      return <CompletarPalabras content={content as CompletarPalabrasContent} />;
-    case "cow-game":
-      return <CowGame content={content} />;
-    case "lectura-silabas":
-      return <SyllableBuilder content={content} />;
-    case "mariposas":
-    case "juego-vocal":
-    case "fonetica-completar":
-    case "lectura-rima":
-    case "palabras-por-minuto":
-    case "dibujos":
-      return <CoreGame content={content} />;
-  }
-}
+const GAMES = new Map(LIVE_GAMES.map((game) => [game.id, game]));
 
 function Juego() {
   const { gameId } = Route.useParams();
-  const content = GAMES[gameId];
+  const content = GAMES.get(gameId);
 
   if (!content) {
     return (
@@ -70,7 +42,6 @@ function Juego() {
 
   if (content.type === "cow-game") return <CowGame content={content} />;
 
-  // Original-art Butterfly Garden for mariposas-p. Other "mariposas" content keeps CoreGame.
   if (content.id === "mariposas-p") {
     return (
       <ButterflyGarden
@@ -87,6 +58,9 @@ function Juego() {
     );
   }
 
+  // Payaso Chano is one full-screen illustrated scene (no shell, no mascot).
+  if (content.type === "payaso-chano") return <ChanoScene content={content} />;
+
   return (
     <GameShell content={content}>
       <div className="flex justify-start">
@@ -98,7 +72,7 @@ function Juego() {
           <ArrowLeft className="w-4 h-4" aria-hidden /> Práctica
         </Link>
       </div>
-      {renderGame(content)}
+      <WordsPerMinuteGame content={content} />
     </GameShell>
   );
 }

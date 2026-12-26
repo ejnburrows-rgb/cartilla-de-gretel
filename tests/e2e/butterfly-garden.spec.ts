@@ -51,11 +51,11 @@ test("desktop reduced motion: round result, wrong answer, focus and reload persi
 
   await page.getByTestId("bf-pa").evaluate((el) => {
     const changes: string[] = [];
-    (window as any).__butterflyTransforms = changes;
+    (window as Window & { __butterflyTransforms: string[] }).__butterflyTransforms = changes;
     new MutationObserver(() => changes.push(el.style.transform)).observe(el, { attributes: true, attributeFilter: ["style"] });
   });
   await place(page, "pa", 0);
-  const transforms = await page.evaluate(() => [...new Set((window as any).__butterflyTransforms)]);
+  const transforms = await page.evaluate(() => [...new Set((window as Window & { __butterflyTransforms: string[] }).__butterflyTransforms)]);
   expect(transforms).toHaveLength(2);
   await page.getByTestId("check").click();
   await expect(page.getByTestId("slot-0")).not.toHaveText("pa");
@@ -208,3 +208,25 @@ test("rotating during delivery and retrieval returns the butterfly to its curren
   await page.screenshot({ path: path.join(proof, "rotated-retrieval.png") });
   await keepVideo(page, "rotation-flights.webm");
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+  test(`the original watering can fits at ${viewport.width}×${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/cartilla/juego/mariposas-p", { waitUntil: "commit" });
+    const can = page.getByTestId("can");
+    await expect(can).toBeVisible({ timeout: 60_000 });
+    const image = can.locator("img");
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+    const bounds = await image.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(viewport.width);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
+    if (viewport.width > viewport.height) {
+      const garden = await page.getByRole("img", { name: /Jardín con flores/ }).boundingBox();
+      expect(garden).not.toBeNull();
+      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(garden!.y + garden!.height);
+    }
+  });
+}

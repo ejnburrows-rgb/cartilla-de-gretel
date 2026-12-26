@@ -330,7 +330,39 @@ export function DirectPencilConnector({
     [getCenterPt],
   );
 
+  const getEdgePt = useCallback(
+    (el: HTMLElement | null, toward: Pt): Pt => {
+      const stage = stageRef.current;
+      if (!stage || !el) return toward;
+      const sr = stage.getBoundingClientRect();
+      const er = el.getBoundingClientRect();
+      if (er.width <= 0 || er.height <= 0) return toward;
+      const { scaleX, scaleY } = getStageScale(stage, sr);
+      const cx = (er.left + er.width / 2 - sr.left) * scaleX;
+      const cy = (er.top + er.height / 2 - sr.top) * scaleY;
+      const hw = (er.width * scaleX) / 2;
+      const hh = (er.height * scaleY) / 2;
+      const dx = toward.x - cx;
+      const dy = toward.y - cy;
+      if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return { x: cx, y: cy };
+      const tx = Math.abs(dx) > 0.01 ? hw / Math.abs(dx) : Number.POSITIVE_INFINITY;
+      const ty = Math.abs(dy) > 0.01 ? hh / Math.abs(dy) : Number.POSITIVE_INFINITY;
+      const t = Math.min(tx, ty);
+      return { x: cx + dx * t, y: cy + dy * t };
+    },
+    [getStageScale],
+  );
+
   const [centerPt, setCenterPt] = useState<Pt>({ x: 200, y: 200 });
+
+  const getCenterEdgePt = useCallback(
+    (toward: Pt): Pt => {
+      const el = centerElRef.current;
+      if (!el || el.getBoundingClientRect().width <= 0) return centerPt;
+      return getEdgePt(el, toward);
+    },
+    [getEdgePt, centerPt],
+  );
 
   const updateCenterPt = useCallback(() => {
     if (centerElRef.current) {
@@ -488,8 +520,10 @@ export function DirectPencilConnector({
 
       if (isCorrect) {
         if (contract && !reducedMotion) {
-          const from = centerPt;
-          const to = getTargetCenter(target.id);
+          const targetCenter = getTargetCenter(target.id);
+          const from = getCenterEdgePt(targetCenter);
+          const targetEl = targetEls.current.get(target.id) ?? null;
+          const to = targetEl?.getBoundingClientRect().width ? getEdgePt(targetEl, centerPt) : targetCenter;
           setHoldingLines((lines) => [...lines, { key: target.id, from, to }]);
           const tid = window.setTimeout(() => {
             setHoldingLines((lines) => lines.filter((h) => h.key !== target.id));
@@ -502,14 +536,16 @@ export function DirectPencilConnector({
       } else {
         gretelEvent("answer:wrong", { itemId: target.id });
         recordWrong();
-        const from = centerPt;
-        const to = getTargetCenter(target.id);
+        const targetCenter = getTargetCenter(target.id);
+        const from = getCenterEdgePt(targetCenter);
+        const targetEl = targetEls.current.get(target.id) ?? null;
+        const to = targetEl?.getBoundingClientRect().width ? getEdgePt(targetEl, centerPt) : targetCenter;
         const id = ++retryId.current;
         setWrongLines((lines) => [...lines, { from, to, targetId: target.id, retryId: id }]);
         onResult?.({ objectId: target.id, result: "wrong" });
       }
     },
-    [marked, holdingLines, completed, contract, reducedMotion, centerPt, getTargetCenter, commitCorrectTarget, onResult, recordWrong, gretelEvent],
+    [marked, holdingLines, completed, contract, reducedMotion, centerPt, getCenterEdgePt, getEdgePt, getTargetCenter, commitCorrectTarget, onResult, recordWrong, gretelEvent],
   );
 
   const commitCorrectPair = useCallback(
@@ -539,8 +575,12 @@ export function DirectPencilConnector({
 
       if (isCorrect) {
         if (contract && !reducedMotion) {
-          const from = getTargetCenter(left.id);
-          const to = getTargetCenter(right.id);
+          const leftCenter = getTargetCenter(left.id);
+          const rightCenter = getTargetCenter(right.id);
+          const leftEl = targetEls.current.get(left.id) ?? null;
+          const rightEl = targetEls.current.get(right.id) ?? null;
+          const from = leftEl?.getBoundingClientRect().width ? getEdgePt(leftEl, rightCenter) : leftCenter;
+          const to = rightEl?.getBoundingClientRect().width ? getEdgePt(rightEl, leftCenter) : rightCenter;
           setHoldingLines((lines) => [...lines, { key: pairKey, from, to }]);
           const tid = window.setTimeout(() => {
             setHoldingLines((lines) => lines.filter((h) => h.key !== pairKey));
@@ -553,14 +593,18 @@ export function DirectPencilConnector({
       } else {
         gretelEvent("answer:wrong", { itemId: right.id });
         recordWrong();
-        const from = getTargetCenter(left.id);
-        const to = getTargetCenter(right.id);
+        const leftCenter = getTargetCenter(left.id);
+        const rightCenter = getTargetCenter(right.id);
+        const leftEl = targetEls.current.get(left.id) ?? null;
+        const rightEl = targetEls.current.get(right.id) ?? null;
+        const from = leftEl?.getBoundingClientRect().width ? getEdgePt(leftEl, rightCenter) : leftCenter;
+        const to = rightEl?.getBoundingClientRect().width ? getEdgePt(rightEl, leftCenter) : rightCenter;
         const id = ++retryId.current;
         setWrongLines((lines) => [...lines, { from, to, targetId: right.id, retryId: id }]);
         onResult?.({ objectId: right.id, result: "wrong" });
       }
     },
-    [completed, holdingLines, isLeftConnected, isRightConnected, contract, reducedMotion, getTargetCenter, commitCorrectPair, onResult, recordWrong, gretelEvent],
+    [completed, holdingLines, isLeftConnected, isRightConnected, contract, reducedMotion, getEdgePt, getTargetCenter, commitCorrectPair, onResult, recordWrong, gretelEvent],
   );
 
   const cancelDragState = useCallback(() => {
@@ -724,23 +768,29 @@ export function DirectPencilConnector({
               if (!marked.has(t.id)) return null;
               // measureTick forces recalculation once target refs mount
               void measureTick;
-              const targetPt = getTargetCenter(t.id);
+              const targetCenter = getTargetCenter(t.id);
+              const fromPt = getCenterEdgePt(targetCenter);
+              const targetEl = targetEls.current.get(t.id) ?? null;
+              const toPt = targetEl?.getBoundingClientRect().width
+                ? getEdgePt(targetEl, centerPt)
+                : targetCenter;
               const isExample = t.example;
+              const lineStroke = isExample ? "#0f766e" : correctStroke;
               return (
                 <g key={`line-${t.id}`} className="am-direct-pencil__line-group">
                   <line
-                    x1={centerPt.x}
-                    y1={centerPt.y}
-                    x2={targetPt.x}
-                    y2={targetPt.y}
-                    stroke={correctStroke}
-                    strokeWidth={isExample ? 3 : 4.8}
-                    strokeDasharray={isExample ? "6 4" : undefined}
+                    x1={fromPt.x}
+                    y1={fromPt.y}
+                    x2={toPt.x}
+                    y2={toPt.y}
+                    stroke={lineStroke}
+                    strokeWidth={isExample ? 4.2 : 4.8}
+                    strokeDasharray={isExample ? "8 6" : undefined}
                     strokeLinecap="round"
                     filter={`url(#${shadowUid})`}
                   />
-                  <circle cx={targetPt.x} cy={targetPt.y} r={isExample ? 4 : 5.5} fill={correctStroke} />
-                  <circle cx={centerPt.x} cy={centerPt.y} r={4.5} fill={correctStroke} />
+                  <circle cx={toPt.x} cy={toPt.y} r={isExample ? 3.5 : 4.5} fill={lineStroke} />
+                  <circle cx={fromPt.x} cy={fromPt.y} r={3.5} fill={lineStroke} />
                 </g>
               );
             })}
@@ -752,8 +802,12 @@ export function DirectPencilConnector({
               if (!leftId || !rightId) return null;
               // measureTick forces recalculation once target refs mount
               void measureTick;
-              const ptA = getTargetCenter(leftId);
-              const ptB = getTargetCenter(rightId);
+              const leftCenter = getTargetCenter(leftId);
+              const rightCenter = getTargetCenter(rightId);
+              const leftEl = targetEls.current.get(leftId) ?? null;
+              const rightEl = targetEls.current.get(rightId) ?? null;
+              const ptA = leftEl?.getBoundingClientRect().width ? getEdgePt(leftEl, rightCenter) : leftCenter;
+              const ptB = rightEl?.getBoundingClientRect().width ? getEdgePt(rightEl, leftCenter) : rightCenter;
               return (
                 <g key={`pair-line-${pairKey}`} className="am-direct-pencil__line-group">
                   <line
@@ -766,8 +820,8 @@ export function DirectPencilConnector({
                     strokeLinecap="round"
                     filter={`url(#${shadowUid})`}
                   />
-                  <circle cx={ptA.x} cy={ptA.y} r={5} fill={correctStroke} />
-                  <circle cx={ptB.x} cy={ptB.y} r={5} fill={correctStroke} />
+                  <circle cx={ptA.x} cy={ptA.y} r={4.5} fill={correctStroke} />
+                  <circle cx={ptB.x} cy={ptB.y} r={4.5} fill={correctStroke} />
                 </g>
               );
             })}
@@ -785,24 +839,31 @@ export function DirectPencilConnector({
                 strokeLinecap="round"
                 filter={`url(#${shadowUid})`}
               />
-              <circle cx={h.from.x} cy={h.from.y} r={4.5} fill={PENCIL_CONTRACT.charcoal} />
-              <circle cx={h.to.x} cy={h.to.y} r={5.5} fill={PENCIL_CONTRACT.charcoal} />
+              <circle cx={h.from.x} cy={h.from.y} r={3.5} fill={PENCIL_CONTRACT.charcoal} />
+              <circle cx={h.to.x} cy={h.to.y} r={4.5} fill={PENCIL_CONTRACT.charcoal} />
             </g>
           ))}
 
           {/* Active Drag Line with Approved Large Wooden Pencil */}
           {isDragging && dragPt && activeStartPt && (
             <g className="am-direct-pencil__active-line">
-              <line
-                x1={activeStartPt.x}
-                y1={activeStartPt.y}
-                x2={dragPt.x}
-                y2={dragPt.y}
-                stroke="#3a3a38"
-                strokeWidth={5}
-                strokeLinecap="round"
-                filter={`url(#${shadowUid})`}
-              />
+              {(() => {
+                const startEdge = isPairMode && dragStartId
+                  ? getEdgePt(targetEls.current.get(dragStartId) ?? null, dragPt)
+                  : getCenterEdgePt(dragPt);
+                return (
+                  <line
+                    x1={startEdge.x}
+                    y1={startEdge.y}
+                    x2={dragPt.x}
+                    y2={dragPt.y}
+                    stroke="#3a3a38"
+                    strokeWidth={5}
+                    strokeLinecap="round"
+                    filter={`url(#${shadowUid})`}
+                  />
+                );
+              })()}
               <circle cx={dragPt.x} cy={dragPt.y} r={5} fill="#3a3a38" />
               {/* Wooden Pencil at Tip (in contract mode, ContractPencilCursor is the single wooden tip) */}
               {!contract && hasPencilTurn && !wrongLine && !reducedMotion && (
@@ -997,7 +1058,7 @@ export function DirectPencilConnector({
                     ]
                       .filter(Boolean)
                       .join(" ")}
-                    disabled={connected}
+                    aria-disabled={connected ? "true" : undefined}
                     onPointerDown={(e) => handlePointerDownLeft(e, t)}
                     onClick={(e) => { if (e.detail === 0) handleLeftClick(t); }}
                     aria-label={`Vocal ${t.label}`}
@@ -1030,7 +1091,7 @@ export function DirectPencilConnector({
                     ]
                       .filter(Boolean)
                       .join(" ")}
-                    disabled={connected}
+                    aria-disabled={connected ? "true" : undefined}
                     onClick={(e) => { if (e.detail === 0) handleRightClick(t); }}
                     aria-label={t.label}
                     aria-pressed={connected}
@@ -1073,7 +1134,7 @@ export function DirectPencilConnector({
         ]
           .filter(Boolean)
           .join(" ")}
-        disabled={isMarked}
+        aria-disabled={isMarked ? "true" : undefined}
         onClick={(e) => { if (e.detail === 0) handleTargetClick(t); }}
         aria-label={t.label}
         aria-pressed={isMarked}
@@ -1128,10 +1189,11 @@ export function PencilMarkFromWorkbook({
       const isCorrect = correct.some((o) => o.id === object.id);
       const done = marked.has(object.id);
       const active = pending?.id === object.id;
+      const blocked = done || (pending !== null && !active);
       return <button key={object.id} type="button" className="am-pencil-mark-grid__item"
         aria-label={object.alt ?? object.text ?? object.id} aria-pressed={done || active}
-        disabled={done || (pending !== null && !active)}
-        onClick={() => setPending({id: object.id, correct: isCorrect})}>
+        aria-disabled={blocked ? "true" : undefined}
+        onClick={() => { if (!blocked && !active) setPending({id: object.id, correct: isCorrect}); }}>
         {object.src ? <img src={object.src} alt="" draggable={false} /> : <span>{object.text ?? object.alt ?? object.id}</span>}
         {(active || done) && <span className="am-pencil-mark-grid__overlay" aria-hidden="true">
           <WorkbookPencilMark markType="circle" round itemId={object.id}

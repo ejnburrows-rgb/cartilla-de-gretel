@@ -19,8 +19,9 @@
     "key": "abeja",
     "name": "abeja",
     "images": [
-      "/cartilla/art/optimized/workbook/leccion-1/abeja.png",
-      "/cartilla/art/faithful/vocal-a/abeja.webp"
+      "/cartilla/art/approved/lesson-3/abeja.jpg",
+      "/cartilla/art/faithful/vocal-a/abeja.webp",
+      "/cartilla/art/optimized/workbook/leccion-1/abeja.png"
     ]
   },
   {
@@ -34,7 +35,15 @@
     "key": "abrigo",
     "name": "abrigo",
     "images": [
+      "/cartilla/art/faithful/leccion-1/abrigo.webp",
       "/cartilla/art/optimized/workbook/leccion-1/abrigo.png"
+    ]
+  },
+  {
+    "key": "águila",
+    "name": "águila",
+    "images": [
+      "/cartilla/art/faithful/leccion-1/aguila.webp"
     ]
   },
   {
@@ -96,6 +105,13 @@
     ]
   },
   {
+    "key": "árbol",
+    "name": "árbol",
+    "images": [
+      "/cartilla/art/faithful/vocal-a/arbol.webp"
+    ]
+  },
+  {
     "key": "ardilla",
     "name": "ardilla",
     "images": [
@@ -151,17 +167,17 @@
     ]
   },
   {
-    "key": "bebita",
-    "name": "bebita",
-    "images": [
-      "/cartilla/art/optimized/flipchart-native/p033-bebita.png"
-    ]
-  },
-  {
     "key": "bebé",
     "name": "bebé",
     "images": [
       "/cartilla/art/faithful/leccion-15-b/bebe.webp"
+    ]
+  },
+  {
+    "key": "bebita",
+    "name": "bebita",
+    "images": [
+      "/cartilla/art/optimized/flipchart-native/p033-bebita.png"
     ]
   },
   {
@@ -708,6 +724,14 @@
     ]
   },
   {
+    "key": "maíz",
+    "name": "maíz",
+    "images": [
+      "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
+      "/cartilla/art/faithful/leccion-1/maiz.webp"
+    ]
+  },
+  {
     "key": "maleta",
     "name": "maleta",
     "images": [
@@ -735,14 +759,6 @@
     "images": [
       "/cartilla/art/faithful/leccion-22-y/mayuscula.webp",
       "/cartilla/art/optimized/flipchart-native/p057-mayuscula.png"
-    ]
-  },
-  {
-    "key": "maíz",
-    "name": "maíz",
-    "images": [
-      "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
-      "/cartilla/art/faithful/leccion-1/maiz.webp"
     ]
   },
   {
@@ -853,13 +869,6 @@
     ]
   },
   {
-    "key": "niña distraída",
-    "name": "niña distraída",
-    "images": [
-      "/cartilla/art/optimized/flipchart-native/p006-scene.png"
-    ]
-  },
-  {
     "key": "nina suena scene",
     "name": "nina suena scene",
     "images": [
@@ -888,6 +897,13 @@
     ]
   },
   {
+    "key": "niña distraída",
+    "name": "niña distraída",
+    "images": [
+      "/cartilla/art/optimized/flipchart-native/p006-scene.png"
+    ]
+  },
+  {
     "key": "niñito",
     "name": "niñito",
     "images": [
@@ -909,11 +925,25 @@
     ]
   },
   {
+    "key": "ñuno",
+    "name": "Ñuno",
+    "images": [
+      "/cartilla/art/optimized/flipchart-native/p030-nuno.png"
+    ]
+  },
+  {
     "key": "ocho",
     "name": "ocho",
     "images": [
       "/cartilla/art/faithful/vocal-o/ocho.webp",
       "/cartilla/art/optimized/flipchart-native/p004-ocho.png"
+    ]
+  },
+  {
+    "key": "ojo",
+    "name": "ojo",
+    "images": [
+      "/cartilla/art/approved/lesson-3/ojo.png"
     ]
   },
   {
@@ -961,16 +991,10 @@
     "key": "oso",
     "name": "oso",
     "images": [
+      "/cartilla/art/faithful/vocal-o/oso-blink.webp",
       "/cartilla/art/faithful/vocal-o/oso.webp",
       "/cartilla/art/optimized/flipchart-native/p004-oso.png",
       "/cartilla/art/optimized/workbook/leccion-1/oso.svg"
-    ]
-  },
-  {
-    "key": "oso (parpadeo)",
-    "name": "oso (parpadeo)",
-    "images": [
-      "/cartilla/art/faithful/vocal-o/oso-blink.webp"
     ]
   },
   {
@@ -987,6 +1011,13 @@
       "/cartilla/art/faithful/vocal-o/oveja.webp",
       "/cartilla/art/optimized/flipchart-native/p004-oveja.png",
       "/cartilla/art/optimized/workbook/leccion-1/oveja.svg"
+    ]
+  },
+  {
+    "key": "pájaro",
+    "name": "pájaro",
+    "images": [
+      "/cartilla/art/faithful/leccion-1/pajaro.webp"
     ]
   },
   {
@@ -1033,17 +1064,17 @@
     ]
   },
   {
-    "key": "pisa",
-    "name": "pisa",
-    "images": [
-      "/cartilla/art/optimized/flipchart-native/p015-pisa.png"
-    ]
-  },
-  {
     "key": "piñata",
     "name": "piñata",
     "images": [
       "/cartilla/art/optimized/flipchart-native/p030-pinata.png"
+    ]
+  },
+  {
+    "key": "pisa",
+    "name": "pisa",
+    "images": [
+      "/cartilla/art/optimized/flipchart-native/p015-pisa.png"
     ]
   },
   {
@@ -1065,13 +1096,6 @@
     "name": "puma",
     "images": [
       "/cartilla/art/optimized/flipchart-native/p012-puma.png"
-    ]
-  },
-  {
-    "key": "pájaro",
-    "name": "pájaro",
-    "images": [
-      "/cartilla/art/faithful/leccion-1/pajaro.webp"
     ]
   },
   {
@@ -1320,6 +1344,16 @@
     ]
   },
   {
+    "key": "uña",
+    "name": "uña",
+    "images": [
+      "/cartilla/art/faithful/leccion-1/arco.webp",
+      "/cartilla/art/faithful/vocal-u/uña.webp",
+      "/cartilla/art/optimized/flipchart-native/p003-una.png",
+      "/cartilla/art/optimized/workbook/leccion-1/una.svg"
+    ]
+  },
+  {
     "key": "urraca",
     "name": "urraca",
     "images": [
@@ -1338,16 +1372,6 @@
     "name": "uvas",
     "images": [
       "/cartilla/art/faithful/vocal-u/uvas.webp"
-    ]
-  },
-  {
-    "key": "uña",
-    "name": "uña",
-    "images": [
-      "/cartilla/art/faithful/leccion-1/arco.webp",
-      "/cartilla/art/faithful/vocal-u/uña.webp",
-      "/cartilla/art/optimized/flipchart-native/p003-una.png",
-      "/cartilla/art/optimized/workbook/leccion-1/una.svg"
     ]
   },
   {
@@ -1463,27 +1487,6 @@
     "images": [
       "/cartilla/art/faithful/leccion-23-z/zulema.webp",
       "/cartilla/art/optimized/flipchart-native/p060-zulema.png"
-    ]
-  },
-  {
-    "key": "águila",
-    "name": "águila",
-    "images": [
-      "/cartilla/art/faithful/leccion-1/aguila.webp"
-    ]
-  },
-  {
-    "key": "árbol",
-    "name": "árbol",
-    "images": [
-      "/cartilla/art/faithful/vocal-a/arbol.webp"
-    ]
-  },
-  {
-    "key": "ñuno",
-    "name": "Ñuno",
-    "images": [
-      "/cartilla/art/optimized/flipchart-native/p030-nuno.png"
     ]
   }
 ]

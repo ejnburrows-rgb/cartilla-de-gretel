@@ -30,8 +30,8 @@ describe("practice route integration", () => {
   it("mounts the canonical mini-game activity carousel on the practice landing page", () => {
     window.history.replaceState({}, "", "/cartilla/practica");
     render(<Practica />);
-    expect(screen.getByRole("region", { name: "Minijuegos de la cartilla" })).toBeInTheDocument();
-    expect(screen.getByLabelText("Lección para los minijuegos")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Actividades de la cartilla" })).toBeInTheDocument();
+    expect(screen.getByLabelText("Lección para las actividades")).toBeInTheDocument();
     expect(screen.getByTestId("activity-carousel")).toHaveAttribute("data-lesson");
     expect(screen.getByText(/Dibujos del/)).toBeInTheDocument();
   });

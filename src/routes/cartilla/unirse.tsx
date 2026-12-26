@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useServerFn } from "@/lib/useServerFn";
 import { ArrowLeft, Loader2, LogOut, KeyRound } from "lucide-react";
 import { joinClass } from "@/lib/student.functions";
-import { setStudentSession, useStudentSession } from "@/lib/student-session";
+import { getStudentSession, setStudentSession, useStudentSession } from "@/lib/student-session";
 import { supabase } from "@/integrations/supabase/client";
 import { useLanguage } from "@/context/LanguageContext";
 import { GardenBackdrop } from "@/components/cartilla/GardenBackdrop";
@@ -12,7 +12,7 @@ import "@/styles/interactive-exercises.css";
 
 export const Route = createFileRoute("/cartilla/unirse")({
   beforeLoad: () => {
-    if (import.meta.env.VITE_CRM_REVIEW === "true") {
+    if (import.meta.env.VITE_CRM_REVIEW === "true" && !getStudentSession()) {
       throw redirect({ to: "/cartilla/lecciones" });
     }
   },
@@ -91,7 +91,12 @@ function JoinPage() {
                   {t.continuarLecciones[lang]}
                 </Link>
                 <button
-                  onClick={() => setStudentSession(null)}
+                  onClick={() => {
+                    setStudentSession(null);
+                    if (import.meta.env.VITE_CRM_REVIEW === "true") {
+                      navigate({ to: "/cartilla/lecciones" });
+                    }
+                  }}
                   className="text-sm font-bold text-stone-400 hover:text-destructive transition-colors inline-flex items-center justify-center gap-1 py-2"
                 >
                   <LogOut className="w-4 h-4" /> {t.salir[lang]}

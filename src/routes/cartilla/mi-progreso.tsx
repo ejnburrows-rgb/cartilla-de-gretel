@@ -253,8 +253,14 @@ function MyProgress() {
     );
   if (error)
     return (
-      <main className="min-h-screen flex items-center justify-center text-destructive p-6 text-center">
-        {error}
+      <main className="min-h-screen flex flex-col items-center justify-center gap-4 text-destructive p-6 text-center">
+        <p>{error}</p>
+        <Link
+          to="/cartilla/unirse"
+          className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-bold text-stone-700 hover:bg-stone-50"
+        >
+          Cambiar alumno / Salir
+        </Link>
       </main>
     );
   if (!data || !summary) return null;
@@ -280,6 +286,12 @@ function MyProgress() {
             className="inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-foreground"
           >
             <ArrowLeft className="w-4 h-4" /> {t.cartilla[lang]}
+          </Link>
+          <Link
+            to="/cartilla/unirse"
+            className="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm font-bold text-stone-700 hover:bg-stone-50"
+          >
+            Cambiar alumno / Salir
           </Link>
         </div>
 

@@ -49,6 +49,7 @@ export function NativeLessonViewer({
   autoTurn = false,
   swipe = false,
   gated = true,
+  demoUnlocked = false,
   bookCompanion,
 }: {
   pages: WorkbookPageEntry[];
@@ -64,6 +65,8 @@ export function NativeLessonViewer({
   swipe?: boolean;
   /** Require page completion before turning forward (lessons). The complete book browses freely. */
   gated?: boolean;
+  /** Demonstration mode: forward turns are allowed on an unfinished page without marking it complete. */
+  demoUnlocked?: boolean;
   /** Gretel or other companion positioned in the book anchor */
   bookCompanion?: React.ReactNode;
 }) {
@@ -97,6 +100,7 @@ export function NativeLessonViewer({
   const page = pages[index];
   const pageCompletion = usePageCompletion(page?.pageNumber, lessonNumber);
   const completion = gated ? pageCompletion : { ...pageCompletion, remaining: [], complete: true };
+  const canTurnForward = completion.complete || demoUnlocked;
   const isLast = index === pages.length - 1;
   const isBookEnd = isLast && !gated && !onFinish;
   useFitToPage(containerRef, index);
@@ -121,23 +125,47 @@ export function NativeLessonViewer({
   useEffect(() => {
     if (!completion.complete) return;
     setHint("");
-    document.querySelectorAll("[data-page-remaining]").forEach((el) => el.removeAttribute("data-page-remaining"));
+    document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+      el.removeAttribute("data-page-remaining");
+      el.removeAttribute("data-page-remaining-label");
+    });
   }, [completion.complete]);
 
-  // Update hint if activity changes
+  // Update hint and per-activity inline labels if remaining items change
   const remainingKey = completion.remaining.map((activity) => activity.id).join("|");
   useEffect(() => {
     if (completion.complete) return;
-    setHint((current) => (current ? remainingHint(completion.remaining) : current));
+    setHint((current) => {
+      if (!current) return current;
+      document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+        el.removeAttribute("data-page-remaining");
+        el.removeAttribute("data-page-remaining-label");
+      });
+      completion.remaining.forEach((activity) => {
+        const node = document.querySelector(`[data-gretel-activity="${activity.id}"]`);
+        if (node) {
+          node.setAttribute("data-page-remaining", "true");
+          node.setAttribute("data-page-remaining-label", activity.inlinePrompt);
+        }
+      });
+      return remainingHint(completion.remaining);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingKey]);
 
   const showRemaining = useCallback(() => {
     const text = remainingHint(completion.remaining);
     setHint(text);
-    document.querySelectorAll("[data-page-remaining]").forEach((el) => el.removeAttribute("data-page-remaining"));
+    document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+      el.removeAttribute("data-page-remaining");
+      el.removeAttribute("data-page-remaining-label");
+    });
     completion.remaining.forEach((activity) => {
-      document.querySelector(`[data-gretel-activity="${activity.id}"]`)?.setAttribute("data-page-remaining", "true");
+      const node = document.querySelector(`[data-gretel-activity="${activity.id}"]`);
+      if (node) {
+        node.setAttribute("data-page-remaining", "true");
+        node.setAttribute("data-page-remaining-label", activity.inlinePrompt);
+      }
     });
     const first = completion.remaining[0];
     const target = first ? document.querySelector<HTMLElement>(`[data-gretel-activity="${first.id}"]`) : null;
@@ -152,7 +180,7 @@ export function NativeLessonViewer({
       // detach a page while a pencil mark is drawing/holding or the eraser works.
       if (markInProgress(containerRef.current)) return;
 
-      if (direction === "next" && !completion.complete) {
+      if (direction === "next" && !canTurnForward) {
         showRemaining();
         return;
       }
@@ -211,17 +239,18 @@ export function NativeLessonViewer({
         }, LESSON_PAGE_TURN_MS);
       }, LESSON_PAGE_LIFT_MS);
     },
-    [turning, pages, index, completion.complete, showRemaining, onPageChange],
+    [turning, pages, index, canTurnForward, showRemaining, onPageChange],
   );
 
   const forward = useCallback(() => {
-    if (!completion.complete) {
+    if (!canTurnForward) {
       showRemaining();
       return;
     }
-    if (isLast) onFinish?.();
-    else executeTurn(index + 1, "next");
-  }, [completion.complete, isLast, onFinish, executeTurn, index, showRemaining]);
+    if (isLast) {
+      if (!markInProgress(containerRef.current)) onFinish?.();
+    } else executeTurn(index + 1, "next");
+  }, [canTurnForward, isLast, onFinish, executeTurn, index, showRemaining]);
 
   const turnPrev = useCallback(() => {
     executeTurn(index - 1, "prev");
@@ -415,7 +444,7 @@ export function NativeLessonViewer({
 
     if (!dragStartRef.current.isDragging) {
       if (Math.abs(deltaX) < 6) return; // threshold for drag vs tap
-      if (direction === "next" && !completion.complete) {
+      if (direction === "next" && !canTurnForward) {
         showRemaining();
         dragStartRef.current.active = false;
         suppressCornerClickRef.current = true;
@@ -570,6 +599,7 @@ export function NativeLessonViewer({
       aria-label="Página de aprendizaje"
       data-native-page={page.pageNumber}
       data-page-complete={completion.complete ? "true" : "false"}
+      data-demo-unlocked={demoUnlocked ? "true" : undefined}
       data-turn-direction={turnDirection || undefined}
       data-turn-phase={turnPhase}
       data-page-turn-ms={LESSON_PAGE_TURN_MS}
@@ -616,11 +646,11 @@ export function NativeLessonViewer({
               data-testid="corner-next"
               aria-label="Avanzar de página (doblar esquina)"
               title={
-                completion.complete
+                canTurnForward
                   ? "Doblar esquina para avanzar"
                   : "Termina la actividad de esta página para seguir"
               }
-              data-locked={completion.complete ? undefined : "true"}
+              data-locked={canTurnForward ? undefined : "true"}
               onClick={() => handleCornerClick("next")}
               onPointerDown={(e) => handlePointerDown("next", e)}
               onPointerMove={(e) => handlePointerMove("next", e)}
@@ -701,12 +731,12 @@ export function NativeLessonViewer({
             type="button"
             onClick={forward}
             disabled={turning || isBookEnd}
-            aria-disabled={completion.complete ? undefined : true}
+            aria-disabled={canTurnForward ? undefined : true}
             aria-describedby={hint ? "native-lesson-next-hint" : undefined}
-            data-locked={completion.complete ? undefined : "true"}
+            data-locked={canTurnForward ? undefined : "true"}
             data-testid="button-next"
             title={
-              completion.complete
+              canTurnForward
                 ? undefined
                 : "Termina la actividad de esta página para seguir"
             }

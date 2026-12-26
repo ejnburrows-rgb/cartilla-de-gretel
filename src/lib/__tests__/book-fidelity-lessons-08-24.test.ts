@@ -61,6 +61,13 @@ const page = (n: number): Page => {
   return p;
 };
 
+// Keep the unedited book transcript as evidence. The owner approved this
+// single printed-text correction on 2026-12-26.
+const approvedSentences = (lesson: FixtureLesson) =>
+  lesson.pages.letter === 81
+    ? lesson.sentences.map(line => line.replace("Casanova es cubano. El vive en el", "Casanova es cubano. Él vive en el"))
+    : lesson.sentences;
+
 const LESSON_NUMBERS = Array.from({ length: 17 }, (_, i) => i + 8);
 
 describe("book fidelity — Lessons 8–24", () => {
@@ -143,7 +150,7 @@ describe("book fidelity — Lessons 8–24", () => {
         );
         expect(r.find((x) => x.regionType === "vocab-grid")?.text).toBe(l.vocab.join(" · "));
         expect(r.find((x) => x.regionType === "sentence-line")?.text).toBe(l.sightWords.join("  "));
-        expect(r.find((x) => x.regionType === "reading-sentences")?.sentences).toEqual(l.sentences);
+        expect(r.find((x) => x.regionType === "reading-sentences")?.sentences).toEqual(approvedSentences(l));
       });
 
       it(`p${l.pages.complete}: Completa page matches the book and every item has one correct answer`, () => {
@@ -220,7 +227,7 @@ describe("book fidelity — Lessons 8–24", () => {
       expect(c!.pages, `L${n} page range`).toBe(`${l.pages.write}-${l.pages.complete}`);
       expect(c!.syllables).toEqual(l.circle.map((x) => x.syllable));
       for (const x of l.circle) expect(c!.examples[x.syllable]).toEqual([...new Set(x.rows.flat())]);
-      const bookText = l.sentences.filter(Boolean).join(" ").replace(/\s+/g, " ");
+      const bookText = approvedSentences(l).filter(Boolean).join(" ").replace(/\s+/g, " ");
       for (const s of c!.sentences) expect(bookText, `L${n}: "${s}"`).toContain(s);
     }
   });

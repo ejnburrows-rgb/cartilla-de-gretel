@@ -9,7 +9,7 @@
 // the other interactive exercises (recordEvent + gretelEvent); student
 // workbook only.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { playNote, playCorrectChord } from "@/lib/piano-audio";
+import { playLetterPhonemeOnce } from "@/lib/letter-phoneme-audio";
 import { useActivityEvents, useActivityState } from "@/lib/activity-events";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useCursorMode } from "@/lib/cursor-mode";
@@ -21,8 +21,7 @@ import {
   isCheckpointDone,
   type Point,
 } from "./letter-stroke-templates";
-import { useLetterTapTrace, useTraceInputMode } from "./useLetterTraceInput";
-import { PencilShape } from "./WorkbookPencilMark";
+import { useLetterTapTrace } from "./useLetterTraceInput";
 
 const VIEW_W = 100;
 const VIEW_H = 120;
@@ -76,11 +75,8 @@ export function WorkbookLetterTrace({
   const holdTimerRef = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(holdTimerRef.current), []);
 
-  // Default gesture determined by primary pointer (mouse -> tap/checkpoint, touch -> drag/freehand)
-  const defaultMode = useTraceInputMode();
-  // State allows learner override via manual mode toggle
-  const [overrideMode, setOverrideMode] = useActivityState<"drag" | "tap" | null>("userModeOverride", null);
-  const inputMode = overrideMode ?? defaultMode;
+  // Owner decision (Dec 23, 2026): remove "Puntos" tap mode; freehand "libre" drag everywhere.
+  const inputMode = "drag" as const;
 
   /**
    * Single grading + reporting path, shared by BOTH modes so the completion
@@ -125,22 +121,21 @@ export function WorkbookLetterTrace({
         holdTimerRef.current = window.setTimeout(() => {
           setHolding(false);
           setStatus("done");
-          playCorrectChord();
+          playLetterPhonemeOnce(modelText);
           report(fumbles);
         }, PENCIL_CONTRACT.holdMs);
         return;
       }
       setStatus("done");
-      playCorrectChord();
+      playLetterPhonemeOnce(modelText);
       report(fumbles);
     },
-    [contract, reducedMotion, report],
+    [contract, reducedMotion, modelText, report],
   );
 
   const tap = useLetterTapTrace({
     strokes,
     onComplete: onTapComplete,
-    onCorrectTap: (idx) => playNote(261.63 + idx * 15, 0.08),
     onWrongTap: () => gretelEvent("answer:wrong"),
   });
 
@@ -176,14 +171,14 @@ export function WorkbookLetterTrace({
       holdTimerRef.current = window.setTimeout(() => {
         setHolding(false);
         setStatus("done");
-        playCorrectChord();
+        playLetterPhonemeOnce(modelText);
         // Real score: clean trace = 1.0; each off-path excursion costs 0.25, min 0.
         report(slipsRef.current);
       }, PENCIL_CONTRACT.holdMs);
       return;
     }
     setStatus("done");
-    playCorrectChord();
+    playLetterPhonemeOnce(modelText);
     // Real score: clean trace = 1.0; each off-path excursion costs 0.25, min 0.
     report(slipsRef.current);
   }
@@ -200,7 +195,6 @@ export function WorkbookLetterTrace({
       setCurrent((prev) => (prev.length === 0 ? [nextCheckpoint] : prev));
       setPointIdx((i) => (i === 0 ? 1 : i));
       setStatus("tracing");
-      playNote(261.63 + pointIdx * 15, 0.08);
     }
   }
 
@@ -236,7 +230,6 @@ export function WorkbookLetterTrace({
     if (cp && Math.hypot(p.x - cp.x, p.y - cp.y) <= CHECKPOINT_TOL) {
       const nextCurrent = [...current, cp];
       setCurrent(nextCurrent);
-      playNote(261.63 + pointIdx * 15, 0.08);
       const nextIdx = pointIdx + 1;
       if (nextIdx < stroke.length) {
         setPointIdx(nextIdx);
@@ -288,8 +281,8 @@ export function WorkbookLetterTrace({
     tap.reset();
   }
 
-  // ── Tap mode (mouse-primary): same letter, same template, tapped in order ──
-  const isTap = inputMode === "tap";
+  // Owner decision (Dec 23, 2026): "Puntos" tap mode removed; freehand drag only.
+  const isTap = false;
   const shownCompleted = finishedWork ? strokes : isTap ? tap.completedStrokes : completed;
   const shownCurrent = finishedWork ? [] : isTap ? tap.currentStrokePoints : current;
   const shownStatus: Status = finishedWork
@@ -471,25 +464,9 @@ export function WorkbookLetterTrace({
           />
         )}
 
-        {/* Approved classic wooden pencil tip following learner's touch/drag path */}
-        {livePoint && shownStatus !== "done" && (
-          <g
-            transform={`translate(${livePoint.x}, ${livePoint.y}) rotate(55) scale(0.38)`}
-            style={{ pointerEvents: "none" }}
-          >
-            <PencilShape uid="letter-trace-live-pencil" />
-          </g>
-        )}
-
-        {/* In tap mode, approved wooden pencil rests gracefully near the active checkpoint */}
-        {isTap && activePoint && shownStatus !== "done" && (
-          <g
-            transform={`translate(${activePoint.x + 3.5}, ${activePoint.y - 2.5}) rotate(55) scale(0.32)`}
-            style={{ pointerEvents: "none", opacity: 0.9 }}
-          >
-            <PencilShape uid="letter-trace-tap-pencil" />
-          </g>
-        )}
+        {/* Pencil ownership stays with the one unclipped ContractPencilCursor
+            host. Nested SVG pencils are clipped, miniature, and duplicate that
+            actor. Accessibility/normal mode deliberately keeps a standard pointer. */}
       </svg>
 
       <div className="fp-trace__footer">
@@ -511,19 +488,6 @@ export function WorkbookLetterTrace({
           <span className="fp-trace__hint fp-trace__hint--ok">¡Muy bien!</span>
         )}
         <div className="fp-trace__actions">
-          <button
-            type="button"
-            className="fp-trace__mode-toggle"
-            onClick={() => {
-              const nextMode = inputMode === "tap" ? "drag" : "tap";
-              setOverrideMode(nextMode);
-              reset();
-            }}
-            aria-label={`Cambiar a modo ${inputMode === "tap" ? "trazo libre" : "puntos"}`}
-            title={`Modo actual: ${inputMode === "tap" ? "Puntos" : "Trazo libre"}. Toca para cambiar.`}
-          >
-            {inputMode === "tap" ? "✍️ Libres" : "🔴 Puntos"}
-          </button>
           {shownStatus !== "idle" && (
             <button
               type="button"

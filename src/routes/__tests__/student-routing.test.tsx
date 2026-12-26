@@ -238,6 +238,18 @@ describe("Student-Teacher Routing Isolation", () => {
     expect(getSessionMock).not.toHaveBeenCalled();
   });
 
+  it("allows /cartilla/unirse in open mode when a real student session exists so shared browsers can sign out", async () => {
+    vi.stubEnv("VITE_CRM_REVIEW", "true");
+    getStudentSessionMock.mockReturnValue({
+      studentId: "s1",
+      studentName: "Ana Ruiz",
+      studentCode: "ANARU",
+      classId: "c1",
+      className: "Clase",
+    });
+    expect(() => UnirseRoute.options.beforeLoad!({} as never)).not.toThrow();
+  });
+
   it("opens both print views without authenticating and keeps lesson validation", async () => {
     vi.stubEnv("VITE_CRM_REVIEW", "true");
     const { Route: PrintLesson } = await import("../cartilla/imprimir.$n");

@@ -25,7 +25,7 @@ function pageRange(pages: string): { start: number; end: number } {
 
 function tabLabel(entry: CatalogEntry): string {
   if (entry.kind === "vowel") return entry.vowel.toUpperCase();
-  if (entry.kind === "consonant") return entry.letter.toUpperCase();
+  if (entry.kind === "consonant") return entry.letter === "rr" ? "rr" : entry.letter.toUpperCase();
   return "I";
 }
 

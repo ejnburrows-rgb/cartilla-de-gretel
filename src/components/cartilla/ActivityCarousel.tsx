@@ -10,7 +10,6 @@ import {
   Search,
   Sparkles,
   Volume2,
-  Gamepad2,
 } from "lucide-react";
 import { SyllableTap } from "@/components/cartilla/Ejercicios";
 import { DragMatchPairs } from "@/components/cartilla/DragMatchPairs";
@@ -20,7 +19,6 @@ import { PianoPronunciation } from "@/components/cartilla/PianoPronunciation";
 import { getPianoWords } from "@/lib/piano-words";
 import { SoundSearch } from "@/components/cartilla/SoundSearch";
 import { GretelMirror } from "@/components/cartilla/GretelMirror";
-import { MemoryMatch, RapidFire, SyllableTrain, WordPuzzle } from "@/components/cartilla/InteractiveMiniGames";
 import { canBuildSoundSearch, type AuthenticActivityWord } from "@/lib/activity-mechanics";
 import { DEFAULT_ACTIVITIES, getCanonicalArtPool, type ActivityId } from "@/lib/lesson-catalog";
 import { playUiTick } from "@/lib/piano-audio";
@@ -38,8 +36,6 @@ interface ActivityCarouselProps {
   activities?: ActivityId[];
 }
 
-type MiniGameId = "train" | "puzzle" | "memory" | "rapid";
-type TabType = ActivityId | "juegos";
 
 export function ActivityCarousel({
   lessonNumber,
@@ -51,10 +47,8 @@ export function ActivityCarousel({
   onCompleteAll,
   activities = DEFAULT_ACTIVITIES,
 }: ActivityCarouselProps) {
-  const [activeTab, setActiveTab] = useState<TabType>(activities[0] ?? "silabas");
-  const [completedTabs, setCompletedTabs] = useState<Set<TabType>>(new Set());
-  const [activeMiniGame, setActiveMiniGame] = useState<MiniGameId>("train");
-  const [completedMiniGames, setCompletedMiniGames] = useState<Set<MiniGameId>>(new Set());
+  const [activeTab, setActiveTab] = useState<ActivityId>(activities[0] ?? "silabas");
+  const [completedTabs, setCompletedTabs] = useState<Set<ActivityId>>(new Set());
   const reducedMotion = useReducedMotion();
 
   const pairs = useMemo(
@@ -82,8 +76,6 @@ export function ActivityCarousel({
   useEffect(() => {
     setCompletedTabs(new Set());
     setActiveTab(firstActivity);
-    setActiveMiniGame("train");
-    setCompletedMiniGames(new Set());
   }, [lessonNumber, firstActivity]);
 
   const tabMeta: Record<ActivityId, { label: string; icon: ReactElement; disabled?: boolean }> = {
@@ -107,32 +99,15 @@ export function ActivityCarousel({
       disabled: !mirrorReady,
     },
   };
-  const tabs: Array<{ id: TabType; label: string; icon: ReactElement; disabled?: boolean }> = [
+  const tabs: Array<{ id: ActivityId; label: string; icon: ReactElement; disabled?: boolean }> = [
     ...activities.map((id) => ({ id, ...tabMeta[id] })).filter((tab) => !tab.disabled),
-    { id: "juegos", label: "Juegos", icon: <Gamepad2 className="w-4 h-4" /> },
   ];
 
-  const handleCompleteTab = (tabId: TabType) => {
+  const handleCompleteTab = (tabId: ActivityId) => {
     if (completedTabs.has(tabId)) return;
     const next = new Set(completedTabs).add(tabId);
     setCompletedTabs(next);
     if (tabs.length > 0 && tabs.every((tab) => next.has(tab.id))) onCompleteAll?.();
-  };
-
-  const handleMiniGameComplete = (gameId: MiniGameId) => {
-    const next = new Set(completedMiniGames).add(gameId);
-    setCompletedMiniGames(next);
-    if (next.size === 4) handleCompleteTab("juegos");
-  };
-
-  const renderMiniGame = () => {
-    const props = { lessonNumber, onComplete: () => handleMiniGameComplete(activeMiniGame) };
-    switch (activeMiniGame) {
-      case "train": return <SyllableTrain {...props} />;
-      case "puzzle": return <WordPuzzle {...props} />;
-      case "memory": return <MemoryMatch {...props} />;
-      case "rapid": return <RapidFire {...props} />;
-    }
   };
 
   const renderContent = () => {
@@ -221,27 +196,6 @@ export function ActivityCarousel({
             />
           </div>
         );
-      case "juegos":
-        return (
-          <div className="space-y-4 py-2">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Elige un minijuego">
-              {([
-                ["train", "Tren de sílabas"],
-                ["puzzle", "Rompecabezas"],
-                ["memory", "Memoria"],
-                ["rapid", "Rápido y atento"],
-              ] as const).map(([gameId, label]) => (
-                <button key={gameId} type="button" aria-pressed={activeMiniGame === gameId}
-                  onClick={() => setActiveMiniGame(gameId)}
-                  className="min-h-11 rounded-xl border px-3 py-2 text-sm font-bold"
-                  style={{ borderColor: activeMiniGame === gameId ? color : "#d6d3d1", color: activeMiniGame === gameId ? color : "#44403c" }}>
-                  {label}{completedMiniGames.has(gameId) ? " ✓" : ""}
-                </button>
-              ))}
-            </div>
-            {renderMiniGame()}
-          </div>
-        );
       default:
         return null;
     }
@@ -263,7 +217,7 @@ export function ActivityCarousel({
             <Sparkles className="h-5 w-5 text-white" />
           </span>
           <div>
-            <h3 className="font-display text-lg font-black leading-tight text-stone-900">¡A jugar!</h3>
+            <h3 className="font-display text-lg font-black leading-tight text-stone-900">Actividades</h3>
             <p className="text-xs font-bold text-stone-500">
               {doneCount} de {tabs.length} completados
             </p>
