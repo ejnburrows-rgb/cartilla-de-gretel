@@ -69,7 +69,7 @@ Supabase/live-auth expansion remains deferred from the current product-completio
 
 These are product decisions, not current assignment or completion claims. Newer explicit owner chat decisions prevail.
 - Product: Spanish K–2 reading book and classroom app; retain both Workbook and teacher experience.
-- Games: retain Cow, Rima, Palabras por minuto, Chano and Mariposas. Accepted Chano direction does not prove the delivered gameplay. Preserve existing work; reconcile overlapping candidates before any integration.
+- Games: retain exactly Cow, Payaso Chano, Mariposas (Butterfly Garden), Palabras por minuto (Speed Reader), and Piano Hablador. Rima and old standalone games are retired from the approved lineup. Accepted Chano direction does not prove the delivered gameplay. Preserve existing work; reconcile overlapping candidates before any integration.
 - Voice: recover existing authentic recordings rather than defaulting to owner rerecording or generated speech. Lesson narration remains silent when a verified phrase is missing.
 - Artwork: present each proposed picture beside its authentic original for owner acceptance before page integration. The seven Flip Chart fixes accepted October 20 remain approved decisions, not a current wiring claim.
 - Wording: singular `ojo` with `ojo.png` in both approved positions; the conflicting `ojos` proposal requires an explicit owner reversal.

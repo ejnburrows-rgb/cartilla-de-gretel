@@ -45,34 +45,14 @@ Mount `InteractiveFlipchartOverlay.tsx` directly inside `FlipChartSheetView.tsx`
 
 Provide a dedicated `Cancionero / Piano` lesson tab on every lesson with a songbook page, and support `/cartilla/practica?modo=piano` using the Steinway samples from #1174 and #1180.
 
-### All 7 Practice Modes
+### Approved games
 
-Enable all seven modes on `/cartilla/practica`:
-
-`silabas`, `palabras`, `armar`, `trazar`, `piano`, `sonido`, `espejo`.
-
-### Curriculum Phonics & Flagship Games
-
-Preserve the live `mariposas-p` game and its original assets. The target flagship game set includes `cow-game-m` and `payaso-chano-ss`, with reduced-motion behavior. Verify:
-
-- `silabas-o`
-- `silabas-m`
-- `silabas-p`
-- `vocal-a`
-- `fonetica-p`
-- `rima-p`
-- `palabras-minuto-p`
-- `dibujos-o`
-- `completar-palabras`
-
-### 4 Activated Generic MiniGames
-
-Mount `SyllableTrain`, `WordPuzzle`, `MemoryMatch`, and `RapidFire` from `src/components/cartilla/InteractiveMiniGames.tsx` inside `/cartilla/practica` and end-of-lesson review tabs.
+The current owner-approved keeper lineup is Cow, Payaso Chano, Butterfly Garden/Mariposas, Speed Reader (Palabras por minuto), and Piano Hablador. Other game entries and older generic mini-game activation instructions are superseded. Printed Workbook activities remain required; no unauthorized additional standalone game entries.
 
 ## Protected Requirements
 
 - Spanish reading exercises use real human recordings from `public/audio/gretel/` or Steinway piano samples from `public/audio/piano/`. Keep `allowTts: false`; do not use `window.speechSynthesis` or AI text-to-speech.
 - Printed Workbook pages 86–87 remain `SOURCE_BLOCKED` because they are absent from the supplied authoritative scan, and remain excluded from student navigation until authentic source scans are supplied and verified. Do not assign inferred lesson content, wording or artwork to those missing pages; use the verified printed-page map. Lesson 24 uses supplied pages 88–90.
-- Keep `git.deploymentEnabled: false` in `vercel.json`. This standard does not authorize a production deployment.
-- Gretel Tutor #1073 is complete and outside this scope. Do not modify or assign Tutor files.
+- Git deployment is ON (`git.deploymentEnabled: true`); no main merge or deployment without the explicit Cartilla release authorization in AGENTS.md.
+- Gretel Tutor #1073 is a separate draft stack; do not claim it complete without verified evidence. Do not modify or assign Tutor files.
 - `/cartilla/juego/mariposas-p` is live and verified with all 33 original assets. Do not overwrite or re-import its assets.
