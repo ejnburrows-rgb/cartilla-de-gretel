@@ -405,6 +405,12 @@ export function Leccion() {
           </div>
         </div>
 
+        {assignment && (
+          <p role="status" className="mb-4 w-full max-w-3xl rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-950">
+            <strong>{t.tareaAsignada[lang]}</strong> {assignment.title}
+          </p>
+        )}
+
         <nav className="mb-4 flex w-full max-w-3xl gap-2 flex-wrap" aria-label="Vista de la lección">
           <button
             type="button"
