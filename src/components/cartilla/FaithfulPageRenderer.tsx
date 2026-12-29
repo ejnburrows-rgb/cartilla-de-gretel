@@ -407,7 +407,6 @@ function RegionView({
     case "vowel-line-match":
       return interactive ? (
         <PencilVowelLineMatch
-          wideWorkbook={pageNumber === 8}
           region={region}
           lessonId={lessonId}
           instruction={precedingInstruction}

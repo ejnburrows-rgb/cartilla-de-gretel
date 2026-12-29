@@ -135,23 +135,18 @@
     inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.8);
 }
 
-.fc-replica__panel--band {
-  border-radius: calc(18 * var(--u));
-  background: linear-gradient(180deg, #f9dbe2, #f4c9d4);
-  box-shadow:
-    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(150, 30, 60, 0.12),
-    inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.6);
-}
-
-.fc-replica__panel--band[data-tone="1"] {
-  background: linear-gradient(180deg, #f3bfcd, #eaa9bb);
-}
-
+/* Each lesson's printed colours, from flipchart-band-colors.json. */
+.fc-replica__panel--band,
 .fc-replica__panel--chip {
-  border-radius: calc(22 * var(--u));
-  background: linear-gradient(180deg, #f8cfd9, #f1b6c6);
+  border-radius: calc(18 * var(--u));
+  background: linear-gradient(
+    180deg,
+    var(--band-edge, var(--panel)),
+    var(--band-mid, var(--panel)) 50%,
+    var(--band-edge, var(--panel))
+  );
   box-shadow:
-    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(150, 30, 60, 0.16),
+    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(50, 60, 80, 0.12),
     inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.6);
 }
 
@@ -408,4 +403,11 @@
   .fc-replica__sheet {
     box-shadow: none;
   }
+}
+
+/* Band syllables sit directly on their printed band; a tile would hide its colour. */
+.fc-replica .fc-replica__text--syllable .fc-replica__ink {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
 }
