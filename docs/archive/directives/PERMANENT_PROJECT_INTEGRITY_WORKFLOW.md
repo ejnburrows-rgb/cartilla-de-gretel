@@ -1,3 +1,5 @@
+> HISTORICAL — superseded as an operating directive by root AGENTS.md (2026-12-25). Retained for rollback and evidence; not current authorization.
+
 # Permanent Project Integrity Workflow
 
 > **Execution policy:** [AGENTS.md](AGENTS.md). **Current assignments/status:** [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877). Historical directives below are context, not independent controller instructions.

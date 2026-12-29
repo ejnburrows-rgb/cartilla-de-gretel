@@ -1,5 +1,7 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+> Historical snapshot from 2026-11-21, not current branch or live deployment evidence. As verified 2026-12-25, main is `cc792b81` and Vercel Git deployment is ON. For current work and proof, use #877 and verified runtime; no main merge or deployment without explicit owner release authorization.
+
 **Repository:** `https://github.com/ejnburrows-rgb/cartilla-de-gretel`  
 **Authoritative Execution Issue:** [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877)  
 **Official Pencil Cursor Spec:** [PENCIL-CURSOR-SPEC.md](../PENCIL-CURSOR-SPEC.md) (Approved 2026-11-18, locked 2026-11-21)  
