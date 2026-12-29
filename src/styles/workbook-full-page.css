@@ -32,7 +32,7 @@
 .native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row { display: grid; grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); }
 .native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells { display: grid; grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); }
 .native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row .fp-ix-cell,
-.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells .fp-ix-cell { place-self: center; border: 0; width: min(100%, 106cqh); height: auto; max-height: 100%; aspect-ratio: 1.06; padding: 4px; }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells .fp-ix-cell { place-self: center; border: 0; background: transparent; width: min(100%, 106cqh); height: auto; max-height: 100%; aspect-ratio: 1.06; padding: 4px; }
 .native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row { background: linear-gradient(90deg, var(--wb-line) 1.5px, transparent 1.5px) 0 0 / 25% 100%; }
 .native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells { background: linear-gradient(90deg, var(--wb-line) 1.5px, transparent 1.5px) 0 0 / 33.333% 100%; }
 
