@@ -1,0 +1,157 @@
+{
+  "_comment": "Printed band colours measured on the scans in public/cartilla/art/hd/flipchart (median paper colour across each band, ink excluded). syllables: [top row, bottom row]. words: [edge, middle] of the glossy word band.",
+  "pages": {
+    "10": {
+      "syllables": [
+        "#f9d5ee",
+        "#f8a1d0"
+      ],
+      "words": [
+        "#f299cc",
+        "#fbeff9"
+      ]
+    },
+    "13": {
+      "syllables": [
+        "#fbf8fb",
+        "#f6d8f0"
+      ],
+      "words": [
+        "#f2c6e5",
+        "#f9ebf8"
+      ]
+    },
+    "16": {
+      "syllables": [
+        "#ffffff",
+        "#f8f0f8"
+      ],
+      "words": [
+        "#eed2ef",
+        "#ffffff"
+      ]
+    },
+    "19": {
+      "syllables": [
+        "#ede6f7",
+        "#b391c2"
+      ],
+      "words": [
+        "#c0a1ce",
+        "#e9ddf3"
+      ]
+    },
+    "22": {
+      "syllables": [
+        "#efe3f7",
+        "#ba8bca"
+      ],
+      "words": [
+        "#b699d4",
+        "#e8dcf7"
+      ]
+    },
+    "25": {
+      "syllables": [
+        "#d4d4f1",
+        "#ada7d9"
+      ],
+      "words": [
+        "#bab5de",
+        "#d7d6f1"
+      ]
+    },
+    "28": {
+      "syllables": [
+        "#f6f5fa",
+        "#cfbeeb"
+      ],
+      "words": [
+        "#c8c2ec",
+        "#faf9fd"
+      ]
+    },
+    "31": {
+      "syllables": [
+        "#eff7fb",
+        "#b3d1f0"
+      ],
+      "words": [
+        "#bed3ef",
+        "#e7f1f9"
+      ]
+    },
+    "34": {
+      "syllables": [
+        "#eef7fb",
+        "#91c9f2"
+      ],
+      "words": [
+        "#a2d6f7",
+        "#fefeff"
+      ]
+    },
+    "37": {
+      "syllables": [
+        "#d2e6f3",
+        "#81c4dc"
+      ],
+      "words": [
+        "#5ba2c4",
+        "#acd5e5"
+      ]
+    },
+    "40": {
+      "syllables": [
+        "#fbfdfe",
+        "#d2f0f5"
+      ],
+      "words": [
+        "#cbeff6",
+        "#effbfc"
+      ]
+    },
+    "43": {
+      "syllables": [
+        "#e4f1f5",
+        "#9bcdcf"
+      ]
+    },
+    "46": {
+      "syllables": [
+        "#ffffff",
+        "#d3efee"
+      ]
+    },
+    "49": {
+      "syllables": [
+        "#eef8f2",
+        "#cee8b8"
+      ]
+    },
+    "52": {
+      "syllables": [
+        "#fefefd",
+        "#d3edb3"
+      ]
+    },
+    "55": {
+      "syllables": [
+        "#ffffff",
+        "#f0f9e5"
+      ]
+    },
+    "58": {
+      "syllables": [
+        "#ffffff",
+        "#fafcbd"
+      ]
+    },
+    "61": {
+      "syllables": [
+        "#fafcf2",
+        "#f9da61"
+      ]
+    }
+  }
+}

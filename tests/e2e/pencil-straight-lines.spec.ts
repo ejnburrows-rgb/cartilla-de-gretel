@@ -1,11 +1,12 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * Pages 11, 14 and 17: a line drawn straight across or straight down used to
+ * Pages 8, 11, 14 and 17: a line drawn straight across or straight down used to
  * vanish on release, leaving one dot, while the answer still saved. This reads
  * the real pixels where each finished line should be.
  */
 const STRAIGHT = [
+  { printed: 8, lesson: 3, words: ["alas", "aguja"] },
   { printed: 11, lesson: 4, words: ["elefante", "erizo", "estrella"] },
   { printed: 14, lesson: 5, words: ["igual", "indio"] },
   { printed: 17, lesson: 6, words: ["uno", "uvas", "unicornio"] },

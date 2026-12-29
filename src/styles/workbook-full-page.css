@@ -1,0 +1,115 @@
+/*
+ * Workbook "Página Completa": the printed page's own arrangement in colour
+ * (owner choice, Dec 29, 2026). It only restyles the existing activities; their
+ * drawing, checking and saving are untouched. Digital Focus dims other parts.
+ */
+.native-lesson-viewer[data-page-view] {
+  --wb-green: #2f8f57;
+  --wb-line: #9cc5a9;
+  --wb-tint: #e4f3e7;
+  --wb-ink: #17483c;
+}
+
+/* Picture tables: one shared grid, as printed. */
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid,
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick { gap: 0; border: 1.5px solid var(--wb-line); background: #fff; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-row,
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells { gap: 0; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__row { gap: 0; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-row + .fp-ix-row,
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__row + .fp-ix-pick__row { border-top: 1.5px solid var(--wb-line); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-cell,
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells .fp-ix-cell { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-cell + .fp-ix-cell,
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells .fp-ix-cell { border-left: 1.5px solid var(--wb-line); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__letter {
+  align-self: stretch; display: grid; place-items: center; width: 100%; height: 100%;
+  border: 0; border-radius: 0; box-shadow: none; background: var(--wb-tint); color: var(--wb-green);
+}
+
+/* The printed cells share the width; each picture tile stays near square so
+ * its pencil circle stays round (owner, 2026-10-14). */
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row { display: grid; grid-template: minmax(0, 1fr) / repeat(4, minmax(0, 1fr)); }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells { display: grid; grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row .fp-ix-cell,
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells .fp-ix-cell { place-self: center; border: 0; background: transparent !important; width: min(100%, 106cqh); height: auto; max-height: 100%; aspect-ratio: 1.06; padding: 4px; }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row { background: linear-gradient(90deg, var(--wb-line) 1.5px, transparent 1.5px) 0 0 / 25% 100%; }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-pick__cells { background: linear-gradient(90deg, var(--wb-line) 1.5px, transparent 1.5px) 0 0 / 33.333% 100%; }
+
+/* Page 3: the vowels run down the middle with pictures on both sides. */
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__stage { border: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid { display: grid; grid-template: repeat(10, minmax(0, 1fr)) / 1fr 18% 1fr; gap: 0; padding: 0; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__column--left {
+  grid-area: 1 / 2 / -1 / 3; align-items: stretch; gap: 0;
+  border: 1.5px solid var(--wb-line); background: var(--wb-tint);
+}
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__left-card { flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__left-text { color: var(--wb-green); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__column--right { display: contents; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target { place-self: center; width: min(76%, 120px); height: 92%; min-height: 0; aspect-ratio: auto; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target:nth-of-type(1) { grid-area: 1 / 3 / 4 / 4; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target:nth-of-type(2) { grid-area: 4 / 3 / 8 / 4; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target:nth-of-type(3) { grid-area: 2 / 1 / 5 / 2; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target:nth-of-type(4) { grid-area: 8 / 3 / 11 / 4; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target:nth-of-type(5) { grid-area: 7 / 1 / 10 / 2; }
+
+/* Picture wheels: framed pictures around an unframed letter. */
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__target { border: 1.5px solid var(--wb-line); border-radius: 0; box-shadow: none; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__multi-grid .am-direct-pencil__target { border-color: transparent; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__center { border: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .am-direct-pencil__center-text { color: var(--wb-green); font-size: clamp(2rem, 11cqw, 4.4rem); }
+
+/* Syllable and its words: branches instead of boxes. */
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable { border: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable > h2 { border: 0; box-shadow: none; background: transparent; color: var(--wb-green); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__words { border-left: 1.5px solid var(--wb-line); padding-left: 8px; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__word { border-color: transparent !important; box-shadow: none; background: transparent !important; color: var(--wb-ink); }
+
+/* Reading page: plain words under green strips. */
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-title { border: 0; background: radial-gradient(circle at 40% 35%, #f4fbf1, #a9d8ae); color: var(--wb-ink); box-shadow: 0 2px 6px #2f8f5740; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-syllables { border: 0; border-radius: 999px; background: #c9e9cd; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .gretel-activity:has(.fp-native-syllables) + .gretel-activity .fp-native-syllables { background: #97cfa4; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-syllables > span { border: 0; box-shadow: none; background: transparent; color: var(--wb-ink); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-vocab > span { border: 0; box-shadow: none; background: transparent; color: var(--wb-ink); }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-sight-word { border: 1.5px solid var(--wb-line); border-radius: 2px; background: #d3eed8; color: var(--wb-ink); box-shadow: none; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-region--reading-sentences { border: 0; background: transparent; color: var(--wb-ink); box-shadow: none; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-region--reading-sentences p { border-bottom: 0; color: var(--wb-ink); }
+
+/* Lesson 16 keeps its paper colour but follows the same printed arrangement. */
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-vocab > span,
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-native-syllables > span { border-color: transparent !important; box-shadow: none; background: transparent; }
+
+/* Complete the word: printed word box over its blank, three across. */
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-fill--book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 2px; }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-fill--book-grid .fp-ix-fill__item { padding: 6px 1px; }
+.native-lesson-viewer[data-page-view][data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-fill--book-grid .fp-ix-fill__choices { gap: 4px; flex-wrap: nowrap; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-fill__item { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .fp-ix-fill__wordbox { border: 1.5px solid var(--wb-line); border-radius: 8px; background: var(--wb-tint); color: var(--wb-ink); }
+
+/* Digital Focus. */
+[data-page-view="focus"] [data-focus-step] { transition: opacity 160ms ease; }
+[data-page-view="focus"] [data-focus-step="other"] { opacity: 0.38; }
+[data-page-view="focus"] [data-focus-step="current"] { outline: 3px solid #e5a81f; outline-offset: -1px; background-color: #fdf0c8 !important; }
+[data-page-view="focus"] [data-focus-step="current"] .fp-ix-cell { background: transparent !important; }
+.workbook-focus { display: inline-flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: #fffdf9; box-shadow: 0 4px 12px -4px #0004; }
+.workbook-focus button { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border: 0; border-radius: 999px; background: transparent; color: #17483c; font: 700 13px/1.1 "Andika", system-ui, sans-serif; cursor: pointer; }
+.workbook-focus__toggle { padding: 0 12px; }
+.workbook-focus__toggle[aria-pressed="true"] { background: #17483c; color: #fff; }
+.workbook-focus__step:disabled { opacity: 0.35; }
+.workbook-focus__count { min-width: 30px; text-align: center; font: 700 13px/1 "Andika", system-ui, sans-serif; color: #17483c; }
+.lc-lesson-shell--fit .native-lesson-viewer__footer:has(.workbook-focus) { flex-flow: row wrap; justify-content: flex-end; align-items: center; }
+.lc-lesson-shell--fit .native-lesson-viewer__footer:has(.workbook-focus) .native-lesson-viewer__hint { flex-basis: 100%; }
+@media (orientation: landscape) {
+  .lc-lesson-shell--fit .native-lesson-viewer__footer:has(.workbook-focus) { flex-direction: column; flex-wrap: nowrap; align-items: center; }
+  /* No wider than the page arrows, so it never covers the page-turn corner. */
+  .workbook-focus { flex-direction: column; width: 52px; padding: 0; border-radius: 26px; }
+  .workbook-focus .workbook-focus__toggle { width: 52px; min-height: 52px; padding: 0; font-size: 11.5px; }
+}
+/* On a narrow phone the step buttons need the row the demo button sits on. */
+@media (max-width: 480px) {
+  body:has(.native-lesson-viewer[data-page-view="focus"]) [aria-label="Abrir Panel de Control de Demostración"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-page-view="focus"] [data-focus-step] { transition: none; }
+}
+@media print { .workbook-focus { display: none; } }

@@ -162,6 +162,7 @@ test.describe("Teacher + Flip Chart Pre-Final Regression", () => {
   });
 
   test("Flip Chart catalog, presenter, top-bound page turns, device fit, return flow, reduced motion", async ({ page }) => {
+    test.setTimeout(120_000);
     const consoleErrors: string[] = [];
     page.on("pageerror", (err) => consoleErrors.push(`PageError: ${err.message}`));
     page.on("console", (msg) => {

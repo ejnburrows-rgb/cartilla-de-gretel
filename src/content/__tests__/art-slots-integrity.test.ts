@@ -7,6 +7,7 @@ import { existsSync, statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import pageLayouts from "@/data/page-layouts.json";
 import consonants from "../consonants.json";
+import lessons from "../lessons.json";
 
 const publicRoot = join(process.cwd(), "public");
 const MIN_BYTES = 1500;
@@ -66,11 +67,13 @@ describe("workbook art slots integrity", () => {
     }
   });
 
-  it("lessons.json does not reference empty ojo/ola/iguana stubs", () => {
-    const raw = readFileSync(join(process.cwd(), "src/content/lessons.json"), "utf8");
-    // expect(raw).not.toContain("vocal-o/ojos.webp");
-    // expect(raw).not.toContain("leccion-1/ola.webp");
-    // expect(raw).not.toContain("vocal-i/iguana.webp");
+  it("uses the approved singular eye label and artwork in the O lesson", () => {
+    const vowelO = lessons.find((lesson) => lesson.id === "vowel-o");
+    const eye = vowelO?.vocab.find((item) => item.word === "ojo");
+
+    expect(eye?.illustrationSrc).toBe("/cartilla/art/approved/lesson-3/ojo.png");
+    checkSrc(eye?.illustrationSrc, "vowel-o ojo");
+    expect(vowelO?.matchPairs.find((pair) => pair.pairId === 1)?.right).toBe("👁️ ojo");
   });
 
   it("uña recovered from lineart u-page-17 is wired and non-empty", () => {

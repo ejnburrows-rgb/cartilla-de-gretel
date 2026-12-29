@@ -11,6 +11,12 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const PIANO_URL = "/cartilla/practica?family=1&lesson=9&activity=piano";
 
+// The app deliberately keeps the microphone off in Chromium's headless shell,
+// which has no speech service. These scenarios script the recognizer, so the
+// page must identify itself as an ordinary browser.
+const ORDINARY_BROWSER = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/135.0.0.0 Safari/537.36";
+test.use({ userAgent: ORDINARY_BROWSER });
+
 type LocalAnswer = "available" | "downloadable" | "unavailable" | "no-api";
 
 async function installFakeRecognizer(
@@ -123,7 +129,9 @@ async function say(page: Page, kind: "speechstart" | "interim" | "final" | "erro
 }
 
 const key = (page: Page, i: number) => page.getByTestId(`piano-key-${i}`);
-const slot = (page: Page, i: number) => page.locator(".piano-hablador__slot").nth(i);
+// Owner-approved 2026-10-23: three keys per syllable. A group listens red, then
+// yellow, and turns green only when its own syllable is recognized.
+const group = (page: Page, i: number) => page.getByTestId(`piano-group-${i}`);
 
 async function openMic(page: Page) {
   await page.getByTestId("piano-mic").click();
@@ -147,33 +155,34 @@ test.describe("Piano Hablador", () => {
 
     await openMic(page);
     await say(page, "speechstart");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "hearing");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "red");
     await say(page, "interim", "sa");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "provisional");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "yellow");
     await expect(piano).toHaveAttribute("data-confirmed", "0");
     await say(page, "final", "sa");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "confirmed");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "confirmed");
     await expect(key(page, 0)).toHaveAttribute("data-key-state", "confirmed");
-    await expect(slot(page, 1)).not.toHaveAttribute("data-key-state", "confirmed");
+    await expect(group(page, 1)).not.toHaveAttribute("data-group-state", "confirmed");
     await page.screenshot({ path: "test-results/piano-proof/02-sa-green.png" });
 
     await say(page, "final", "po");
     await expect(piano).toHaveAttribute("data-done", "true");
-    await expect(slot(page, 1)).toHaveAttribute("data-key-state", "confirmed");
+    await expect(group(page, 1)).toHaveAttribute("data-group-state", "confirmed");
     await expect(page.getByTestId("piano-sparkle")).toHaveCount(1);
     await expect(page.getByTestId("piano-message")).toContainText("¡Muy bien! Dijiste «sapo».");
     await expect(piano).toHaveAttribute("data-mic-status", "idle");
     await page.waitForTimeout(1700);
     await page.screenshot({ path: "test-results/piano-proof/03-sapo-complete.png" });
-    await expect(page.getByTestId("piano-sparkle")).toHaveCount(1);
+    // One celebration: the sparkle fades and does not come back.
+    await expect(page.getByTestId("piano-sparkle")).toHaveCount(0);
     // Keys stay green until the next word.
     await page.waitForTimeout(1500);
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "confirmed");
-    await expect(slot(page, 1)).toHaveAttribute("data-key-state", "confirmed");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "confirmed");
+    await expect(group(page, 1)).toHaveAttribute("data-group-state", "confirmed");
 
     await page.getByTestId("piano-next").click();
     await expect(piano).toHaveAttribute("data-piano-word", "puso");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "next");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "next");
     await expect(page.getByTestId("piano-sparkle")).toHaveCount(0);
 
     const log = await page.evaluate(
@@ -191,7 +200,7 @@ test.describe("Piano Hablador", () => {
     expect(log.filter((e) => e.startsWith("start:") && !e.endsWith("local=true"))).toEqual([]);
   });
 
-  test("whole word spoken naturally completes; wrong and uncertain speech never turn keys green", async ({
+  test("wrong speech never turns keys green; the right syllables then complete the word", async ({
     page,
   }) => {
     await installFakeRecognizer(page);
@@ -202,10 +211,12 @@ test.describe("Piano Hablador", () => {
       await say(page, "final", wrong);
       await expect(piano).toHaveAttribute("data-confirmed", "0");
     }
-    await expect(page.getByTestId("piano-message")).toContainText("No estoy segura");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "next");
+    await expect(page.getByTestId("piano-message")).toContainText("Tratemos otra vez");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "next");
     await page.screenshot({ path: "test-results/piano-proof/04-uncertain-no-penalty.png" });
-    await say(page, "final", "Sapo");
+    await say(page, "final", "sa");
+    await expect(piano).toHaveAttribute("data-confirmed", "1");
+    await say(page, "final", "po");
     await expect(piano).toHaveAttribute("data-done", "true");
     await expect(page.getByTestId("piano-sparkle")).toHaveCount(1);
     // A late duplicate result cannot trigger a second celebration.
@@ -222,7 +233,7 @@ test.describe("Piano Hablador", () => {
     await say(page, "final", "sa");
     await expect(piano).toHaveAttribute("data-confirmed", "1");
     await say(page, "interim", "po");
-    await expect(slot(page, 1)).toHaveAttribute("data-key-state", "provisional");
+    await expect(group(page, 1)).toHaveAttribute("data-group-state", "yellow");
     // Interruption: the tab is hidden mid-word (call, app switch).
     await page.evaluate(() => {
       Object.defineProperty(document, "visibilityState", {
@@ -232,8 +243,8 @@ test.describe("Piano Hablador", () => {
       document.dispatchEvent(new Event("visibilitychange"));
     });
     await expect(piano).toHaveAttribute("data-mic-status", "idle");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "confirmed");
-    await expect(slot(page, 1)).toHaveAttribute("data-key-state", "next");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "confirmed");
+    await expect(group(page, 1)).toHaveAttribute("data-group-state", "next");
     await page.evaluate(() => {
       Object.defineProperty(document, "visibilityState", {
         configurable: true,
@@ -243,7 +254,7 @@ test.describe("Piano Hablador", () => {
     await openMic(page);
     await say(page, "error", "no-speech");
     await expect(page.getByTestId("piano-message")).toContainText("No te oí");
-    await expect(slot(page, 0)).toHaveAttribute("data-key-state", "confirmed");
+    await expect(group(page, 0)).toHaveAttribute("data-group-state", "confirmed");
     await openMic(page);
     await say(page, "final", "po");
     await expect(piano).toHaveAttribute("data-done", "true");
@@ -323,6 +334,7 @@ test.describe("Piano Hablador", () => {
       const context = await browser.newContext({
         viewport,
         reducedMotion,
+        userAgent: ORDINARY_BROWSER,
         hasTouch: name.startsWith("phone"),
       });
       const page = await context.newPage();

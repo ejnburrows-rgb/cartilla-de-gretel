@@ -11,7 +11,9 @@ import { ContractPencilCursor } from "./ContractPencilCursor";
 import { isEraserActive } from "@/lib/pencil-contract";
 import { useCursorMode } from "@/lib/cursor-mode";
 import type { WorkbookPageEntry } from "./SimplePageViewer";
+import { useDigitalFocus } from "./useDigitalFocus";
 import "@/styles/native-lesson.css";
+import "@/styles/workbook-full-page.css";
 
 /** Quiet time after a page is finished before it turns by itself. */
 export const AUTO_TURN_IDLE_MS = 1600;
@@ -583,6 +585,8 @@ export function NativeLessonViewer({
     else turnPrev();
   };
 
+  const focus = useDigitalFocus(containerRef, page?.id, turnPhase === "idle");
+
   if (!page) return null;
 
   const destPage = destinationIndex !== null ? pages[destinationIndex] : null;
@@ -602,6 +606,7 @@ export function NativeLessonViewer({
       data-demo-unlocked={demoUnlocked ? "true" : undefined}
       data-turn-direction={turnDirection || undefined}
       data-turn-phase={turnPhase}
+      data-page-view={focus.on ? "focus" : "full"}
       data-page-turn-ms={LESSON_PAGE_TURN_MS}
     >
       {cursorMode === "tip" && <PencilTipCursor />}
@@ -711,6 +716,26 @@ export function NativeLessonViewer({
           >
             {hint}
           </p>
+        )}
+        {focus.count > 1 && (
+          <div className="workbook-focus" role="group" aria-label="Enfoque Digital">
+            {focus.on && (
+              <>
+                <button type="button" className="workbook-focus__step" aria-label="Parte anterior" disabled={focus.step === 0} onClick={() => focus.move(-1)}>
+                  <ChevronLeft size={18} aria-hidden="true" />
+                </button>
+                <span className="workbook-focus__count" role="status" aria-label={`Parte ${focus.step + 1} de ${focus.count}`}>
+                  {focus.step + 1}/{focus.count}
+                </span>
+                <button type="button" className="workbook-focus__step" aria-label="Parte siguiente" disabled={focus.step >= focus.count - 1} onClick={() => focus.move(1)}>
+                  <ChevronRight size={18} aria-hidden="true" />
+                </button>
+              </>
+            )}
+            <button type="button" className="workbook-focus__toggle" aria-label="Enfoque Digital" aria-pressed={focus.on} onClick={focus.toggle}>
+              {focus.on ? "Ver todo" : "Enfoque"}
+            </button>
+          </div>
         )}
         <nav
           className="native-lesson-viewer__navigation"

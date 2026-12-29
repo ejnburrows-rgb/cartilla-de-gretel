@@ -113,8 +113,29 @@ test.describe("Workbook Final Student Activity Regression & Fit Suite (#450)", (
   // 2. COMPLETION GATING, REFUSAL HINT, & Siguiente NAVIGATION
   // =========================================================================
   test.describe("2. Completion Gating & Page Advancement (#470 Integration)", () => {
-    test("Incomplete page blocks Siguiente advancement and shows refusal hint", async ({ page }) => {
+    test("Demo visitor browses past an unfinished page without earning credit", async ({ page }) => {
       await page.setViewportSize({ width: 1280, height: 900 });
+      await page.goto("/cartilla/leccion/1", { waitUntil: "domcontentloaded" });
+      await expect(page.locator('.native-lesson-viewer[data-native-page="1"]')).toBeVisible({ timeout: 15000 });
+      await page.locator(".native-lesson-viewer__navigation").getByRole("button", { name: "Siguiente" }).click();
+      await expect(page.locator('.native-lesson-viewer[data-native-page="2"]')).toBeVisible({ timeout: 10000 });
+      const credit = await page.evaluate(() => ({
+        pages: JSON.parse(localStorage.getItem("cartilla.page-completion.v1") ?? "{}"),
+        lessons: JSON.parse(localStorage.getItem("cartilla.lesson-progress.v1") ?? "[]"),
+      }));
+      expect(credit).toEqual({ pages: {}, lessons: [] });
+    });
+
+    test("Signed-in student: incomplete page blocks Siguiente and shows refusal hint", async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      // Simulated learner only; every cloud call is refused before it can leave.
+      await page.route("http://127.0.0.1:54321/**", (route) => route.abort());
+      await page.addInitScript(() =>
+        localStorage.setItem(
+          "cartilla.student-session.v1",
+          JSON.stringify({ classId: "class-sim", studentId: "student-sim", className: "Clase simulada", studentName: "Alumno simulado", studentCode: "SIM" }),
+        ),
+      );
       // Go to fresh uncompleted page (e.g. Lesson 1 Page index 0)
       await page.goto("/cartilla/leccion/1", { waitUntil: "domcontentloaded" });
       await dismissIntro(page);

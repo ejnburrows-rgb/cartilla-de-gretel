@@ -1,12 +1,26 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { LivingIllustration } from "@/components/living/LivingIllustration";
-import { getReplicaSheet, replicaReadingOrder, type ReplicaToken } from "@/lib/flipchart-replica";
+import { getReplicaSheet, replicaReadingOrder, type ReplicaPanel, type ReplicaToken } from "@/lib/flipchart-replica";
 import sourceColors from "@/data/flipchart-source-colors.json";
+import bandColors from "@/data/flipchart-band-colors.json";
 import "@/styles/flipchart-replica-fonts.css";
 import "@/styles/flipchart-replica.css";
 
 type SourcePageColors = { panel?: string; crescentLight?: string; crescentEdge?: string };
 const SOURCE_COLORS = (sourceColors as { pages: Record<string, SourcePageColors> }).pages;
+
+type BandColors = { syllables: string[]; words?: string[] };
+const BAND_COLORS = (bandColors as { pages: Record<string, BandColors> }).pages;
+
+/** The printed colour of a syllable row (top, bottom) or of the glossy word band. */
+function bandStyle(page: number, panel: ReplicaPanel, panels: ReplicaPanel[]): Record<string, string> {
+  const printed = BAND_COLORS[String(page)];
+  if (!printed || panel.kind === "card") return {};
+  const rows = panels.filter((p) => p.kind === "band").sort((a, b) => a.y - b.y).slice(0, 2);
+  const row = rows.indexOf(panel);
+  if (row >= 0) return { "--band-edge": printed.syllables[row]!, "--band-mid": printed.syllables[row]! };
+  return printed.words ? { "--band-edge": printed.words[0]!, "--band-mid": printed.words[1]! } : {};
+}
 
 function OriginalSheet({ src, width, height, decorative }: { src: string; width: number; height: number; decorative: boolean }) {
   const [failed, setFailed] = useState(false);
@@ -177,7 +191,7 @@ export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { page
               aria-hidden="true"
               className={`fc-replica__panel fc-replica__panel--${panel.kind}`}
               data-tone={panel.tone}
-              style={box(panel.x, panel.y, panel.w, panel.h, { "--panel": panel.color })}
+              style={box(panel.x, panel.y, panel.w, panel.h, { "--panel": panel.color, ...bandStyle(pageNumber, panel, sheet.panels) })}
             />
           ))}
 

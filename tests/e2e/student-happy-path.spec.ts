@@ -13,7 +13,7 @@ test("student opens Lesson 1, answers a picture activity, and sees it graded", a
   await page.goto("/cartilla/leccion/1");
 
   // 1. The faithful lesson page renders.
-  await expect(page.getByText(/LECCIÓN 1/i).first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.native-lesson-viewer[data-native-page="1"]')).toBeVisible({ timeout: 20_000 });
 
   // 2. At least one interactive activity cell is present.
   const cells = page.locator(".fp-ix-cell");

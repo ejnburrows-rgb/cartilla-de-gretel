@@ -93,7 +93,10 @@ test('independent completion has independent evidence and wrong attempts remain 
   await viewer.getByRole('button', { name: 'Siguiente' }).click();
   for (const name of ['anillo', 'estrella', 'indio', 'oso', 'uniforme']) await viewer.getByRole('button', { name, exact: true }).click();
   await expect(viewer.getByRole('button', { name: 'Siguiente' })).not.toHaveAttribute('aria-disabled', 'true');
-  const stats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
+  // Open browsing never locks Siguiente, so wait for the saved evidence itself.
+  const readStats = () => page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
+  await expect.poll(async () => Object.values((await readStats())['1'] ?? {}).some((s: any) => s.meta?.exercise?.startsWith('vowel_pick_one')), { timeout: 20_000 }).toBe(true);
+  const stats = await readStats();
   const result = Object.values(stats['1']).find((s: any) => s.meta?.exercise?.startsWith('vowel_pick_one')) as any;
   expect(result.meta).toMatchObject({ outcome: 'independent-success', assisted: false, completed: true });
   expect(result.hits).toBe(5); expect(result.attempts).toBe(5);
