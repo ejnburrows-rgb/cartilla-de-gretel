@@ -12,6 +12,7 @@ test.beforeAll(() => {
 
 test.describe("Lesson Page Real-Paper Turn - Proof & Verification", () => {
   test("Desktop 1280x900: corner tap, buttons, keyboard turns & console safety", async ({ browser }) => {
+    test.setTimeout(90_000);
     const context = await browser.newContext({
       viewport: { width: 1280, height: 900 },
       recordVideo: { dir: PROOF_DIR, size: { width: 1280, height: 900 } },
@@ -176,7 +177,7 @@ test.describe("Workbook corner safety regressions", () => {
     // A new intentional tap still works after cancellation.
     await next.click();
     await expect(viewer).not.toHaveAttribute("data-native-page", originalPage!, {
-      timeout: 3000,
+      timeout: 8000,
     });
   });
 

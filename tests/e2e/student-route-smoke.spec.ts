@@ -42,7 +42,7 @@ test.describe('Student Route Smoke Test', () => {
       // 1. Student entry (/cartilla)
       await page.goto('/cartilla');
       await expect(page.locator('text=La Cartilla de Gretel').first()).toBeVisible();
-      await expect(page.locator('img[alt*="Gretel"]').first()).toBeVisible();
+      await expect(page.getByText('¡Hola! Soy Gretel.').first()).toBeVisible();
       await page.screenshot({ path: path.join(proofDir, `${name.toLowerCase()}-entry.png`) });
 
       // 2. Lesson list (/cartilla/lecciones)

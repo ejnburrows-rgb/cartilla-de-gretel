@@ -1737,3 +1737,56 @@
 .fc-presenter > .no-print.fixed:has(> button[aria-label="Abrir Panel de Control de Demostración"]) {
   bottom: 4.5rem;
 }
+
+/* A phone held sideways: the sheet is tall and the screen is short, so the
+   header becomes one row and the controls move into the empty sides. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .fc-presenter:not(.is-bare) .fc-presenter__header {
+    flex-wrap: nowrap;
+    padding-block: 2px;
+  }
+  .fc-presenter:not(.is-bare) :is(.fc-presenter__eyebrow, .fc-presenter__subtitle, .fc-presenter__btn span) {
+    display: none;
+  }
+  .fc-presenter:not(.is-bare) .fc-presenter__actions {
+    flex-wrap: nowrap;
+    width: auto;
+  }
+  .fc-presenter:not(.is-bare) .fc-presenter__btn {
+    min-width: 44px;
+    justify-content: center;
+  }
+  .fc-presenter:not(.is-bare) > [data-demo-collapsed="true"] {
+    position: absolute;
+    top: 56px;
+    left: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .fc-presenter:not(.is-bare) > [data-demo-collapsed="true"] > span {
+    display: none;
+  }
+  .fc-presenter:not(.is-bare) .fc-presenter__main {
+    padding: 4px 8px;
+  }
+  .fc-presenter:not(.is-bare) .fc-board {
+    position: relative;
+  }
+  .fc-presenter:not(.is-bare) .fc-board .fc-board__controls {
+    position: absolute;
+    inset: auto 0 4px;
+    z-index: 5;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+  .fc-presenter:not(.is-bare) .fc-board__controls > * {
+    pointer-events: auto;
+  }
+  .fc-presenter:not(.is-bare) .fc-board__controls > :not(.fc-board__nav) {
+    display: none;
+  }
+}
