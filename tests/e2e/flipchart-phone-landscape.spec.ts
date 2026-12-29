@@ -11,8 +11,8 @@ for (const viewport of [{ width: 844, height: 390 }, { width: 568, height: 320 }
     await expect(sheet).toBeVisible({ timeout: 30_000 });
     await expect.poll(async () => (await sheet.boundingBox())!.height).toBeGreaterThan(viewport.height * 0.75);
     const box = (await sheet.boundingBox())!;
-    const previous = (await page.getByRole("button", { name: "Lámina anterior" }).boundingBox())!;
-    const next = page.getByRole("button", { name: "Lámina siguiente" });
+    const previous = (await page.getByRole("button", { name: "Lámina anterior", exact: true }).boundingBox())!;
+    const next = page.getByRole("button", { name: "Lámina siguiente", exact: true });
     expect(previous.x + previous.width).toBeLessThanOrEqual(box.x);
     expect((await next.boundingBox())!.x).toBeGreaterThanOrEqual(box.x + box.width);
     await next.click();
