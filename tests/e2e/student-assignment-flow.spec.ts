@@ -29,6 +29,7 @@ const LESSON_PROGRESS_KEY = "cartilla.lesson-progress.v1";
 test("student joins a class, opens the assigned lesson, finishes it, and the progress survives a reload", async ({
   page,
 }) => {
+  test.setTimeout(180_000);
   const backend = await installFakeSupabase(page, CLASS);
 
   // Start with no local progress so lesson 1 is the open one.
@@ -46,15 +47,11 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
   });
 
   await page.locator("#join-code").fill(CLASS.joinCode);
+  // ---- 2. The class code alone is not enough: the child's personal code
+  //         protects their progress.
+  await expect(page.getByRole("button", { name: "Entrar" })).toBeDisabled();
+  await page.locator("#student-code").fill(CLASS.students[0].code);
   await page.getByRole("button", { name: "Entrar" }).click();
-
-  // ---- 2. The roster comes back from the join code alone, and the child
-  //         taps their own name — no password, which is the point of the flow.
-  await expect(page.getByRole("heading", { name: "¡Toca tu nombre!" })).toBeVisible({
-    timeout: 20_000,
-  });
-  await expect(page.getByRole("button", { name: "Beto Lima" })).toBeVisible();
-  await page.getByRole("button", { name: "Ana Ruiz" }).click();
 
   // Entering the class lands the child on their lesson index.
   await expect(page).toHaveURL(/\/cartilla\/lecciones/, { timeout: 20_000 });
@@ -67,16 +64,58 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
 
   await page.screenshot({ path: "tests/e2e/__screenshots__/student-assignment-banner.png" });
 
-  // ---- 4. Finish the lesson. ----
-  await page.getByRole("button", { name: /Marcar y siguiente/i }).click();
-
-  // Finishing lesson 1 moves the child on to lesson 2, which was locked until
-  // now — so the unlock rule is exercised too, not just the save.
-  await expect(page).toHaveURL(/\/cartilla\/leccion\/2/, { timeout: 20_000 });
+  // ---- 4. Finish the lesson by doing its three printed pages. Opening it
+  //         earns nothing; wrong marks are erased and never complete a page.
+  const viewer = page.locator(".native-lesson-viewer");
+  const next = page.getByRole("button", { name: /Página siguiente|Siguiente/i }).first();
+  expect(
+    backend.callsTo("log_student_progress").filter((c) => c.p_event_kind === "lesson_completed"),
+  ).toHaveLength(0);
+  for (const printed of [1, 2]) {
+    await expect(viewer).toHaveAttribute("data-native-page", String(printed));
+    await expect(viewer).toHaveAttribute("data-page-complete", "false");
+    const pictures = page.locator(printed === 1 ? ".fp-ix-grid button" : ".fp-ix-pick button");
+    for (let i = 0; i < (await pictures.count()); i++) {
+      if ((await viewer.getAttribute("data-page-complete")) === "true") break;
+      const picture = pictures.nth(i);
+      if ((await picture.isEnabled()) && (await picture.getAttribute("aria-pressed")) !== "true") {
+        await picture.click();
+        await page.waitForTimeout(900);
+      }
+    }
+    await expect(viewer).toHaveAttribute("data-page-complete", "true", { timeout: 10_000 });
+    await next.click();
+  }
+  await expect(viewer).toHaveAttribute("data-native-page", "3", { timeout: 10_000 });
+  await page.waitForTimeout(1_500);
+  const sources = page.locator(".am-direct-pencil__stage button").filter({ hasText: /^[aeiou]$/ });
+  const targets = page.locator(".am-direct-pencil__stage button").filter({ has: page.locator("img") });
+  for (let i = 0; i < 5; i++) {
+    const from = (await sources.nth(i).boundingBox())!;
+    const to = (await targets.nth(i).boundingBox())!;
+    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 10 });
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+  }
+  await expect(viewer).toHaveAttribute("data-page-complete", "true", { timeout: 10_000 });
+  // The book hands over to the final review, which is where the lesson ends.
+  await page.getByRole("button", { name: "Terminar lección" }).click();
+  await page
+    .getByRole("region", { name: "Repaso final de la lección" })
+    .getByRole("button", { name: "Terminar lección" })
+    .click();
 
   // ---- 5. The save really went to the backend, with the right shape. ----
   await expect
-    .poll(() => backend.callsTo("log_student_progress").length, { timeout: 10_000 })
+    .poll(
+      () =>
+        backend
+          .callsTo("log_student_progress")
+          .filter((c) => c.p_event_kind === "lesson_completed").length,
+      { timeout: 10_000 },
+    )
     .toBeGreaterThan(0);
 
   const completions = backend
@@ -93,8 +132,10 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
   // ---- 6. A real started lesson stays distinct from both completed and
   //         pending. Spend enough time in lesson 2 to create the backend's
   //         authoritative "started" row, then return through the real index.
+  await page.goto("/cartilla/leccion/2");
+  await expect(viewer).toBeVisible({ timeout: 20_000 });
   await page.waitForTimeout(5_200);
-  await page.getByRole("link", { name: /Índice/i }).click();
+  await page.getByRole("link", { name: "Mis lecciones", exact: true }).click();
   await expect
     .poll(
       () =>
@@ -106,13 +147,13 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
     .toBe(true);
 
   await page.reload();
-  await expect(page.getByLabel(/Lección 2:.*En progreso/i)).toBeVisible({
+  await expect(page.getByRole("link", { name: "Continuar lección 2", exact: true })).toBeVisible({
     timeout: 20_000,
   });
 
   await page.goto("/cartilla/mi-progreso");
-  const lessonTwo = page.locator("a").filter({ hasText: /Vocal O o/ }).first();
-  await expect(lessonTwo).toContainText("En progreso", { timeout: 20_000 });
+  const lessonTwo = page.locator("a").filter({ hasText: /vocal O/i }).first();
+  await expect(lessonTwo).toContainText(/en progreso/i, { timeout: 20_000 });
 
   // ---- 7. Survives a reload — and specifically from the backend, not from
   //         the browser. Wiping the local progress key first means the only
@@ -123,8 +164,10 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
   await page.goto("/cartilla/lecciones");
   await page.reload();
 
-  await expect(page.getByText("1 / 24")).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByLabel(/Lección 2:.*En progreso/i)).toBeVisible({
+  await expect(
+    page.getByRole("link", { name: /^Lección 1:/ }).getByLabel("Completada"),
+  ).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("link", { name: "Continuar lección 2", exact: true })).toBeVisible({
     timeout: 20_000,
   });
   expect(backend.callsTo("get_student_progress").length).toBeGreaterThan(0);

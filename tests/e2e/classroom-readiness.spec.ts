@@ -33,9 +33,17 @@ async function noHorizontalLoss(page: Page) {
 }
 
 test('partial handwriting, freehand work and typed sentences survive leaving, reloading and resizing', async ({page}) => {
+  test.setTimeout(90_000);
   await bookmark(page,2,2);
   const trace = page.locator('.fp-trace').first();
-  await trace.getByRole('button',{name:/Punto 1.*toca aquí/i}).click();
+  // Tracing is freehand only: a short drag from the first point is a partial trace.
+  const start = (await trace.locator('svg circle').first().boundingBox())!;
+  const untouched = await trace.locator('svg').innerHTML();
+  await page.mouse.move(start.x + start.width / 2, start.y + start.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(start.x + start.width / 2 - 14, start.y + start.height / 2 + 6, {steps:8});
+  await page.mouse.up();
+  await expect.poll(()=>trace.locator('svg').innerHTML()).not.toBe(untouched);
   const partial = await trace.locator('svg').innerHTML();
   await draw(page,'.fp-writing-line--freehand canvas');
   const freehand = await page.locator('.fp-writing-line--freehand canvas').first().evaluate((el:HTMLCanvasElement)=>el.toDataURL());

@@ -119,6 +119,23 @@ export async function installFakeSupabase(
         );
       }
 
+      // The sign-in screen: class code plus the child's personal code.
+      case "join_class": {
+        const student = setup.students.find(
+          (s) => s.code.toUpperCase() === String(body.p_student_code ?? "").toUpperCase(),
+        );
+        if (!codeMatches(body.p_join_code) || !student) {
+          return json(route, { message: "Código de clase o estudiante inválido." }, 400);
+        }
+        return json(route, {
+          student_id: student.id,
+          student_name: student.name,
+          student_code: student.code,
+          class_id: setup.classId,
+          class_name: setup.className,
+        });
+      }
+
       // Step 2 of join: the child taps their name and enters the class.
       // Called through .single(), so PostgREST returns a bare object.
       case "enter_class_as_student": {

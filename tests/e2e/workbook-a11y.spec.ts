@@ -206,21 +206,16 @@ test.describe("Track C: Minimum Touch Target Discipline (>= 44px)", () => {
     }
   });
 
-  test("Tracing mode toggle (.fp-trace__mode-toggle) strictly maintains >= 44px touch targets", async ({ page }) => {
+  test("Tracing offers no mode button and its drawing colours keep >= 44px touch targets", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await unlockLesson(page, 7, [19, 20]);
     await page.goto("/cartilla/leccion/7", { waitUntil: "domcontentloaded" });
     await dismissCinematic(page);
-    await expect(page.locator(".native-lesson-viewer")).toBeVisible({ timeout: 15000 });
-
-    const modeToggle = page.locator(".fp-trace__mode-toggle").first();
-    await expect(modeToggle).toBeVisible();
-
-    const box = await modeToggle.boundingBox();
-    expect(box, "Tracing mode toggle bounding box").not.toBeNull();
-    if (box) {
-      expect(box.width, "Tracing mode toggle width >= 44px").toBeGreaterThanOrEqual(44);
-      expect(box.height, "Tracing mode toggle height >= 44px").toBeGreaterThanOrEqual(44);
+    await expect(page.locator(".fp-trace").first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator(".fp-trace__mode-toggle")).toHaveCount(0);
+    for (const swatch of await page.locator(".am-dibuja__swatch").all()) {
+      const box = (await swatch.boundingBox())!;
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
     }
   });
 
@@ -288,24 +283,9 @@ test.describe("Track C: Accessibility (a11y) & Reduced Motion", () => {
     const viewer = page.locator(".native-lesson-viewer");
     await expect(viewer).toBeVisible({ timeout: 15000 });
 
-    // 1. Enter/Space to activate tracing mode toggle button
-    const modeToggle = page.locator(".fp-trace__mode-toggle").first();
-    await expect(modeToggle).toBeVisible();
-    await modeToggle.focus();
-    await expect(modeToggle).toBeFocused();
-
-    const initialText = await modeToggle.textContent();
-    // Press Space to toggle mode
-    await page.keyboard.press("Space");
-    await page.waitForTimeout(200);
-    const toggledText = await modeToggle.textContent();
-    expect(toggledText).not.toBe(initialText);
-
-    // Press Enter to toggle mode back
-    await page.keyboard.press("Enter");
-    await page.waitForTimeout(200);
-    const restoredText = await modeToggle.textContent();
-    expect(restoredText).toBe(initialText);
+    // 1. Tracing is freehand only; the retired "Puntos" mode button stays gone.
+    await expect(page.locator(".fp-trace").first()).toBeVisible();
+    await expect(page.locator(".fp-trace__mode-toggle")).toHaveCount(0);
 
     // 2. Arrow keys navigating exercise listbox (Dibuja swatches)
     const swatches = page.locator(".am-dibuja__swatch");

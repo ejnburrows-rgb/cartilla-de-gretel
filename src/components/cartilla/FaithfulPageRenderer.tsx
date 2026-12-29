@@ -1,6 +1,6 @@
 import "@/styles/native-lesson.css";
 import { Lesson16GardenText } from "./lesson16/Lesson16Text";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { GretelActivity } from "@/components/gretel/GretelActivity";
 import { SOURCE_BLOCKED_WORKBOOK_PAGES } from "@/lib/workbook-pages";
 import { getPageLayout, type PageGridCell, type PageRegion } from "@/lib/book-faithful";
@@ -547,7 +547,11 @@ function RegionView({
       return (
         <div className="fp-region--reading-sentences">
           {(region.sentences ?? []).map((sentence, i) => (
-            <p key={i}>{sentence}</p>
+            // A printed line that ends mid-sentence runs on into the next one,
+            // so a narrow page can let the passage flow (faithful-page.css).
+            <Fragment key={i}>
+              <p data-runs-on={/[.?!…]$/.test(sentence.trim()) ? undefined : ""}>{sentence}</p>{" "}
+            </Fragment>
           ))}
         </div>
       );

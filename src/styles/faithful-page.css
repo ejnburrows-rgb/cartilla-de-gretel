@@ -741,3 +741,15 @@
   .faithful-page { border-radius:0; box-shadow:none; }
   .faithful-page__body { overflow: visible; }
 }
+
+/* On a phone the printed line breaks strand single words. Lines that end
+ * mid-sentence flow into the next one; the wording and order are unchanged. */
+@media (max-width: 600px) {
+  .native-lesson-viewer__content .fp-region--reading-sentences:has(p[data-runs-on]) { display: block; }
+  .native-lesson-viewer__content .fp-native-letter-page div.fp-region--reading-sentences p[data-runs-on],
+  .native-lesson-viewer__content .fp-native-letter-page div.fp-region--reading-sentences p[data-runs-on] + p {
+    display: inline;
+    border: 0;
+    padding: 0;
+  }
+}
