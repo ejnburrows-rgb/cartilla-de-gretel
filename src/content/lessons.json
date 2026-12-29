@@ -249,9 +249,9 @@
         "illustrationSrc": "/cartilla/art/faithful/vocal-o/oso.webp"
       },
       {
-        "word": "ojos",
+        "word": "ojo",
         "emoji": "👁️",
-        "illustrationSrc": "/cartilla/art/faithful/leccion-1/ojos.webp"
+        "illustrationSrc": "/cartilla/art/approved/lesson-3/ojo.png"
       },
       {
         "word": "ola",
@@ -281,7 +281,7 @@
       },
       {
         "left": "o",
-        "right": "👁️ ojos",
+        "right": "👁️ ojo",
         "pairId": 1
       },
       {

@@ -56,7 +56,7 @@ describe("faithful digital workbook pages", () => {
         const source = readFileSync("sourceArchive" in color && color.sourceArchive
           ? join(root, color.sourceArchive) : join(root, "public", color.source.slice(1)));
         expect(createHash("sha256").update(source).digest("hex")).toBe(color.sourceSha256);
-        expect(color.source).toMatch(/^\/cartilla\/art\/optimized\/(?:flipchart-native|workbook\/leccion-1)\//);
+        expect(color.source).toMatch(/^\/cartilla\/art\/(?:optimized\/(?:flipchart-native|workbook\/leccion-1)|approved\/lesson-3)\//);
         continue;
       }
       if (printed.has(src)) {

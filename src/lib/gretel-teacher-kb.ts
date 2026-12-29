@@ -40,8 +40,8 @@ export const TEACHER_TOPICS: TeacherTopic[] = [
       en: "24 Lessons Methodology",
     },
     summary: {
-      es: "La Cartilla de Gretel sigue un método analítico-sintético fonético-silábico probado. Inicia con vocales (Lecciones 1-3), avanza a consonantes de alta frecuencia (M, P, S, L, T en Lecciones 4-9), luego consonantes compuestas y dígrafos (CH, LL, RR), concluyendo con fluidez lectora integrada en la Lección 24.",
-      en: "La Cartilla de Gretel follows a tested phonetic-syllabic analytical-synthetic method. It starts with vowels (Lessons 1-3), progresses to high-frequency consonants (M, P, S, L, T in Lessons 4-9), then blends and digraphs (CH, LL, RR), concluding with integrated reading fluency in Lesson 24.",
+      es: "La Cartilla de Gretel tiene 24 lecciones. Las lecciones 1–6 presentan las vocales: una introducción a las cinco vocales y, después, O, A, E, I y U. Las lecciones 7–24 siguen este orden: M, P, S, T, D, L, N, Ñ, B, V, R, RR, G, F, J, C, Y y Z. Consulta la Guía del Profesor de cada lección para trabajar sus páginas del Cuaderno y del Rotafolio.",
+      en: "La Cartilla de Gretel has 24 lessons. Lessons 1–6 cover the vowels: an introduction to all five vowels, followed by O, A, E, I and U. Lessons 7–24 follow this order: M, P, S, T, D, L, N, Ñ, B, V, R, RR, G, F, J, C, Y and Z. Consult each lesson's Teacher Guide to work with its Workbook and Flip Chart pages.",
     },
     actionableSteps: {
       es: [

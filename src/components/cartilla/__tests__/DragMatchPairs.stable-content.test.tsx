@@ -17,6 +17,16 @@ vi.mock("@/lib/gretel-bus", () => ({
 }));
 
 describe("DragMatchPairs Stability", () => {
+  it("gives matched pictures a definite size for the living-art image", () => {
+    const pairs: Pair[] = [{ word: "Ojo", emoji: "👁️", illustrationSrc: "ojo.png" }];
+
+    render(<DragMatchPairs pairs={pairs} />);
+
+    const image = screen.getByLabelText("Dibujo: Ojo").querySelector("img");
+    expect(image?.parentElement?.parentElement?.classList.contains("h-10")).toBe(true);
+    expect(image?.parentElement?.parentElement?.classList.contains("w-10")).toBe(true);
+  });
+
   it("maintains state when pairs array reference changes but content is the same", async () => {
     const pairs1: Pair[] = [
       { word: "Oso", emoji: "🐻", illustrationSrc: "oso.png" },
