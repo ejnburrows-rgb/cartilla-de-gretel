@@ -126,15 +126,6 @@
     inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.72);
 }
 
-/* Sheet 3: the reference guide's cool grey-lavender poem card. */
-.fc-replica__sheet[data-card-tint="mist"] .fc-replica__panel--card {
-  background: linear-gradient(180deg, #eef0f3, #e7eaee);
-  border-color: rgba(176, 132, 142, 0.34);
-  box-shadow:
-    0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(60, 60, 80, 0.1),
-    inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.8);
-}
-
 /* Each lesson's printed colours, from flipchart-band-colors.json. */
 .fc-replica__panel--band,
 .fc-replica__panel--chip {
@@ -163,19 +154,19 @@
 
 .fc-replica__medallion--letter,
 .fc-replica__medallion--vowel {
-  /* Outer rose ring, lit from above. */
+  /* Outer ring in the sheet's printed colour (flipchart-ring-colors.json), lit from above. */
+  --ring-shade: color-mix(in srgb, var(--ring) 78%, #4a4a58);
   background: linear-gradient(
     170deg,
-    color-mix(in srgb, var(--ring-light, #f2b9c7) 35%, #fff) 0%,
-    var(--ring-light, #f2b9c7) 42%,
-    color-mix(in srgb, var(--ring-light, #f2b9c7) 45%, var(--ring-edge, #d77f97)) 78%,
-    var(--ring-edge, #d77f97) 100%
+    color-mix(in srgb, var(--ring) 55%, #fff) 0%,
+    var(--ring) 42%,
+    color-mix(in srgb, var(--ring) 90%, #4a4a58) 100%
   );
   box-shadow:
-    0 0 calc(20 * var(--u)) calc(6 * var(--u)) rgba(241, 170, 190, 0.45),
-    0 calc(10 * var(--u)) calc(22 * var(--u)) rgba(140, 20, 50, 0.22),
+    0 0 calc(20 * var(--u)) calc(6 * var(--u)) color-mix(in srgb, var(--ring) 45%, transparent),
+    0 calc(8 * var(--u)) calc(18 * var(--u)) color-mix(in srgb, var(--ring-shade) 32%, transparent),
     inset 0 calc(3 * var(--u)) calc(4 * var(--u)) rgba(255, 255, 255, 0.85),
-    inset 0 calc(-5 * var(--u)) calc(8 * var(--u)) rgba(150, 30, 65, 0.25);
+    inset 0 calc(-4 * var(--u)) calc(8 * var(--u)) color-mix(in srgb, var(--ring-shade) 35%, transparent);
 }
 
 /* Raised inner button. */
@@ -185,16 +176,14 @@
   position: absolute;
   inset: 11%;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 30%, #ffffff 0 38%, #fdf2f5 66%, #f7dfe6 100%);
+  background: radial-gradient(circle at 50% 30%, #ffffff 0 22%, var(--centre) 72%);
   box-shadow:
-    0 calc(6 * var(--u)) calc(10 * var(--u)) rgba(130, 20, 50, 0.3),
-    0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(130, 20, 50, 0.25),
-    inset 0 calc(-4 * var(--u)) calc(8 * var(--u)) rgba(190, 70, 100, 0.16);
+    0 calc(4 * var(--u)) calc(8 * var(--u)) color-mix(in srgb, var(--ring-shade) 45%, transparent),
+    inset 0 calc(-3 * var(--u)) calc(8 * var(--u)) color-mix(in srgb, var(--ring) 40%, transparent);
 }
 
 .fc-replica__medallion--vowel::before {
   inset: 10%;
-  background: radial-gradient(circle at 50% 30%, #fff6f8 0 22%, #fbdde5 60%, #f4c4d1 100%);
 }
 
 /* ── Pictures sit directly on the paper ───────────────────────────────── */
@@ -310,7 +299,7 @@
   width: auto !important;
 }
 
-/* Rose chips: syllables in their band, vocabulary words on the paper. */
+/* Syllables sit on their printed band and vocabulary words on the bare paper. */
 .fc-replica .fc-replica__text--syllable .fc-replica__ink,
 .fc-replica .fc-replica__text--word .fc-replica__ink {
   border-radius: 0.22em;
@@ -341,17 +330,6 @@
   font-weight: 700;
 }
 
-.fc-replica .fc-replica__text--syllable .fc-replica__ink {
-  background: linear-gradient(180deg, #fff6f8, #fbe1e8);
-  box-shadow:
-    0 calc(3 * var(--u)) calc(6 * var(--u)) rgba(150, 30, 60, 0.16),
-    inset 0 1px 0 #fff;
-}
-
-.fc-replica .fc-replica__text--word .fc-replica__ink {
-  background: #f9e1e6;
-  box-shadow: inset 0 calc(-2 * var(--u)) 0 rgba(187, 7, 51, 0.06);
-}
 
 /* Left-anchored chips keep the printed text edge where the book puts it. */
 .fc-replica .fc-replica__text--left.fc-replica__text--syllable .fc-replica__ink,
@@ -403,11 +381,4 @@
   .fc-replica__sheet {
     box-shadow: none;
   }
-}
-
-/* Band syllables sit directly on their printed band; a tile would hide its colour. */
-.fc-replica .fc-replica__text--syllable .fc-replica__ink {
-  background: transparent !important;
-  box-shadow: none !important;
-  border-color: transparent !important;
 }
