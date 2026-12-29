@@ -187,12 +187,14 @@ test.describe("Workbook corner safety regressions", () => {
     const next = page.getByTestId("corner-next");
     await next.scrollIntoViewIfNeeded();
     const box = (await next.boundingBox())!;
+    // The turn commits by share of the page's width, so drag by share as well.
+    const reach = (await viewer.boundingBox())!.width * 0.6;
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;
 
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x - 400, y, { steps: 10 });
+    await page.mouse.move(x - reach, y, { steps: 10 });
     await expect(viewer).toHaveAttribute("data-turn-phase", "idle");
     await expect(page.locator(".native-page-underside, .native-page-shadow")).toHaveCount(0);
     await page.mouse.up();

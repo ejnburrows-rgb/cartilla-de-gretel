@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { drawLine } from "./support/draw-line";
 import { installFakeSupabase } from "./support/fake-supabase";
 
 // Student flow, end to end, driven through the real student screens:
@@ -74,6 +75,8 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
   for (const printed of [1, 2]) {
     await expect(viewer).toHaveAttribute("data-native-page", String(printed));
     await expect(viewer).toHaveAttribute("data-page-complete", "false");
+    // A signed-in student cannot leave an unfinished page.
+    await expect(next).toHaveAttribute("aria-disabled", "true");
     const pictures = page.locator(printed === 1 ? ".fp-ix-grid button" : ".fp-ix-pick button");
     for (let i = 0; i < (await pictures.count()); i++) {
       if ((await viewer.getAttribute("data-page-complete")) === "true") break;
@@ -88,16 +91,12 @@ test("student joins a class, opens the assigned lesson, finishes it, and the pro
   }
   await expect(viewer).toHaveAttribute("data-native-page", "3", { timeout: 10_000 });
   await page.waitForTimeout(1_500);
-  const sources = page.locator(".am-direct-pencil__stage button").filter({ hasText: /^[aeiou]$/ });
-  const targets = page.locator(".am-direct-pencil__stage button").filter({ has: page.locator("img") });
-  for (let i = 0; i < 5; i++) {
-    const from = (await sources.nth(i).boundingBox())!;
-    const to = (await targets.nth(i).boundingBox())!;
-    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 10 });
-    await page.mouse.up();
-    await page.waitForTimeout(900);
+  // Each vowel goes to the picture that starts with it, wherever it is printed.
+  const answers = { o: "ocho", a: "araña", i: "iglesia", e: "escoba", u: "uno" };
+  for (const [vowel, picture] of Object.entries(answers)) {
+    const target = viewer.getByRole("button", { name: picture, exact: true });
+    await drawLine(page, viewer.getByRole("button", { name: `Vocal ${vowel}`, exact: true }), target);
+    await expect(target).toHaveAttribute("aria-pressed", "true");
   }
   await expect(viewer).toHaveAttribute("data-page-complete", "true", { timeout: 10_000 });
   // The book hands over to the final review, which is where the lesson ends.

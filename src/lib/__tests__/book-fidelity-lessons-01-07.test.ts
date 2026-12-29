@@ -66,6 +66,13 @@ const ordered = (n: number) => {
   if (!p) throw new Error(`page ${n} missing from page-layouts.json`);
   return [...p.regions].sort((a, b) => a.order - b.order);
 };
+/**
+ * Owner decision 2026-12-29: the corn picture is named "elote", not the printed
+ * "maíz". The transcription keeps the printed word; this applies the decision.
+ * "elote" starts with E, so it becomes a right answer on the two Ee pages.
+ */
+const ownerCornName = (page: number, [caption, correct]: Pair): Pair =>
+  caption === "maíz" ? ["elote", page === 10 || page === 11] : [caption, correct];
 const PAGE_NUMBERS = Array.from({ length: 22 }, (_, i) => i + 1);
 /** Lesson that each printed page belongs to (printed footer "Lección N"). */
 const LESSON_OF_PAGE = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7];
@@ -94,7 +101,7 @@ describe("book fidelity — Lessons 1–7 (pages 1–22)", () => {
           expect(grid.columns).toBe(rows[0].length);
           // Owner-approved single-eye artwork uses the singular label on p1 and p7.
           // Keep printed transcriptions intact; apply only the approved label and art override.
-          const expected = rows.flat().map(([caption, correct]) =>
+          const expected = rows.flat().map((pair) => ownerCornName(n, pair)).map(([caption, correct]) =>
             [(n === 1 || n === 7) && caption === "ojos" ? "ojo" : caption, correct],
           );
           expect((grid.cells ?? []).map((c) => [c.caption, c.correct])).toEqual(expected);
@@ -125,7 +132,7 @@ describe("book fidelity — Lessons 1–7 (pages 1–22)", () => {
           const region = r.find((x) => x.regionType === "vowel-line-match")!;
           expect(region.letterPair).toBe(f.letterPair);
           expect(region.exampleCaption).toBe(f.example);
-          expect((region.cells ?? []).map((c) => [c.caption, c.correct])).toEqual(f.cells);
+          expect((region.cells ?? []).map((c) => [c.caption, c.correct])).toEqual(f.cells!.map((pair) => ownerCornName(n, pair)));
           break;
         }
         case "writing": {

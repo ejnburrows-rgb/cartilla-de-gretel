@@ -359,6 +359,14 @@
     ]
   },
   {
+    "key": "elote",
+    "name": "elote",
+    "images": [
+      "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
+      "/cartilla/art/faithful/leccion-1/maiz.webp"
+    ]
+  },
+  {
     "key": "erizo",
     "name": "erizo",
     "images": [
@@ -726,10 +734,7 @@
   {
     "key": "maíz",
     "name": "maíz",
-    "images": [
-      "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
-      "/cartilla/art/faithful/leccion-1/maiz.webp"
-    ]
+    "images": []
   },
   {
     "key": "maleta",
