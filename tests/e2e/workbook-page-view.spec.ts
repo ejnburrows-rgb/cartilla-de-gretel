@@ -108,3 +108,60 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
     await page.screenshot({ path: testInfo.outputPath(`page-68-${viewport.width}.png`) });
   });
 }
+
+test("pages 4, 5 and 7 show the original pairs of eyes without changing the graded targets", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/cartilla/lecciones");
+  for (const printed of [4, 5, 7]) {
+    await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", String(n)), printed);
+    await page.goto("/cartilla/cuaderno");
+    await expect(page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`)).toBeVisible();
+    const eyes = page.getByRole("button", { name: "ojos", exact: true });
+    await expect(eyes).toBeVisible();
+    await page.locator(`.native-lesson-viewer[data-native-page="${printed}"] img:visible`).evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
+    });
+    const image = await eyes.evaluate((el) => getComputedStyle(el, "::before").backgroundImage);
+    expect(image).toContain(`page-00${printed}.jpg`);
+    await page.screenshot({ path: testInfo.outputPath(`page-${printed}-source-eyes.png`) });
+    expect(await eyes.getAttribute(printed === 5 ? "data-correct" : "data-gretel-correct")).toBe(printed === 7 ? "false" : "true");
+  }
+});
+
+
+test("page 2 shows the lowercase vowels printed in the original", async ({ page }) => {
+  await page.goto("/cartilla/lecciones");
+  await page.evaluate(() => localStorage.setItem("cartilla.workbook-reader-page.v1", "2"));
+  await page.goto("/cartilla/cuaderno");
+  await expect(page.locator('.native-lesson-viewer[data-native-page="2"]')).toBeVisible();
+  await expect(page.locator('.fp-ix-pick__letter')).toHaveText(["a", "e", "i", "o", "u"]);
+});
+
+test("source syllable styling applies across the workbook", async ({ page }) => {
+  await page.goto("/cartilla/lecciones");
+  for (const printed of [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88]) {
+    await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", String(n)), printed);
+    await page.goto("/cartilla/cuaderno");
+    const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
+    await expect(viewer).toBeVisible();
+    const group = viewer.locator(".native-syllable").first();
+    await expect(group).toBeVisible();
+    const colors = await group.evaluate((el) => {
+      const title = el.querySelector("h2")!;
+      const word = el.querySelector(".native-syllable__word")!;
+      const rows = el.querySelector(".native-syllable__words")!;
+      return {
+        title: getComputedStyle(title).color,
+        word: getComputedStyle(word).color,
+        weight: getComputedStyle(word).fontWeight,
+        border: getComputedStyle(rows).borderLeftWidth,
+        guide: getComputedStyle(rows, "::before").backgroundImage,
+      };
+    });
+    expect(colors.title, `page ${printed} title`).toBe("rgb(25, 156, 152)");
+    expect(colors.word, `page ${printed} word`).toBe("rgb(36, 36, 36)");
+    expect(colors.weight, `page ${printed} weight`).toBe("400");
+    expect(colors.border, `page ${printed} separator`).toBe("0px");
+    expect(colors.guide, `page ${printed} guide`).toContain("data:image/svg+xml");
+  }
+});

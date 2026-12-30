@@ -208,7 +208,7 @@ export function InteractivePictureGrid({
                   onClick={() => handlePencilTap(i)}
                   disabled={hasAnswerKey && cell.correct === undefined}
                   aria-disabled={solved || isVal || isMarking ? "true" : undefined}
-                  aria-label={cell.caption ?? "dibujo"}
+                  aria-label={region.id === "p7-grid" && cell.caption === "ojo" ? "ojos" : cell.caption ?? "dibujo"}
                   data-gretel-correct={cell.correct === undefined ? undefined : String(cell.correct)}
                   aria-pressed={isVal || isMarking}
                 >
@@ -239,19 +239,13 @@ export function InteractivePictureGrid({
 
 /** Digital vowel cue: keep the printed vowel visible, but use the natural
  * on-screen action — the child taps the matching picture directly. */
-function VowelLetterLabel({
-  letter,
-  precise = false,
-}: {
-  letter: string;
-  precise?: boolean;
-}) {
+function VowelLetterLabel({ letter }: { letter: string }) {
   return (
     <span
       className="fp-ix-pick__letter"
       aria-label={`Vocal ${letter}`}
     >
-      {precise ? letter : `${letter.toUpperCase()}${letter}`}
+      {letter}
     </span>
   );
 }
@@ -391,7 +385,7 @@ export function InteractiveVowelPickOne({
           className="fp-ix-pick__row"
           style={exactColumns ? { gridTemplateColumns: `${exactColumns[0] * 100}% 1fr` } : undefined}
         >
-          <VowelLetterLabel letter={row.letter} precise={precise} />
+          <VowelLetterLabel letter={row.letter} />
           <div
             className="fp-ix-pick__cells"
             style={exactColumns ? {

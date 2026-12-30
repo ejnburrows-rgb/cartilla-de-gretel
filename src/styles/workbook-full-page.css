@@ -116,25 +116,25 @@
 
 /* Source comparison: the syllable pages use teal labels, black regular text,
  * and one guide to each printed row, rather than a vertical divider. Scope the
- * correction to the two pages compared with their original scans. */
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable > h2 {
+ * correction to the workbook page view, with three guides on page 68. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable > h2 {
   color: #199c98;
 }
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__word {
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__word {
   color: #242424;
   font-weight: 400;
   letter-spacing: 0;
 }
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__word .native-syllable__letter {
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__word .native-syllable__letter {
   min-width: 0;
   padding: 0;
 }
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__words {
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__words {
   position: relative;
   border-left: 0;
   padding-left: clamp(20px, 5cqw, 52px);
 }
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__words::before {
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view] .native-lesson-viewer__content .native-syllable__words::before {
   content: "";
   position: absolute;
   left: 0;
@@ -146,4 +146,54 @@
 }
 .lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view][data-native-page="68"] .native-lesson-viewer__content .native-syllable__words::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 43 L100 16 M0 50 L100 50 M0 57 L100 84' fill='none' stroke='%23242424' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+/* Workbook pages 4, 5 and 7 print a pair of eyes. Their shared illustration
+ * currently resolves to an unrelated single-eye master. Display the exact
+ * existing scan at its printed crop without changing the master, the answer
+ * key, or the separately approved single-eye artwork on page 1. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="4"] .fp-ix-cell[aria-label="ojos"],
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="7"] .fp-ix-cell[aria-label="ojos"],
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="5"] .am-direct-pencil__target[aria-label="ojos"] {
+  position: relative;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="4"] .fp-ix-cell[aria-label="ojos"] img,
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="7"] .fp-ix-cell[aria-label="ojos"] img,
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="5"] .am-direct-pencil__target[aria-label="ojos"] img {
+  opacity: 0;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="4"] .fp-ix-cell[aria-label="ojos"]::before,
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="7"] .fp-ix-cell[aria-label="ojos"]::before,
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="5"] .am-direct-pencil__target[aria-label="ojos"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 88%;
+  transform: translate(-50%, -50%);
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="4"] .fp-ix-cell[aria-label="ojos"]::before {
+  aspect-ratio: 186 / 65;
+  background-image: url("/cartilla/art/source/workbook/page-004.jpg");
+  background-size: 502.69% 1861.54%;
+  background-position: 96.13% 75.63%;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="5"] .am-direct-pencil__target[aria-label="ojos"]::before {
+  width: auto;
+  height: 80%;
+  max-width: 88%;
+  aspect-ratio: 160 / 100;
+  background-image: url("/cartilla/art/source/workbook/page-005.jpg");
+  background-size: 584.375% 1210%;
+  background-position: 73.81% 30%;
+}
+
+.lc-lesson-shell--fit .native-lesson-viewer[data-native-page="7"] .fp-ix-cell[aria-label="ojos"]::before {
+  aspect-ratio: 177 / 62;
+  background-image: url("/cartilla/art/source/workbook/page-007.jpg");
+  background-size: 528.25% 1951.61%;
+  background-position: 3.43% 75.78%;
 }
