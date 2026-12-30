@@ -292,7 +292,7 @@ export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { page
         </div>
         {!decorative && (
           <div className="fc-native-board__pagenum fc-replica__pagenum" aria-hidden="true">
-            {pageNumber}
+            {pageNumber - 2}
           </div>
         )}
       </div>

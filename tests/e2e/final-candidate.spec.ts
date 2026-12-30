@@ -166,7 +166,12 @@ for (const viewport of [
     for (let i = 0; i < pages.length; i++) {
       const stage = page.getByTestId('flipchart-stage');
       await expect(stage.locator('[data-native-flipchart="true"]')).toBeVisible();
-      await expect(stage.locator('.fc-native-board__pagenum')).toHaveText(String(pages[i].flipchartPage));
+      const originalSheet = stage.locator('.fc-replica__full-source');
+      if (await originalSheet.count()) {
+        await expect(stage.locator('.fc-native-board__pagenum')).toHaveCount(0);
+      } else {
+        await expect(stage.locator('.fc-native-board__pagenum')).toHaveText(String(pages[i].flipchartPage - 2));
+      }
       await expect.poll(() => stage.locator('img').evaluateAll(images => images.every(i => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0))).toBe(true);
       for (const asset of finalAssets[String(pages[i].flipchartPage)] ?? []) {
         await expect(stage.locator(`img[src="${asset.src}"]`)).toHaveCount(1);

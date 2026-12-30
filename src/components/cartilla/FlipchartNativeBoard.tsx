@@ -539,10 +539,10 @@ export function FlipchartNativeBoard({
           </>
         )}
       </div>
-      {/* Printed page number, bottom-right (book style) */}
+      {/* Source-printed numbering starts after the two PDF front-matter sheets. */}
       {!decorative && !useReplica && (
         <div className="fc-native-board__pagenum" aria-hidden="true">
-          {page.flipchartPage}
+          {page.flipchartPage - 2}
         </div>
       )}
     </article>

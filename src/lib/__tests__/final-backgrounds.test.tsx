@@ -46,3 +46,23 @@ it("active Flip Chart board omits wallpaper and preserves instructional foregrou
   expect(view.container.querySelector(".fc-native-board__page")).toBeTruthy();
   cleanup();
 });
+
+it("all 60 lesson Flip Chart boards omit wallpaper and preserve printed numbering", () => {
+  const pages = flipchart.pages.filter((page) => page.flipchartPage >= 3);
+  expect(pages.map((page) => page.flipchartPage).sort((a, b) => a - b)).toEqual(
+    Array.from({ length: 60 }, (_, index) => index + 3),
+  );
+  for (const page of pages) {
+    const view = render(<FlipchartNativeBoard page={page} />);
+    expect(view.container.querySelector(".fc-native-board")).toBeTruthy();
+    expect(view.container.querySelector(".final-page-background, .fc-final-background")).toBeNull();
+    const sourceSheet = view.container.querySelector(".fc-replica__full-source");
+    const printedNumber = view.container.querySelector(".fc-native-board__pagenum");
+    if (sourceSheet) {
+      expect(printedNumber).toBeNull(); // The original full-page image already includes its number.
+    } else {
+      expect(printedNumber?.textContent).toBe(String(page.flipchartPage - 2));
+    }
+    cleanup();
+  }
+}, 30000);

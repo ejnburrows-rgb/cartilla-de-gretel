@@ -16,6 +16,7 @@ for (const viewport of [{ width: 844, height: 390 }, { width: 568, height: 320 }
     expect(previous.x + previous.width).toBeLessThanOrEqual(box.x);
     expect((await next.boundingBox())!.x).toBeGreaterThanOrEqual(box.x + box.width);
     await next.click();
-    await expect(page.locator(".fc-replica__pagenum").first()).toHaveText("46");
+    await expect(page.getByTestId("flipchart-stage").getByTestId("flipchart-native-board")).toHaveAttribute("data-flipchart-page", "46");
+    await expect(page.locator(".fc-replica__pagenum").first()).toHaveText("44");
   });
 }
