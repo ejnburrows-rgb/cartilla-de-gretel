@@ -48,6 +48,15 @@ describe('Workbook Archetype Mapping', () => {
     expect(page17.archetypes).toContain(WorkbookArchetype.SINGLE_TARGET_SURROUNDING_PICTURES);
   });
 
+  it('records the vowel order printed on source pages 4–18', () => {
+    const sourceTargets = ['Oo', 'Aa', 'Ee', 'Ii', 'Uu'];
+    sourceTargets.forEach((target, index) => {
+      for (let page = 4 + index * 3; page <= 6 + index * 3; page++) {
+        expect(archetypeMappingForPage(page).sourceNote).toMatch(new RegExp(`vowel (?:sound )?${target}\\b`));
+      }
+    });
+  });
+
   it('aligns lesson numbers with lessonForWorkbookPage helper', () => {
     WORKBOOK_PAGE_ARCHETYPES.forEach((mapping) => {
       const expectedLesson = lessonForWorkbookPage(mapping.printedPage);

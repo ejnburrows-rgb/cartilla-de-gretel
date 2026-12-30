@@ -66,7 +66,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.PICTURE_GRID_CIRCLE_X],
     regionTypes: ['instruction', 'picture-grid'],
-    sourceNote: 'Instruction header with picture grid for initial vowel sound Aa.',
+    sourceNote: 'Instruction header with picture grid for initial vowel sound Oo.',
   },
   {
     printedPage: 5,
@@ -74,7 +74,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.SINGLE_TARGET_SURROUNDING_PICTURES],
     regionTypes: ['instruction', 'vowel-line-match'],
-    sourceNote: 'Single central vowel Aa target with surrounding pictures connected by learner lines.',
+    sourceNote: 'Single central vowel Oo target with surrounding pictures connected by learner lines.',
   },
   {
     printedPage: 6,
@@ -82,7 +82,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.HANDWRITING_TRACING_OPEN_DRAWING],
     regionTypes: ['instruction', 'writing-line', 'writing-line', 'writing-line', 'writing-line', 'instruction', 'draw-box'],
-    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Aa.',
+    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Oo.',
   },
   {
     printedPage: 7,
@@ -90,7 +90,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.PICTURE_GRID_CIRCLE_X],
     regionTypes: ['instruction', 'picture-grid'],
-    sourceNote: 'Instruction header with picture grid for initial vowel sound Ee.',
+    sourceNote: 'Instruction header with picture grid for initial vowel sound Aa.',
   },
   {
     printedPage: 8,
@@ -98,7 +98,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.SINGLE_TARGET_SURROUNDING_PICTURES],
     regionTypes: ['instruction', 'vowel-line-match'],
-    sourceNote: 'Single central vowel Ee target with surrounding pictures connected by learner lines.',
+    sourceNote: 'Single central vowel Aa target with surrounding pictures connected by learner lines.',
   },
   {
     printedPage: 9,
@@ -106,7 +106,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.HANDWRITING_TRACING_OPEN_DRAWING],
     regionTypes: ['instruction', 'writing-line', 'writing-line', 'writing-line', 'writing-line', 'instruction', 'draw-box'],
-    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Ee.',
+    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Aa.',
   },
   {
     printedPage: 10,
@@ -114,7 +114,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.PICTURE_GRID_CIRCLE_X],
     regionTypes: ['instruction', 'picture-grid'],
-    sourceNote: 'Instruction header with picture grid for initial vowel sound Ii.',
+    sourceNote: 'Instruction header with picture grid for initial vowel sound Ee.',
   },
   {
     printedPage: 11,
@@ -122,7 +122,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.SINGLE_TARGET_SURROUNDING_PICTURES],
     regionTypes: ['instruction', 'vowel-line-match'],
-    sourceNote: 'Single central vowel Ii target with surrounding pictures connected by learner lines.',
+    sourceNote: 'Single central vowel Ee target with surrounding pictures connected by learner lines.',
   },
   {
     printedPage: 12,
@@ -130,7 +130,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.HANDWRITING_TRACING_OPEN_DRAWING],
     regionTypes: ['instruction', 'writing-line', 'writing-line', 'writing-line', 'writing-line', 'instruction', 'draw-box'],
-    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Ii.',
+    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Ee.',
   },
   {
     printedPage: 13,
@@ -138,7 +138,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.PICTURE_GRID_CIRCLE_X],
     regionTypes: ['instruction', 'picture-grid'],
-    sourceNote: 'Instruction header with picture grid for initial vowel sound Oo.',
+    sourceNote: 'Instruction header with picture grid for initial vowel sound Ii.',
   },
   {
     printedPage: 14,
@@ -146,7 +146,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.SINGLE_TARGET_SURROUNDING_PICTURES],
     regionTypes: ['instruction', 'vowel-line-match'],
-    sourceNote: 'Single central vowel Oo target with surrounding pictures connected by learner lines.',
+    sourceNote: 'Single central vowel Ii target with surrounding pictures connected by learner lines.',
   },
   {
     printedPage: 15,
@@ -154,7 +154,7 @@ export const WORKBOOK_PAGE_ARCHETYPES: readonly WorkbookPageArchetypeMapping[] =
     sourceStatus: 'AVAILABLE',
     archetypes: [WorkbookArchetype.HANDWRITING_TRACING_OPEN_DRAWING],
     regionTypes: ['instruction', 'writing-line', 'writing-line', 'writing-line', 'writing-line', 'instruction', 'draw-box'],
-    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Oo.',
+    sourceNote: 'Letter tracing/writing rows and open drawing box for vowel Ii.',
   },
   {
     printedPage: 16,
