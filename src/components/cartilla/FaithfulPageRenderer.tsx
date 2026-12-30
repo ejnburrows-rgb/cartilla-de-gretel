@@ -328,6 +328,26 @@ function printedInstruction(text: string, pageNumber?: number): ReactNode {
   ));
 }
 
+// Explicitly source-checked passage emphasis. Page 41 deliberately has no
+// bold passage word even though its link-word frame contains "también".
+const PRINTED_STORY_EMPHASIS: Partial<Record<number, readonly string[]>> = {
+  21: ["y"], 25: ["yo"], 29: ["es", "de", "un", "está", "en", "la", "el"],
+  33: ["tiene", "patio", "no"], 37: ["son", "están"], 45: ["esa", "a"],
+  49: ["del"], 53: ["alto", "con", "bueno"], 61: ["bien"], 73: ["hay"],
+};
+
+function printedReadingSentence(sentence: string, pageNumber?: number): ReactNode {
+  const words = pageNumber === undefined ? undefined : PRINTED_STORY_EMPHASIS[pageNumber];
+  if (!words) return sentence;
+  // Unicode letter tokens preserve all original punctuation, accents and case;
+  // an emphasized word never matches the inside of another word (es/Ese).
+  return sentence.split(/([\p{L}\p{M}]+)/u).map((part, index) =>
+    words.includes(part.toLocaleLowerCase("es")) ? (
+      <strong key={index} className="fp-reading-emphasis">{part}</strong>
+    ) : part,
+  );
+}
+
 function RegionView({
   region,
   interactive,
@@ -568,7 +588,7 @@ function RegionView({
             // A printed line that ends mid-sentence runs on into the next one,
             // so a narrow page can let the passage flow (faithful-page.css).
             <Fragment key={i}>
-              <p data-runs-on={/[.?!…]$/.test(sentence.trim()) ? undefined : ""}>{sentence}</p>{" "}
+              <p data-runs-on={/[.?!…]$/.test(sentence.trim()) ? undefined : ""}>{printedReadingSentence(sentence, pageNumber)}</p>{" "}
             </Fragment>
           ))}
         </div>

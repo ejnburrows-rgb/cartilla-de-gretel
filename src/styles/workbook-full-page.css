@@ -286,3 +286,7 @@
   font-weight: 400;
   color: #2c2b28;
 }
+/* Bold words within these passages follow individually checked source pages. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .fp-region--reading-sentences .fp-reading-emphasis {
+  font-weight: 700;
+}
