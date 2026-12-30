@@ -335,6 +335,14 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
             radius: getComputedStyle(el).borderRadius,
           }));
           expect(style).toEqual({ color: "rgb(44, 43, 40)", background: "rgb(247, 251, 249)", radius: "0px" });
+          const size = await smallFrame.evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            const parent = el.parentElement!.getBoundingClientRect();
+            return { ratio: box.width / parent.width, overflow: el.scrollWidth > el.clientWidth + 1 };
+          });
+          expect(size.ratio).toBeGreaterThan(0.2);
+          expect(size.ratio).toBeLessThan(0.22);
+          expect(size.overflow).toBe(false);
         }
         const typography = await viewer.locator(".fp-native-vocab > span").first().evaluate((el) => ({
           align: getComputedStyle(el).justifyItems,

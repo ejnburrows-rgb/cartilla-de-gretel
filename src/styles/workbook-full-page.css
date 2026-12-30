@@ -312,6 +312,9 @@
 }
 /* On the first two reading pages the source has a small pale frame. */
 .lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is([data-native-page="21"], [data-native-page="25"]) .native-lesson-viewer__content .fp-native-sight-word {
+  box-sizing: border-box;
+  width: 21%;
+  min-width: 0;
   border-color: #72a9a2;
   border-radius: 0;
   background: #f7fbf9;
