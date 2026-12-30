@@ -398,3 +398,21 @@
   mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
   mask-composite: intersect;
 }
+
+/* Restore sheet 12's cropped balloon and printed sound from the existing scan. */
+.fc-replica[data-replica-page="12"] .fc-replica__canvas::after {
+  content: "";
+  position: absolute;
+  left: calc(265 * var(--u));
+  top: calc(12 * var(--u));
+  width: calc(300 * var(--u));
+  height: calc(165 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+  background: url("/cartilla/art/hd/flipchart/page-012.jpg") 37.857% 0.993% / 333.333% 839.06% no-repeat;
+  mix-blend-mode: multiply;
+}
+/* Exclude a sliver of the unrelated figure below the source scene. */
+.fc-replica[data-replica-page="12"] .fc-replica__art--scene {
+  clip-path: inset(calc(var(--clip-t) * var(--u)) calc(var(--clip-r) * var(--u)) calc(58 * var(--u)) calc(var(--clip-l) * var(--u)));
+}

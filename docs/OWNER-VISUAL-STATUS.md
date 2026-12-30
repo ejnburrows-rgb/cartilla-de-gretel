@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Flip Chart sheet 12 source crop · Unpublished
+
+Compared sheet 12 (printed page 10) directly with its registered HD source. The existing scene asset clips the top of the red balloon and the end of the printed “Pppp...” sound, and includes a small fragment from the neighboring illustration below the nest. A page-scoped overlay restores the missing top and sound from the existing source scan, while a slightly tighter scene clip removes the stray fragment. The scene master, picture controls, page numbering and other sheets remain unchanged. This is a targeted correction, not full source-fidelity approval.
+
+Four local Chromium checks passed at simulated 390 × 844 and 1366 × 900: sheet 12 checks the rendered red balloon top, end of the printed sound and absence of the black fragment by screenshot pixels, confirms the source image decodes, retains its five picture buttons and checks that adjacent sheet 11 has no overlay. Existing sheet 33 source-moon checks also passed at both sizes. Eighteen focused Flip Chart unit tests, typecheck, policy checks and a local `vite build` with simulated service settings passed; the changed test lint passed with the formatting rule disabled because the existing file has pre-existing formatting violations. The first test run used an incorrect expected decoded source width of 1444; the actual 2550-pixel width was checked and the rerun passed. These checks use reduced motion; animation, audio, physical devices and full visual acceptance remain untested.
+
 ### 2026-12-30 · Writing help · Unpublished
 
 The writing-line help previously told pupils to follow points in order even on freehand canvases without point sequences. It now asks them to observe and write the example letter, which applies to both guided and freehand work. No tracing, canvas, completion or stored-work behavior changed.

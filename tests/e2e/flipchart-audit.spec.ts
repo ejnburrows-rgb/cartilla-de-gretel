@@ -109,3 +109,91 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 
     expect(await other.evaluate((canvas) => getComputedStyle(canvas, "::after").content)).toBe("none");
   });
 }
+
+for (const viewport of [
+  { width: 390, height: 844 },
+  { width: 1366, height: 900 },
+]) {
+  test(`sheet 12 restores the clipped balloon and sound at ${viewport.width}px`, async ({
+    page,
+  }, testInfo) => {
+    await page.setViewportSize(viewport);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/cartilla/presentar/1?sheets=12", { waitUntil: "domcontentloaded" });
+    const board = page
+      .locator('[data-testid="flipchart-native-board"][data-flipchart-page="12"]')
+      .first();
+    await expect(board).toBeVisible();
+    await board.locator("img").evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
+    });
+    const canvas = board.locator(".fc-replica__canvas");
+    const overlay = await canvas.evaluate(async (element) => {
+      const style = getComputedStyle(element, "::after");
+      const source = new Image();
+      source.src = "/cartilla/art/hd/flipchart/page-012.jpg";
+      await source.decode();
+      return {
+        background: style.backgroundImage,
+        pointerEvents: style.pointerEvents,
+        width: source.naturalWidth,
+      };
+    });
+    expect(overlay.background).toContain("page-012.jpg");
+    expect(overlay.pointerEvents).toBe("none");
+    expect(overlay.width).toBe(2550);
+    await expect(board.getByRole("button", { name: "Escuchar el nombre del dibujo" })).toHaveCount(
+      5,
+    );
+    await expect(board.locator('img[alt="Ilustración de la página 12"]').first()).toBeVisible();
+
+    // These source features are absent from the old clipped image: the red
+    // top of the balloon and the end of its printed Pppp… sound. The small
+    // unrelated black fragment below the nest must also remain cropped out.
+    const { createCanvas, loadImage } = await import("@napi-rs/canvas");
+    const image = await loadImage(
+      await board.screenshot({
+        path: testInfo.outputPath(`sheet-12-${viewport.width}.png`),
+        animations: "disabled",
+      }),
+    );
+    const pixels = createCanvas(image.width, image.height);
+    const ctx = pixels.getContext("2d");
+    ctx.drawImage(image, 0, 0);
+    const fraction = (
+      bounds: [number, number, number, number],
+      predicate: (r: number, g: number, b: number) => boolean,
+    ) => {
+      const [x, y, right, bottom] = bounds;
+      const left = Math.floor(x * image.width),
+        top = Math.floor(y * image.height);
+      const width = Math.max(1, Math.floor(right * image.width) - left),
+        height = Math.max(1, Math.floor(bottom * image.height) - top);
+      const data = ctx.getImageData(left, top, width, height).data;
+      let matches = 0;
+      for (let i = 0; i < data.length; i += 4)
+        if (predicate(data[i]!, data[i + 1]!, data[i + 2]!)) matches++;
+      return matches / (width * height);
+    };
+    expect(
+      fraction([0.27, 0.024, 0.42, 0.041], (r, g, b) => r > 100 && r > g * 1.7 && r > b * 1.5),
+    ).toBeGreaterThan(0.15);
+    expect(
+      fraction([0.5, 0.045, 0.55, 0.077], (r, g, b) => Math.max(r, g, b) < 100),
+    ).toBeGreaterThan(0.015);
+    expect(fraction([0.12, 0.398, 0.16, 0.408], (r, g, b) => Math.max(r, g, b) < 100)).toBeLessThan(
+      0.01,
+    );
+
+    await page.goto("/cartilla/presentar/1?sheets=11", { waitUntil: "domcontentloaded" });
+    const neighbor = page
+      .locator(
+        '[data-testid="flipchart-native-board"][data-flipchart-page="11"] .fc-replica__canvas',
+      )
+      .first();
+    await expect(neighbor).toBeVisible();
+    expect(await neighbor.evaluate((element) => getComputedStyle(element, "::after").content)).toBe(
+      "none",
+    );
+  });
+}
