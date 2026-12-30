@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Writing help · Unpublished
+
+The writing-line help previously told pupils to follow points in order even on freehand canvases without point sequences. It now asks them to observe and write the example letter, which applies to both guided and freehand work. No tracing, canvas, completion or stored-work behavior changed.
+
+A local Chromium test dispatched a guidance cue to both the page-6 guided O and freehand o and verified the correct activity-specific response; the independent freehand save/reload test also passed. Seventy-five focused guidance, handwriting and drawing unit tests and typecheck passed. Changed-file lint had no errors and two existing warnings in `GretelActivity`. This verifies the guidance event, not spoken audio or physical-device accessibility.
+
 ### 2026-12-30 · Writing completion feedback · Unpublished
 
 Freehand handwriting no longer calls the pupil's writing a drawing. Its completion message is the ungraded “¡Terminaste de escribir!” and its edit action is “Seguir escribiendo”; actual drawing activities retain their existing wording. Completion rules and stored state did not change.
