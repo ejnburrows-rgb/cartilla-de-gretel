@@ -286,6 +286,8 @@ describe("usePianoListening", () => {
       const rec = FakeRecognition.instances.at(-1)!;
       act(() => rec.onerror?.({ error }));
       expect(result.current.problem).toBe(problem);
+      expect(result.current.status).toBe("idle");
+      expect(rec.abort).toHaveBeenCalledOnce();
     }
   });
 

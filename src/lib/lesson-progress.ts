@@ -117,27 +117,33 @@ function writePages(value: Record<string, string[]>) {
   }
 }
 
+// The two E activities now require an additional answer. Keep previous
+// records and individual marks intact, but only accept current completion.
+function completionKey(pageNumber: number) {
+  return pageNumber === 10 || pageNumber === 11 ? `${pageNumber}:elote` : String(pageNumber);
+}
+
 export function getCompletedPageActivities(pageNumber: number): string[] {
-  const list = readPages()[String(pageNumber)];
+  const list = readPages()[completionKey(pageNumber)];
   return Array.isArray(list) ? list.filter((id) => typeof id === "string") : [];
 }
 
 export function markPageActivityCompleted(pageNumber: number, activityId: string) {
   const all = readPages();
-  const rawList = all[String(pageNumber)];
+  const rawList = all[completionKey(pageNumber)];
   const list = new Set(Array.isArray(rawList) ? rawList : []);
   if (list.has(activityId)) return;
   list.add(activityId);
-  all[String(pageNumber)] = [...list];
+  all[completionKey(pageNumber)] = [...list];
   writePages(all);
 }
 
 export function unmarkPageActivityCompleted(pageNumber: number, activityId: string) {
   const all = readPages();
-  const rawList = all[String(pageNumber)];
+  const rawList = all[completionKey(pageNumber)];
   const list = Array.isArray(rawList) ? rawList : [];
   if (!list.includes(activityId)) return;
-  all[String(pageNumber)] = list.filter((id) => id !== activityId);
+  all[completionKey(pageNumber)] = list.filter((id) => id !== activityId);
   writePages(all);
 }
 

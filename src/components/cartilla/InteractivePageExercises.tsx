@@ -85,7 +85,9 @@ export function InteractivePictureGrid({
   const screenCount = pageSize ? Math.ceil(cells.length / pageSize) : 1;
   const firstCell = pageSize ? pictureScreen * pageSize : 0;
   const visibleCells = pageSize ? cells.slice(firstCell, firstCell + pageSize) : cells;
-  const [solved, setSolved] = useActivityState("solved", false);
+  // A pre-elote solve on page 10 still has one picture left. Reuse the
+  // validated marks below without restoring the old completion flag.
+  const [solved, setSolved] = useActivityState(region.id === "p10-grid" ? "solved-elote" : "solved", false);
   const [validated, setValidated] = useActivityState<Set<number>>("validated", new Set());
   const [attempts, setAttempts] = useState(0);
 

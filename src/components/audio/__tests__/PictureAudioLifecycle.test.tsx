@@ -20,6 +20,21 @@ describe("passive picture audio feedback", () => {
     status("failed");
     expect(screen.queryByRole("status")).toBeNull();
   });
+  it("clears temporary feedback three seconds after the latest missing clip", () => {
+    vi.useFakeTimers();
+    try {
+      render(<PictureAudioLifecycle />);
+      status("missing-recording");
+      act(() => vi.advanceTimersByTime(2000));
+      status("missing-recording");
+      act(() => vi.advanceTimersByTime(1000));
+      expect(screen.getByRole("status")).toBeDefined();
+      act(() => vi.advanceTimersByTime(2000));
+      expect(screen.queryByRole("status")).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
   it("retains honest missing-recording feedback", () => {
     render(<PictureAudioLifecycle />);
     status("missing-recording");

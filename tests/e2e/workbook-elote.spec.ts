@@ -57,8 +57,16 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
 
     test("page 10: elote is needed to finish, saves, and leads to page 11", async ({ page }) => {
       test.setTimeout(90_000);
+      await page.addInitScript(() => {
+        if (localStorage.getItem("cartilla.page-completion.v1")) return;
+        localStorage.setItem("cartilla.page-completion.v1", JSON.stringify({ 10: ["page-10-p10-grid"] }));
+        localStorage.setItem("cartilla.activity-state.v1:page-10-p10-grid:solved", "true");
+        localStorage.setItem("cartilla.activity-state.v1:page-10-p10-grid:validated", "[0]");
+      });
       const viewer = await openPage(page, 4, 0, 10);
-      const others = ["elefante", "escalera", "erizo", "escoba", "estrella", "escuela", "espejo"];
+      await expect(viewer).toHaveAttribute("data-page-complete", "false");
+      await expect(viewer.getByRole("button", { name: "elefante", exact: true })).toHaveAttribute("aria-pressed", "true");
+      const others = ["escalera", "erizo", "escoba", "estrella", "escuela", "espejo"];
       for (const name of others) {
         const picture = viewer.getByRole("button", { name, exact: true });
         await picture.click();
@@ -67,6 +75,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
       await expect(viewer).toHaveAttribute("data-page-complete", "false");
       const elote = viewer.getByRole("button", { name: "elote", exact: true });
       await elote.click();
+      await expect(page.locator(".picture-audio-status")).toContainText("aún no está disponible");
       await expect(elote).toHaveAttribute("aria-pressed", "true", { timeout: 8000 });
       await expect(viewer).toHaveAttribute("data-page-complete", "true", { timeout: 8000 });
       await expectSilentCorn(page);

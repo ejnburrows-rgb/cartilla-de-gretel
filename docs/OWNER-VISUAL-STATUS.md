@@ -1,5 +1,40 @@
 # OWNER VISUAL STATUS — LA CARTILLA DE GRETEL
 
+## 2026-12-30 · Classroom trial • Unpublished
+
+[Execution queue #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877#issuecomment-8176926004) · [Branch inventory](consolidation/branch-current.csv)
+
+The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
+
+### Recover
+
+All 279 starting branches are in the inventory. 41 integrated, 5 selected for recovery, 23 incomplete, 26 duplicates, 172 superseded, 9 protected and 3 rejected. The remote stopped listing the #1351 source during review. Its commits are in the trial, leaving 278 remote heads including 40 integrated. No branches were removed by this recovery.
+
+Comparison columns reflect the opening snapshot. The last three columns account for the updated trial before this recovery. We compared merge bases, file contents, history, three-way results, overlapping work and PR review records, then examined ambiguous changes. Integrated includes equivalent behavior. Superseded describes the choice of current implementation, not permission to discard older files. Incomplete includes supplemental tests and optional optimizations. Missing PR or review records confer no approval.
+
+| Area | Observed or recovered | Remaining check |
+| --- | --- | --- |
+| Cover and Workbook | Cover opens lessons. Full Page and optional Digital Focus retained. Restored canonical scan lookup from #1324. [Desktop](proofs/classroom-readiness/trial-20261230-final-desktop.png) | 88 scans. Keep 86–87 unavailable until original scans exist. |
+| Pencil and progress | Answers, writing, lines, wrong-mark erasure and navigation survived the tested transitions. Prior correct E marks survive. Old completion alone cannot skip elote. Recovered resume and storage-failure tests. | Check pencil contact and page turns on physical devices. |
+| Students and teachers | Simulated assigned student earned completion and resumed after reload. Restored assignment retry and local calendar due dates. | Confirm a full teacher-to-student session on classroom hardware. |
+| Rotafolio | #1351 colors and landscape controls retained. The sheet grew from 158 to 324 CSS pixels high at 844 × 390. [Before](proofs/classroom-readiness/trial-20261230-before-rota.png) · [After](proofs/classroom-readiness/trial-20261230-final-rota.png) | All 60 lesson sheets (3–62) opened with no broken visible images across 24 lessons. Lesson 0 sheets 1–2 decoded separately as source files. Visual approval remains open. |
+| Artwork | Recovered two bee motion files and the [sheet 6 elephant](proofs/classroom-readiness/trial-20261230-final-elephant.png) from #1326 against existing stills. No master changes. | Six other motion entries stay on hold for source matching. |
+| Gretel recordings | 161 of 200 picture keys match approved files. Chromium reported playback through the end of nido. Elote remained silent. Its [phone notice](proofs/classroom-readiness/trial-20261230-final-feedback.png) clears after three seconds and leaves controls usable. | 39 unmatched keys include scene identifiers, ojo and elote. Reconcile with approved originals and listen separately. |
+| Games | Cow visibility, Chano completion, Mariposas rounds, Speed Reader and simulated Piano tested. Piano retries after interrupted input without losing confirmed keys. | Verify physical microphone and sound. Cow still needs a full playthrough. |
+| Tutor | Preserved [#1073](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1073) separately under the Tutor hold. No classroom Tutor enabled. | Resolve Lesson 1 playable counts against recordings before evaluating avatar, board and remaining lessons. |
+
+### Verify
+
+Local production-mode build and TypeScript passed. Two focused unit runs passed 160 and 99 checks. The assembled Chromium run passed 59 checks. After subsequent feedback and saved-progress fixes, 16 targeted checks passed, including both phone and laptop E pages. These runs overlap. The assigned-student flow used a separate simulated backend. Changed-file lint with the formatting rule excluded reported nine warnings and zero errors. Screenshots show local layouts. No physical device, independent review, production acceptance or performance benchmark is implied.
+
+### Finish
+
+Resolve the second address and confirm the release safeguard independently. Check the physical classroom flows and remaining recordings before a release decision. No changes to main, automatic publication settings, Supabase, frozen work or Mariposas assets.
+
+---
+
+## Earlier history
+
 > Historical snapshot from November 2026. See [OWNER-STATUS.md](../OWNER-STATUS.md) for the current classroom review.
 
 **Repository:** `https://github.com/ejnburrows-rgb/cartilla-de-gretel`  

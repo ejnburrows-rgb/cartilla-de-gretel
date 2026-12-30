@@ -321,15 +321,13 @@ export function usePianoListening({
         setProcessing("unavailable");
       }
       setProblem(mapped);
-      if (mapped !== "no-speech") {
-        // Permission, device or service problems: release the microphone now
-        // instead of waiting for the browser's own end event.
-        failed = true;
-        detach("abort");
-        onInterimRef.current?.("");
-        onSoundRef.current?.(false);
-        setStatus("idle");
-      }
+      // A no-speech error can arrive without an end event. Release this
+      // attempt now so the next press starts listening instead of stopping it.
+      failed = true;
+      detach("abort");
+      onInterimRef.current?.("");
+      onSoundRef.current?.(false);
+      setStatus("idle");
     };
     recognition.onend = () => {
       if (!current()) return;

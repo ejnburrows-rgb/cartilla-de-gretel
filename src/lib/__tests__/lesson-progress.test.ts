@@ -56,6 +56,22 @@ describe("lesson-progress", () => {
     });
   });
 
+  it("requires the revised E activities without erasing the previous record or other pages", () => {
+    const key = learnerStorageKey("cartilla.page-completion.v1");
+    const old = { 9: ["prior"], 10: ["page-10-p10-grid"], 11: ["page-11-p11-match"] };
+    localStorage.setItem(key, JSON.stringify(old));
+    for (const page of [10, 11] as const) {
+      const id = old[page][0];
+      expect(getCompletedPageActivities(page)).toEqual([]);
+      markPageActivityCompleted(page, id);
+      expect(getCompletedPageActivities(page)).toEqual([id]);
+      unmarkPageActivityCompleted(page, id);
+      expect(getCompletedPageActivities(page)).toEqual([]);
+    }
+    expect(getCompletedPageActivities(9)).toEqual(["prior"]);
+    expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject(old);
+  });
+
   it("resetProgress clears everything", () => {
     markLessonCompleted(1);
     markLessonCompleted(2);

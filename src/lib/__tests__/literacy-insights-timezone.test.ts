@@ -21,9 +21,7 @@ describe("literacy-insights timezone behavior", () => {
       [{ lesson_id: "8", due_at: dueAtStr }],
       localEndMs,
     );
-    expect(
-      notOverdue.attention.find((item) => item.key === "assignment-8"),
-    ).toBeUndefined();
+    expect(notOverdue.attention.find((item) => item.key === "assignment-8")).toBeUndefined();
 
     const overdue = buildStudentLearningInsight(
       [],
@@ -46,4 +44,19 @@ describe("literacy-insights timezone behavior", () => {
     expect(d.getHours()).toBe(0);
     expect(d.getMinutes()).toBe(0);
   });
+});
+
+describe("calendar due dates", () => {
+  it.each(["2026-10-16", "2026-03-08", "2026-11-01"])(
+    "keeps %s current through the local day, including a clock change",
+    (due_at) => {
+      const nextDay = new Date(due_at + "T00:00:00");
+      nextDay.setDate(nextDay.getDate() + 1);
+      const flagAt = (now: number) =>
+        buildStudentLearningInsight([], new Set(), [{ lesson_id: "9", due_at }], now)
+          .attention.find((item) => item.key === "assignment-9");
+      expect(flagAt(nextDay.getTime() - 1)).toBeUndefined();
+      expect(flagAt(nextDay.getTime())?.reason).toContain("vencida");
+    },
+  );
 });

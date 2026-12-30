@@ -296,15 +296,17 @@ export function buildStudentLearningInsight(
     const lessonId = assignmentLessonId(assignment);
     if (!lessonId || completedLessonIds.has(lessonId)) continue;
     const lessonEvents = sortedEvents.filter((event) => event.lesson_id === lessonId);
-    const dueAt = assignmentDueAt(assignment);
+    const rawDueAt = assignmentDueAt(assignment);
+    // Calendar dates belong to the local school day. Timestamps already carry
+    // the assignment's start instant and must keep their original offset.
+    const dateOnly = rawDueAt && /^\d{4}-\d{2}-\d{2}$/.test(rawDueAt);
+    const dueAt = dateOnly ? `${rawDueAt}T00:00:00` : rawDueAt;
     let overdue = false;
     if (dueAt) {
-      // dueAt was saved by parsing the chosen date as local midnight (i.e. dueAt + "T00:00:00").
-      // Since new Date(dueAt).getTime() already points to the precise local midnight when it was created,
-      // the end of that local day is exactly 24 hours (minus 1 ms) later.
-      const localMidnightTime = new Date(dueAt).getTime();
-      const localEndTime = localMidnightTime + 24 * 60 * 60 * 1000 - 1;
-      overdue = localEndTime < now;
+      const nextDay = new Date(dueAt);
+      if (dateOnly) nextDay.setDate(nextDay.getDate() + 1);
+      else nextDay.setTime(nextDay.getTime() + 24 * 60 * 60 * 1000);
+      overdue = now >= nextDay.getTime();
     }
     if (!overdue && lessonEvents.length === 0) continue;
     const entry = catalogEntry(lessonId);

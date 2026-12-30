@@ -1302,7 +1302,7 @@ html.student-pencil.a11y-xlarge body {
 
 /* Tonight demo: approved lc-* system. */
 
-.picture-audio-status { position: fixed; left: 1rem; bottom: 1rem; z-index: 100; max-width: min(28rem, calc(100vw - 2rem)); padding: .65rem 1rem; border-radius: .75rem; background: #fffaf0; color: #413325; box-shadow: 0 2px 12px #0002; font-size: .95rem; }
+.picture-audio-status { position: fixed; pointer-events: none; left: 1rem; bottom: calc(4rem + env(safe-area-inset-bottom, 0px)); z-index: 100; max-width: min(28rem, calc(100vw - 2rem)); padding: .65rem 1rem; border-radius: .75rem; background: #fffaf0; color: #413325; box-shadow: 0 2px 12px #0002; font-size: .95rem; }
 
 
 /* ===== Butterfly Garden (mariposas-p) — namespaced bfg-* tokens/utilities ===== */

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { AllStats } from "../../src/lib/exercise-stats";
 import fs from 'node:fs';
 import { drawLine } from './support/draw-line';
 import layouts from '../../src/data/page-layouts.json' with { type: "json" };
@@ -62,11 +63,11 @@ test('p2 uses shared pencil feedback, stays keyboard accessible, and restores co
   }
 
   await expect(viewer).toHaveAttribute('data-page-complete', 'true');
-  const stats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
-  const result = Object.values(stats['1']).find((s: any) => s.meta?.exercise?.startsWith('vowel_pick_one')) as any;
+  const stats: AllStats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
+  const result = Object.values(stats['1']).find(s => String(s.meta?.exercise).startsWith('vowel_pick_one'))!;
   expect(result.hits).toBe(5);
   expect(result.attempts).toBe(6);
-  expect(result.meta.completed).toBe(true);
+  expect(result.meta?.completed).toBe(true);
   await page.screenshot({ path: 'verification-screenshots/p0-p2-pencil-feedback.png', fullPage: true });
 
   await page.reload();
@@ -88,7 +89,6 @@ test('p5 example + five answers; a wrong try, reload and return never strand com
   await expect(viewer).toHaveAttribute('data-native-page', '4');
   await viewer.getByTestId('button-next').click();
   await expect(viewer).toHaveAttribute('data-native-page', '5');
-  const next = viewer.getByTestId('button-next');
   await expect(viewer.getByRole('button', { name: 'ola', exact: true })).toHaveAttribute('data-example', 'true');
   await expect(viewer.getByRole('button', { name: 'ola', exact: true })).toHaveAttribute('aria-pressed', 'true');
   const vowel = viewer.locator('.am-direct-pencil__center');
@@ -117,20 +117,16 @@ test('p5 example + five answers; a wrong try, reload and return never strand com
   const last = viewer.getByRole('button', { name: 'oso', exact: true }); await drawLine(page, vowel, last);
   await expect(last).toHaveAttribute('aria-pressed', 'true');
   await expect(viewer).toHaveAttribute('data-page-complete', 'true');
-  const stats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
-  const result = Object.values(stats['2']).find((s: any) => s.meta?.exercise?.startsWith('pencil_line_2:p5')) as any;
+  const stats: AllStats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
+  const result = Object.values(stats['2']).find(s => String(s.meta?.exercise).startsWith('pencil_line_2:p5'))!;
   // No Gretel help exists on lesson pages, so finishing after one wrong try is the child's own success.
   expect(result.meta).toMatchObject({ outcome: 'independent-success', completed: true, assisted: false });
   expect(result.hits).toBe(5); expect(result.attempts).toBe(6);
-  // Advance the browser clock beyond the former delayed-reset window.
-  await page.clock.install(); await page.clock.fastForward(10000);
-  await expect(last).toHaveAttribute('aria-pressed', 'true');
-  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
-  await page.screenshot({ path: 'verification-screenshots/p0-p5-assisted-complete.png', fullPage: true });
-  await next.click();
-  await expect(viewer).toHaveAttribute('data-native-page', '6');
+  // Completing this page starts the existing automatic turn after 1.6 seconds.
+  // A second Next press would skip page 6 and open the final review.
+  await expect(viewer).toHaveAttribute('data-native-page', '6', { timeout: 10_000 });
   await expect(viewer).toHaveAttribute('data-page-complete', 'false');
-  await viewer.getByRole('button', { name: /Anterior/ }).click();
+  await viewer.getByTestId('button-prev').click();
   await expect(viewer).toHaveAttribute('data-native-page', '5');
   await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   await page.reload();
