@@ -141,7 +141,7 @@ test.describe("Teacher + Flip Chart Pre-Final Regression", () => {
     // Print all
     await page.goto("/cartilla/imprimir/all");
     await expect(page.locator("text=Cuaderno completo")).toBeVisible();
-    await expect(page.locator("section.workbook-print-sheet")).toHaveCount(90);
+    await expect(page.locator("section.workbook-print-sheet")).toHaveCount(88);
 
     const header = page.locator("header.no-print");
     await expect(header).toBeVisible();

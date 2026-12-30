@@ -64,13 +64,19 @@ test.describe("Teacher Print/Report Readiness", () => {
   });
 
   test("renders print views and verifies print CSS", async ({ page }) => {
+    test.setTimeout(120_000);
     await page.goto("/cartilla/imprimir/all");
 
     // First verify normal view elements
     await expect(page.locator("text=Cuaderno completo")).toBeVisible();
 
     // Wait for the printable sheets to load and assert their count
-    await expect(page.locator("section.workbook-print-sheet")).toHaveCount(90);
+    await expect(page.locator("section.workbook-print-sheet")).toHaveCount(88);
+    const labels = await page.locator("section.workbook-print-sheet").evaluateAll(sheets =>
+      sheets.map(sheet => sheet.getAttribute("aria-label")),
+    );
+    expect(labels.slice(83, 87)).toEqual(["Hoja 84", "Hoja 85", "Hoja 88", "Hoja 89"]);
+    await expect(page.getByRole("status")).toContainText("86 y 87 no existen");
     // Wait for the button to become enabled, verifying readiness
     await expect(page.getByRole("button", { name: /Imprimir/i })).toBeEnabled({ timeout: 15000 });
 
@@ -85,5 +91,41 @@ test.describe("Teacher Print/Report Readiness", () => {
 
     // Under print CSS, `.no-print` elements should be hidden, rather than conditionally skipping
     await expect(header).toBeHidden();
+    const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+    expect(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length).toBe(88);
+  });
+
+  test("lesson print ranges skip nonexistent pages on phone and laptop", async ({ page }, testInfo) => {
+    for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+      await page.setViewportSize(viewport);
+      for (const [lesson, labels] of [
+        [23, ["Hoja 83", "Hoja 84", "Hoja 85"]],
+        [24, ["Hoja 88", "Hoja 89", "Hoja 90"]],
+      ] as const) {
+        await page.goto(`/cartilla/imprimir/${lesson}`);
+        await expect(page.locator("section.workbook-print-sheet")).toHaveCount(3);
+        expect(await page.locator("section.workbook-print-sheet").evaluateAll(sheets =>
+          sheets.map(sheet => sheet.getAttribute("aria-label")),
+        )).toEqual(labels);
+        await expect(page.getByRole("button", { name: "Imprimir 3 páginas" })).toBeEnabled({ timeout: 30000 });
+        await expect(page.getByRole("status")).toContainText("86 y 87 no existen");
+      }
+      await expect.poll(() => page.locator(".workbook-print-sheet img").first().evaluate(image => getComputedStyle(image).opacity)).toBe("1");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      await page.screenshot({ path: testInfo.outputPath(`lesson-24-${viewport.width}.png`) });
+    }
+  });
+
+  test("failed page images disable printing until a successful reload", async ({ page }) => {
+    const failImages = (route: import("@playwright/test").Route) =>
+      route.request().resourceType() === "image" ? route.abort() : route.continue();
+    await page.route("**/*", failImages);
+    await page.goto("/cartilla/imprimir/1");
+    await expect(page.getByRole("status")).toContainText("No se pudieron cargar las páginas", { timeout: 30000 });
+    await expect(page.getByRole("button", { name: "Imprimir 3 páginas" })).toBeDisabled();
+    await page.unroute("**/*", failImages);
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Imprimir 3 páginas" })).toBeEnabled({ timeout: 30000 });
+    await expect(page.getByRole("status")).toContainText("Todas las páginas disponibles están listas");
   });
 });

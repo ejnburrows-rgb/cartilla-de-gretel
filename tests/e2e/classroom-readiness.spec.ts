@@ -149,6 +149,6 @@ test('print every page of a lesson; PDF and download use complete visible conten
   await page.emulateMedia({media:'screen'});
   await page.locator('select').selectOption('24');
   await expect(page).toHaveURL(/imprimir\/24/);
-  await expect(page.locator('.workbook-print-sheet')).toHaveCount(4);
-  await expect(page.getByRole('button',{name:'Imprimir 4 páginas'})).toBeEnabled({timeout:30000});
+  await expect(page.locator('.workbook-print-sheet')).toHaveCount(3);
+  await expect(page.getByRole('button',{name:'Imprimir 3 páginas'})).toBeEnabled({timeout:30000});
 });

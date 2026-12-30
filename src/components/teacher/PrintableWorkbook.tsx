@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Printer, ArrowLeft } from "lucide-react";
 import { CATALOG } from "@/lib/lesson-catalog";
 import { parsePageRange } from "@/lib/workbook-source";
+import { isWorkbookPageSourceBlocked } from "@/lib/workbook-pages";
 import { getBookPageImage } from "@/lib/bookImages";
 import { hasPageLayout } from "@/lib/book-faithful";
 import { FaithfulPageRenderer } from "@/components/cartilla/FaithfulPageRenderer";
@@ -12,7 +13,10 @@ import "@/styles/student-print.css";
 /** Print all of the selected book's pages, without invented substitute exercises. */
 export function PrintableWorkbook({ lesson }: { lesson?: number }) {
   const entries = lesson ? CATALOG.filter(entry => entry.n === lesson) : CATALOG;
-  const pages = [...new Set(entries.flatMap(entry => parsePageRange(entry.pages)))];
+  const numberedPages = [...new Set(entries.flatMap(entry => parsePageRange(entry.pages)))];
+  // The original skips 86 and 87: never print placeholder sheets for them.
+  const omittedPages = numberedPages.filter(isWorkbookPageSourceBlocked);
+  const pages = numberedPages.filter(page => !isWorkbookPageSourceBlocked(page));
   const [status, setStatus] = useState<Record<number, boolean>>({});
   const structured = (page: number) => !getBookPageImage(page) && hasPageLayout(page);
   const ready = pages.every(page => structured(page) || status[page] === true);
@@ -30,7 +34,7 @@ export function PrintableWorkbook({ lesson }: { lesson?: number }) {
         </label>
         <button disabled={!ready} onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-amber-900 text-white font-bold p-3 disabled:opacity-50"><Printer size={20} /> Imprimir {pages.length} páginas</button>
       </div>
-      <p role="status">{missing.length ? `No se pudieron cargar las páginas ${missing.join(", ")}. Recarga antes de imprimir.` : ready ? "Todas las páginas listas. También puedes guardar como PDF en el diálogo de impresión." : "Cargando las páginas antes de imprimir…"}</p>
+      <p role="status">{missing.length ? `No se pudieron cargar las páginas ${missing.join(", ")}. Recarga antes de imprimir.` : ready ? "Todas las páginas disponibles están listas. También puedes guardar como PDF en el diálogo de impresión." : "Cargando las páginas antes de imprimir…"} {omittedPages.length > 0 && "Las páginas 86 y 87 no existen en el original y no se imprimen."}</p>
     </header>
     <main className="max-w-3xl mx-auto">
       {pages.map(page => <section key={page} className="workbook-print-sheet" aria-label={`Hoja ${page}`}>

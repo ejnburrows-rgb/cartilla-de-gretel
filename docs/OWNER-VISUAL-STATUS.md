@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Print readiness follow-up · Unpublished
+
+Starting from `fdec6e39`, the full-workbook print view rendered 90 sheets, including two source-blocked placeholders. The print view now excludes nonexistent pages 86–87, explains their omission, and prints the 88 available pages in order (85 → 88). Lessons 23 and 24 each print their three available pages. No source content was invented.
+
+Local Chromium verification: [teacher print/report preflight](../tests/e2e/teacher-print-report-preflight.spec.ts) passed 5 tests. The full print PDF contained 88 pages; lesson 23 and 24 ordering and layout were checked at 390 × 844 and 1366 × 768. Simulated image-load failure disabled printing; reload after restoring the images enabled it. Two existing print regressions passed, including a three-page Lesson 2 PDF. The focused workbook coverage suite passed 10 tests; typecheck, changed-file lint, `verify:policy`, and `vite build` passed. Browser tests used isolated demo data and a local development server; this is not physical printing, physical-device testing, a full release build, independent review, or a publication.
+
 ### Recover
 
 All 279 starting branches are in the inventory. 41 integrated, 5 selected for recovery, 23 incomplete, 26 duplicates, 172 superseded, 9 protected and 3 rejected. The remote stopped listing the #1351 source during review. Its commits are in the trial, leaving 278 remote heads including 40 integrated. No branches were removed by this recovery.
@@ -14,7 +20,7 @@ Comparison columns reflect the opening snapshot. The last three columns account 
 
 | Area | Observed or recovered | Remaining check |
 | --- | --- | --- |
-| Cover and Workbook | Cover opens lessons. Full Page and optional Digital Focus retained. Restored canonical scan lookup from #1324. [Desktop](proofs/classroom-readiness/trial-20261230-final-desktop.png) | 88 scans. Keep 86–87 unavailable until original scans exist. |
+| Cover and Workbook | Cover opens lessons. Full Page and optional Digital Focus retained. Restored canonical scan lookup from #1324. [Desktop](proofs/classroom-readiness/trial-20261230-final-desktop.png) | 88 available pages; 86–87 do not exist and are a permanent exception. |
 | Pencil and progress | Answers, writing, lines, wrong-mark erasure and navigation survived the tested transitions. Prior correct E marks survive. Old completion alone cannot skip elote. Recovered resume and storage-failure tests. | Check pencil contact and page turns on physical devices. |
 | Students and teachers | Simulated assigned student earned completion and resumed after reload. Restored assignment retry and local calendar due dates. | Confirm a full teacher-to-student session on classroom hardware. |
 | Rotafolio | #1351 colors and landscape controls retained. The sheet grew from 158 to 324 CSS pixels high at 844 × 390. [Before](proofs/classroom-readiness/trial-20261230-before-rota.png) · [After](proofs/classroom-readiness/trial-20261230-final-rota.png) | All 60 lesson sheets (3–62) opened with no broken visible images across 24 lessons. Lesson 0 sheets 1–2 decoded separately as source files. Visual approval remains open. |
