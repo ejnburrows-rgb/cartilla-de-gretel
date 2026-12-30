@@ -15,12 +15,12 @@ export function resolveGretelTarget(root: HTMLElement, requestedId?: string): HT
 }
 
 /** Adds context to existing exercises without replacing their mechanics. */
-type Props = { id: string; pageNumber: number; kind: string; children: ReactNode };
+type Props = { id: string; pageNumber: number; kind: string; writingBandId?: string; children: ReactNode };
 export function GretelActivity(props: Props) {
   const scope = useLearnerScope();
   return <LearnerActivity key={scope} {...props} scope={scope} />;
 }
-function LearnerActivity({ id, pageNumber, kind, children, scope }: Props & { scope: string }) {
+function LearnerActivity({ id, pageNumber, kind, writingBandId, children, scope }: Props & { scope: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const mounted = useRef(true);
   const attempted = useRef(false);
@@ -78,7 +78,7 @@ function LearnerActivity({ id, pageNumber, kind, children, scope }: Props & { sc
     return () => { off(); clear(); };
   }, [id, pageNumber, context]);
   const focus = () => focusGretelActivity({ activityId: id, pageNumber, kind, encounterId: context.encounterId });
-  return <div ref={ref} className="gretel-activity" data-gretel-activity={id} onPointerDownCapture={focus} onFocusCapture={focus}>
+  return <div ref={ref} className="gretel-activity" data-gretel-activity={id} data-writing-band={writingBandId} onPointerDownCapture={focus} onFocusCapture={focus}>
     <ActivityContext.Provider value={context}><div className="gretel-activity__content">{children}</div></ActivityContext.Provider>
   </div>;
 }

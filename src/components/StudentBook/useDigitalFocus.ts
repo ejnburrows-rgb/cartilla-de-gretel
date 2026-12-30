@@ -18,6 +18,22 @@ export function focusSteps(root: ParentNode): Element[][] {
   const fills = all(".fp-ix-fill__item");
   const fillRows: Element[][] = [];
   for (let i = 0; i < fills.length; i += 3) fillRows.push(fills.slice(i, i + 3));
+  const writingSteps: Element[][] = [];
+  const writingBands = new Map<string, Element[]>();
+  for (const line of all(".fp-writing-line")) {
+    const bandId = line.closest("[data-writing-band]")?.getAttribute("data-writing-band");
+    if (!bandId) {
+      writingSteps.push([line]);
+      continue;
+    }
+    let group = writingBands.get(bandId);
+    if (!group) {
+      group = [];
+      writingBands.set(bandId, group);
+      writingSteps.push(group);
+    }
+    group.push(line);
+  }
   return [
     ...each(".fp-ix-row"),
     ...each(".fp-ix-pick__row"),
@@ -26,7 +42,7 @@ export function focusSteps(root: ParentNode): Element[][] {
     // The centre letter starts every line, so it is never dimmed.
     ...all(".am-direct-pencil__row").map((row) => [...row.querySelectorAll(".am-direct-pencil__target")]),
     ...fillRows,
-    ...each(".fp-writing-line"),
+    ...writingSteps,
     ...each(".fp-writing-response"),
     ...each(".fp-region--reading-sentences p"),
     ...all(".am-dibuja").filter((element) => !element.closest(".fp-writing-line")).map((element) => [element]),

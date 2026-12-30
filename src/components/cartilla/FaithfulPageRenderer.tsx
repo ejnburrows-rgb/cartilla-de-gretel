@@ -760,6 +760,10 @@ export function FaithfulPageRenderer({
   // "trace it again" line with no modelText] — the blank one inherits the
   // model letter from its immediately preceding writing-line sibling so both
   // repetitions are traceable, not just the first.
+  const pairWritingForFocus = native && interactive && pageNumber !== 55 &&
+    archetypeClasses.includes("faithful-page--archetype-5") &&
+    ordered.filter((region) => region.regionType === "writing-line").length === 4;
+  let writingLineIndex = 0;
   let lastWritingLineModelText: string | undefined;
   let lastInstructionText: string | undefined;
 
@@ -788,7 +792,10 @@ export function FaithfulPageRenderer({
           lastInstructionText = region.text;
         }
         let resolvedModelText: string | undefined;
+        let writingBandId: string | undefined;
         if (region.regionType === "writing-line") {
+          if (pairWritingForFocus) writingBandId = `page-${pageNumber}-writing-band-${Math.floor(writingLineIndex / 2) + 1}`;
+          writingLineIndex += 1;
           resolvedModelText = region.modelText || lastWritingLineModelText;
           lastWritingLineModelText = region.modelText || lastWritingLineModelText;
         }
@@ -798,6 +805,7 @@ export function FaithfulPageRenderer({
             id={`page-${pageNumber}-${region.id}`}
             pageNumber={pageNumber}
             kind={region.regionType}
+            writingBandId={writingBandId}
           >
             <RegionView
               region={region}
