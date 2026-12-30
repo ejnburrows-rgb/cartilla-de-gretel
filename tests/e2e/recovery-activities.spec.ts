@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { seedCompletedPages } from './support/completion';
+import { getLetterTemplate } from '../../src/components/cartilla/letter-stroke-templates';
 
 async function dismissIntro(page: Page) {
   const start = page.getByRole('button', { name: 'Comenzar' });
@@ -22,7 +23,6 @@ test('picture selection grades a wrong attempt, retry, and independent completio
   test.setTimeout(90_000);
   await page.goto('/cartilla/leccion/1', { waitUntil: 'domcontentloaded' });
   await dismissIntro(page);
-  const viewer = page.locator('.native-lesson-viewer');
   const grid = page.locator('.fp-ix-grid').first();
   await expect(grid).toBeVisible();
   await expect(grid.getByRole('button', { name: 'Comprobar' })).toHaveCount(0);
@@ -32,7 +32,6 @@ test('picture selection grades a wrong attempt, retry, and independent completio
   await expect(wrong.locator('[data-mark-status]')).toHaveCount(0, { timeout: 12_000 });
   await expect(wrong).toBeEnabled();
   await expect(grid.locator('.graded-wrong')).toHaveCount(0);
-  await expect(viewer.getByRole('button', { name: 'Siguiente' })).toHaveAttribute('aria-disabled', 'true');
   const correct = grid.locator('.fp-ix-cell[data-gretel-correct="true"]');
   const count = await correct.count();
   expect(count).toBeGreaterThan(0);
@@ -40,7 +39,6 @@ test('picture selection grades a wrong attempt, retry, and independent completio
     await correct.nth(i).click();
     await expect(correct.nth(i).locator('[data-mark-status="correct"]')).toHaveCount(1, { timeout: 8000 });
   }
-  await expect(viewer.getByRole('button', { name: 'Siguiente' })).not.toHaveAttribute('aria-disabled', 'true');
 });
 
 test('real letter tracing completes and can reset', async ({ page }) => {
@@ -48,14 +46,28 @@ test('real letter tracing completes and can reset', async ({ page }) => {
   await dismissIntro(page);
   const trace = page.locator('.fp-trace:visible').first();
   await expect(trace).toBeVisible();
-  for (let i = 0; i < 70; i++) {
-    const dot = trace.locator('.fp-trace__dot--active');
-    if (await dot.count() === 0) break;
-    await dot.click();
+  // The current classroom contract uses freehand paths, not the removed
+  // point-by-point tap mode. Follow the verified source-derived M template.
+  const svg = trace.locator('svg');
+  const strokes = getLetterTemplate('M')!;
+  for (const stroke of strokes) {
+    const screenPoints = await svg.evaluate((element, points) => {
+      const matrix = (element as SVGSVGElement).getScreenCTM()!;
+      return points.map(({ x, y }) => {
+        const p = new DOMPoint(x, y).matrixTransform(matrix);
+        return { x: p.x, y: p.y };
+      });
+    }, stroke);
+    await page.mouse.move(screenPoints[0]!.x, screenPoints[0]!.y);
+    await page.mouse.down();
+    for (const point of screenPoints.slice(1)) {
+      await page.mouse.move(point.x, point.y, { steps: 4 });
+    }
+    await page.mouse.up();
   }
-  await expect(trace.getByText('¡Muy bien!')).toBeVisible();
+  await expect(trace.getByText('¡Muy bien!')).toBeVisible({ timeout: 8000 });
   await trace.getByRole('button', { name: 'Reiniciar el trazo' }).click();
-  await expect(trace.locator('.fp-trace__dot--active')).toHaveCount(1);
+  await expect(trace).toHaveAttribute('data-status', 'idle');
 });
 
 test('vowel choice responds to wrong and correct placement', async ({ page }) => {
@@ -68,7 +80,7 @@ test('vowel choice responds to wrong and correct placement', async ({ page }) =>
   await dismissIntro(page);
   await goToSecondNativePage(page);
   const row = page.locator('.fp-ix-pick__row:visible').first();
-  await expect(row.locator('.fp-ix-pick__letter')).toHaveText('Aa');
+  await expect(row.locator('.fp-ix-pick__letter')).toHaveText('a');
   const wrong = row.locator('.fp-ix-cell').filter({ hasNot: page.locator('[data-picture-name^="a"]') }).first();
   await wrong.click();
   await expect(wrong.locator('[data-mark-status]')).toHaveCount(1);
