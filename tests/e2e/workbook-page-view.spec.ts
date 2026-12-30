@@ -262,3 +262,47 @@ test("source-like drawing frame still accepts and restores a drawing", async ({ 
   await expect(draw.getByText("¡Qué lindo dibujo!")).toBeVisible({ timeout: 20_000 });
   await expect.poll(inkPixels, { timeout: 10_000 }).toBeGreaterThan(0);
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+  test(`reading-page link frames follow the source at ${viewport.width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    await page.goto("/cartilla/lecciones");
+    const sourceWords: Record<number, string[]> = {
+      21: ["y"], 25: ["yo"], 29: ["es", "de", "un", "está", "en", "la", "el"],
+      33: ["tiene", "patio", "no"], 37: ["son", "están"], 41: ["también"],
+      45: ["esa", "a"], 49: ["del"], 53: ["alto", "con", "bueno"], 57: [],
+      61: ["bien"], 65: [], 69: [], 73: ["hay"], 77: [], 81: [], 85: [], 89: [],
+    };
+    for (const [printed, words] of Object.entries(sourceWords)) {
+      await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", n), printed);
+      await page.goto("/cartilla/cuaderno");
+      const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
+      await expect(viewer).toBeVisible({ timeout: 20_000 });
+      const frame = viewer.locator(".fp-native-sight-words");
+      await expect(frame).toBeVisible();
+      await expect(frame.locator(".fp-native-sight-word")).toHaveText(words);
+      if (Number(printed) >= 29) {
+        await expect(frame).toHaveClass(/fp-native-sight-words--source/);
+        expect(await frame.evaluate((el) => parseFloat(getComputedStyle(el).borderTopWidth))).toBeGreaterThan(0);
+        const geometry = await frame.evaluate((el) => {
+          const frameRect = el.getBoundingClientRect();
+          return [...el.querySelectorAll(".fp-native-sight-word")].map((word) => {
+            const rect = word.getBoundingClientRect();
+            return { left: rect.left - frameRect.left, right: frameRect.right - rect.right };
+          });
+        });
+        for (const word of geometry) {
+          expect(word.left).toBeGreaterThanOrEqual(0);
+          expect(word.right).toBeGreaterThanOrEqual(0);
+        }
+        if (words.length === 0) await expect(frame).toHaveAttribute("aria-hidden", "true");
+      } else {
+        await expect(frame).not.toHaveClass(/fp-native-sight-words--source/);
+      }
+      if (["29", "57", "69"].includes(printed)) {
+        await page.screenshot({ path: testInfo.outputPath(`reading-frame-${printed}-${viewport.width}.png`) });
+      }
+    }
+  });
+}
