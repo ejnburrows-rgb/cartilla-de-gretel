@@ -332,16 +332,20 @@ test("ruled freehand writing keeps independent ink and completion after reload",
   });
   await draw(first);
   await first.getByRole("button", { name: "Listo" }).click();
-  await expect(first.getByRole("status")).toBeVisible();
+  await expect(first.getByRole("status")).toHaveText("¡Terminaste de escribir!");
   expect(await ink(second)).toBe(false);
   await draw(second);
   expect(await ink(second)).toBe(true);
   await page.reload();
-  await expect(first.getByRole("status")).toBeVisible({ timeout: 20_000 });
+  await expect(first.getByRole("status")).toHaveText("¡Terminaste de escribir!", { timeout: 20_000 });
   await expect.poll(() => ink(first)).toBe(true);
   await expect.poll(() => ink(second)).toBe(true);
   await expect(second.getByRole("button", { name: "Listo" })).toBeEnabled();
   await page.screenshot({ path: testInfo.outputPath("page-6-independent-freehand.png") });
+  await first.getByRole("button", { name: "Seguir escribiendo" }).click();
+  await expect(first.getByRole("button", { name: "Listo" })).toBeEnabled();
+  expect(await ink(first)).toBe(true);
+  expect(await ink(second)).toBe(true);
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {

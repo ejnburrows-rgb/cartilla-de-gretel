@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Writing completion feedback · Unpublished
+
+Freehand handwriting no longer calls the pupil's writing a drawing. Its completion message is the ungraded “¡Terminaste de escribir!” and its edit action is “Seguir escribiendo”; actual drawing activities retain their existing wording. Completion rules and stored state did not change.
+
+Two local Chromium checks passed: page 6 independently saved ink in both writing areas, restored completion and ink after reload, then reopened the completed writing without losing either canvas; the drawing activity retained its original completion message and restored its drawing. Sixty-eight focused drawing/handwriting unit tests and typecheck passed. Changed-file lint had no errors and one existing hook-dependency warning. An intermediate browser run loaded the prior expected wording while the application text was being revised; the isolated rerun with the final text passed.
+
 ### 2026-12-30 · Freehand model alignment · Unpublished
 
 The visible freehand models were incorrectly aligned with the bottom of the whole activity, beside the toolbar instead of the ruled writing paper. The existing model now sits alongside the paper at its lower edge; consonant models use dark text while vowel models retain teal. The existing canvases, activity keys, hints, controls and saved-work format remain in place. Page 55 retains its separately approved presentation. This fixes one discrepancy, not the larger source mismatch: the source's two continuous full-width handwriting bands are still four separate digital activities with toolbars, and guided models still differ from print.
