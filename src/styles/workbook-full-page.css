@@ -272,3 +272,17 @@
   font-size: clamp(14px, min(calc(var(--ph) * .035), 4.2cqw), 32px);
   font-weight: 700;
 }
+
+/* Reading lists and passages are regular dark text, left aligned in each
+ * printed column. Preserve the separately approved Lesson 16 appearance. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-native-vocab > span {
+  justify-items: start;
+  text-align: left;
+  font-weight: 400;
+  color: #2c2b28;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-region--reading-sentences,
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-region--reading-sentences p {
+  font-weight: 400;
+  color: #2c2b28;
+}

@@ -300,6 +300,20 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
       } else {
         await expect(frame).not.toHaveClass(/fp-native-sight-words--source/);
       }
+      if (printed !== "57") {
+        const typography = await viewer.locator(".fp-native-vocab > span").first().evaluate((el) => ({
+          align: getComputedStyle(el).justifyItems,
+          weight: getComputedStyle(el).fontWeight,
+          color: getComputedStyle(el).color,
+        }));
+        expect(typography).toEqual({ align: "start", weight: "400", color: "rgb(44, 43, 40)" });
+        const overflows = await viewer.locator(".fp-native-vocab > span").evaluateAll((elements) =>
+          elements.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.textContent),
+        );
+        expect(overflows, `vocabulary overflow on page ${printed}`).toEqual([]);
+        const passage = viewer.locator(".fp-region--reading-sentences p").first();
+        expect(await passage.evaluate((el) => getComputedStyle(el).color)).toBe("rgb(44, 43, 40)");
+      }
       if (["29", "57", "69"].includes(printed)) {
         await page.screenshot({ path: testInfo.outputPath(`reading-frame-${printed}-${viewport.width}.png`) });
       }
