@@ -57,6 +57,13 @@ for page, entries in assets.items():
         ink = (a[..., 3] > 16) & (a[..., :3].min(axis=2) < 244)
         x0, x1 = trim(ink.sum(axis=0) >= 2, 0.06)
         y0, y1 = trim(ink.sum(axis=1) >= 2, 0.15, leading=False)
+        if src == "/cartilla/art/optimized/flipchart-native/p033-bate.png":
+            # Its thin bat tip and frame are real source art, not scan
+            # leftovers. The generic band trim cuts both ends off.
+            ys, xs = np.where(ink)
+            if len(xs):
+                x0, x1 = int(xs.min()), int(xs.max())
+                y0, y1 = int(ys.min()), int(ys.max())
         if x0 is None or y0 is None:
             continue
         out[src] = [im.width, im.height, x0, y0, x1 - x0 + 1, y1 - y0 + 1]

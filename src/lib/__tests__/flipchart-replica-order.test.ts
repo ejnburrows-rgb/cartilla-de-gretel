@@ -34,3 +34,17 @@ describe("Flip Chart replica reading order", () => {
     }
   });
 });
+
+it("keeps the complete source bat and its printed position on sheet 33", () => {
+  const art = getReplicaSheet(33)!.art.find((item) => item.word === "bate")!;
+  const scale = art.w / 320;
+  const [top, right, bottom, left] = art.clip;
+  // Actual non-white pixels in the existing 320 × 320 image occupy
+  // [56, 28] through [272, 297], inclusive.
+  expect(top).toBeLessThanOrEqual(28 * scale);
+  expect(right).toBeLessThanOrEqual(47 * scale);
+  expect(bottom).toBeLessThanOrEqual(22 * scale);
+  expect(left).toBeLessThanOrEqual(56 * scale);
+  expect(art.x + 56 * scale).toBeCloseTo(708, 0);
+  expect(art.y + 28 * scale).toBeCloseTo(536, 0);
+});
