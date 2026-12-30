@@ -343,6 +343,14 @@
 
 /* Repeated practice keeps its canvas and spoken hint, but the print source
  * shows the model only on its first line (page 63 has one rr model total). */
-.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand[data-source-repeat="true"] > .fp-writing-line__model {
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand[data-source-repeat="true"] .fp-writing-line__model {
   visibility: hidden;
+}
+
+/* In the source, consonant models are dark; the vowel models remain teal. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand .am-dibuja__paper-row .fp-writing-line__model {
+  color: #2c2b28;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is([data-native-page="6"], [data-native-page="9"], [data-native-page="12"], [data-native-page="15"], [data-native-page="18"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand .am-dibuja__paper-row .fp-writing-line__model {
+  color: var(--book-teal);
 }

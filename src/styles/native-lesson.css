@@ -211,6 +211,14 @@
 .fp-source-blocked { margin: 24px 0 0; padding: 10px 14px; border-radius: 12px; border: 1px dashed #c9a86a; background: #fffaf0; color: #7a5b1e; font: 600 14px/1.4 system-ui, sans-serif; }
 .fp-writing-line--freehand { display: block; }
 .fp-writing-line--freehand .fp-writing-line__model { font-size: 48px; }
+.fp-writing-line--model-aligned { display: block; }
+.fp-writing-line--freehand .am-dibuja__paper-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 2cqw;
+  min-width: 0;
+}
+.fp-writing-line--freehand .am-dibuja__paper-row .am-dibuja__paper { flex: 1; min-width: 0; }
 
 
 /* ── In-word syllable circling ── */
