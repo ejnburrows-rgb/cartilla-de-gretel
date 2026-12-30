@@ -3,13 +3,32 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GretelActivity, resolveGretelTarget } from '../GretelActivity';
 import { GretelPresence } from '../GretelPresence';
-import { gretelEvent } from '@/lib/gretel-bus';
+import { gretelEvent, onGretelEvent } from '@/lib/gretel-bus';
 vi.mock('@/lib/gretel-voice', async importOriginal => ({
   ...await importOriginal<typeof import('@/lib/gretel-voice')>(),
   speakAsGretel: vi.fn(() => Promise.resolve()), cancelGretelSpeech: vi.fn(), isGretelVoiceMuted: () => false,
 }));
 afterEach(() => vi.useRealTimers());
 describe('page-aware exercise help', () => {
+  it.each(['freehand', 'trace'])('gives usable writing guidance for %s without requiring point taps', (mode) => {
+    const delivered = vi.fn();
+    const off = onGretelEvent((type, detail) => {
+      if (type === 'support:delivered') delivered(detail);
+    });
+    const { unmount } = render(
+      <GretelActivity id={`writing-${mode}`} pageNumber={6} kind="writing-line">
+        <div className={`fp-writing-line--${mode}`}><canvas aria-label="Escritura" /></div>
+      </GretelActivity>,
+    );
+    act(() => gretelEvent('guide:reaction', { activityId: `writing-${mode}`, reaction: 'cue' }));
+    expect(delivered).toHaveBeenCalledWith(expect.objectContaining({
+      activityId: `writing-${mode}`,
+      text: 'Observa la letra de ejemplo y escríbela. Tu escritura se conserva.',
+    }));
+    off();
+    unmount();
+  });
+
   it('demonstrates one target without disabling distractors; recovery remains assisted', async () => {
     vi.useFakeTimers();
     render(<><GretelPresence bookMode autoIntro={false} /><GretelActivity id="test-exercise" pageNumber={19} kind="picture-grid">

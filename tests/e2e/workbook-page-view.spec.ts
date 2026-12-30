@@ -348,6 +348,33 @@ test("ruled freehand writing keeps independent ink and completion after reload",
   expect(await ink(second)).toBe(true);
 });
 
+test("writing help describes both guided and freehand work without point taps", async ({ page }) => {
+  await page.goto("/cartilla/lecciones");
+  await page.evaluate(() => localStorage.setItem("cartilla.workbook-reader-page.v1", "6"));
+  await page.goto("/cartilla/cuaderno");
+  for (const [id, selector] of [
+    ["page-6-p6-write-O", ".fp-writing-line--trace"],
+    ["page-6-p6-write-o", ".fp-writing-line--freehand"],
+  ]) {
+    await expect(page.locator(`[data-gretel-activity="${id}"] ${selector}`)).toBeVisible();
+    const help = await page.evaluate((activityId) => new Promise<{ text?: string; activityId?: string }>((resolve, reject) => {
+      const timeout = window.setTimeout(() => { window.removeEventListener("gretel:bus", receive); reject(new Error("No writing guidance delivered")); }, 3000);
+      function receive(event: Event) {
+        const detail = (event as CustomEvent).detail;
+        if (detail.type === "support:delivered" && detail.activityId === activityId) {
+          window.clearTimeout(timeout);
+          window.removeEventListener("gretel:bus", receive);
+          resolve(detail);
+        }
+      }
+      window.addEventListener("gretel:bus", receive);
+      window.dispatchEvent(new CustomEvent("gretel:bus", { detail: { type: "guide:reaction", activityId, reaction: "cue" } }));
+    }), id);
+    expect(help.text).toBe("Observa la letra de ejemplo y escríbela. Tu escritura se conserva.");
+    expect(help.activityId).toBe(id);
+  }
+});
+
 for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
   test(`reading-page link frames follow the source at ${viewport.width}px`, async ({ page }, testInfo) => {
     test.setTimeout(120_000);
