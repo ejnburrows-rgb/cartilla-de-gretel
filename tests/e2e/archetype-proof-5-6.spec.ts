@@ -186,6 +186,20 @@ test.describe("Workbook Archetype 5 & 6 Proof", () => {
     const trace = page.locator(".fp-trace:visible").first();
     await expect(trace).toBeVisible({ timeout: 15000 });
 
+    // Tracing is freehand only (owner decision 2026-12-23), so the hint appears
+    // when the pencil leaves the letter. Start on the letter, wander off, let go.
+    await trace.scrollIntoViewIfNeeded();
+    const start = await trace.locator(".fp-trace__svg path").first().evaluate((node) => {
+      const line = node as SVGPathElement;
+      const point = line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!);
+      return { x: point.x, y: point.y };
+    });
+    const board = (await trace.locator(".fp-trace__svg").boundingBox())!;
+    await page.mouse.move(start.x, start.y);
+    await page.mouse.down();
+    await page.mouse.move(board.x + 4, board.y + 4, { steps: 10 });
+    await page.mouse.up();
+
     const hint = trace.locator(".fp-trace__hint:visible").first();
     await expect(hint, "trace hint is rendered").toBeVisible({ timeout: 10000 });
 

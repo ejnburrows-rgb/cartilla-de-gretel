@@ -3,6 +3,7 @@ import { LivingIllustration } from "@/components/living/LivingIllustration";
 import { getReplicaSheet, replicaReadingOrder, type ReplicaPanel, type ReplicaToken } from "@/lib/flipchart-replica";
 import sourceColors from "@/data/flipchart-source-colors.json";
 import bandColors from "@/data/flipchart-band-colors.json";
+import ringColors from "@/data/flipchart-ring-colors.json";
 import "@/styles/flipchart-replica-fonts.css";
 import "@/styles/flipchart-replica.css";
 
@@ -11,6 +12,10 @@ const SOURCE_COLORS = (sourceColors as { pages: Record<string, SourcePageColors>
 
 type BandColors = { syllables: string[]; words?: string[] };
 const BAND_COLORS = (bandColors as { pages: Record<string, BandColors> }).pages;
+
+/** null: that sheet prints the letter with no circle around it. */
+type RingColors = { ring: string; centre: string } | null;
+const RING_COLORS = (ringColors as { pages: Record<string, Record<string, RingColors>> }).pages;
 
 /** The printed colour of a syllable row (top, bottom) or of the glossy word band. */
 function bandStyle(page: number, panel: ReplicaPanel, panels: ReplicaPanel[]): Record<string, string> {
@@ -82,7 +87,7 @@ function Token({ token }: { token: ReplicaToken }) {
 /**
  * One Flip Chart sheet as an exact positional replica of the printed sheet,
  * finished in the owner's reference style (paper, spiral, embossed letter
- * medallion, rose chips and cards). See src/lib/flipchart-replica.ts.
+ * medallion) with each sheet's printed colours. See src/lib/flipchart-replica.ts.
  */
 export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { pageNumber: number; decorative?: boolean }) {
   const sheet = useMemo(() => getReplicaSheet(pageNumber), [pageNumber]);
@@ -181,7 +186,6 @@ export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { page
         className="fc-replica__sheet"
         data-testid="flipchart-replica-sheet"
         style={{ "--sheet-h": sheet.height } as CSSProperties}
-        data-card-tint={sheet.cardTint}
       >
         <div className="fc-replica__spiral" aria-hidden="true" />
         <div className="fc-replica__canvas">
@@ -238,7 +242,11 @@ export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { page
             </svg>
           )}
 
-          {sheet.medallions.map((medallion) => (
+          {sheet.medallions.map((medallion) => {
+            const letter = sheet.tokens.find((token) => token.id === medallion.tokenId)?.text.trim() ?? "";
+            const printed = RING_COLORS[String(pageNumber)]?.[letter];
+            if (!printed) return null;
+            return (
             <div
               key={`medallion-${medallion.tokenId}`}
               aria-hidden="true"
@@ -248,11 +256,11 @@ export function FlipchartReplicaSheet({ pageNumber, decorative = false }: { page
                 medallion.cy - medallion.d / 2,
                 medallion.d,
                 medallion.d,
-                // On crescent sheets the medallion ring takes the moon's colour, as printed.
-                sheet.crescent && medallion.kind === "letter" ? { "--ring-light": crescentLight, "--ring-edge": crescentEdge } : undefined,
+                { "--ring": printed.ring, "--centre": printed.centre },
               )}
             />
-          ))}
+            );
+          })}
 
           {/* Pictures and texts share one DOM sequence in reading order, so a
               screen reader meets each picture beside its word; CSS z-index

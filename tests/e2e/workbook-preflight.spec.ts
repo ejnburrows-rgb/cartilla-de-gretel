@@ -58,10 +58,10 @@ test.describe("Workbook Preflight - Local Browser/Device Readiness", () => {
     expect(errors).toEqual([]);
   });
 
-  test("2. Completion gating, Siguiente button, and hint feedback", async ({ page }) => {
+  test("2. Open browsing: Siguiente turns an unfinished page", async ({ page }) => {
     const errors = setupErrorTracking(page);
 
-    // Reset progress to ensure page 1 is gated
+    // Start with no progress: open browsing never locks the page.
     await page.goto("/cartilla/leccion/1", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => {
       localStorage.clear();
@@ -73,27 +73,7 @@ test.describe("Workbook Preflight - Local Browser/Device Readiness", () => {
     await expect(viewer).toBeVisible({ timeout: 15000 });
     await expect(viewer).toHaveAttribute("data-page-complete", "false");
 
-    // Attempt forward turn on incomplete page (use force:true since aria-disabled is present on locked button)
     const buttonNext = page.getByTestId("button-next");
-    await buttonNext.click({ force: true });
-
-    // Verify turn blocked and hint displayed
-    await expect(viewer).toHaveAttribute("data-native-page", "1");
-    const hint = page.locator(".native-lesson-viewer__hint");
-    await expect(hint).toBeVisible();
-    await expect(hint).toContainText("¡Casi!");
-
-    // Mark page activities complete directly to unlock gate
-    await page.evaluate(() => {
-      localStorage.setItem("cartilla.lesson-progress.v1", JSON.stringify([1]));
-      localStorage.setItem("cartilla:completed-lessons", JSON.stringify([1]));
-      window.dispatchEvent(new Event("cartilla:lesson-progress"));
-    });
-
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await expect(viewer).toHaveAttribute("data-page-complete", "true");
-
-    // Click Siguiente, should now advance page
     await buttonNext.click();
     await page.waitForTimeout(3300);
     await expect(page.locator(".native-lesson-viewer__page")).toContainText("2 de");
@@ -192,12 +172,14 @@ test.describe("Workbook Preflight - Local Browser/Device Readiness", () => {
 
     // ArrowRight turns forward when page is complete/unlocked
     await page.keyboard.press("ArrowRight");
-    await page.waitForTimeout(2500);
+    await expect(viewer).toHaveAttribute("data-turn-phase", "curling");
+    await expect(viewer).toHaveAttribute("data-turn-phase", "idle", { timeout: 10_000 });
     await expect(page.locator(".native-lesson-viewer__page")).toContainText("2 de");
 
     // ArrowLeft turns back
     await page.keyboard.press("ArrowLeft");
-    await page.waitForTimeout(2500);
+    await expect(viewer).toHaveAttribute("data-turn-phase", "curling");
+    await expect(viewer).toHaveAttribute("data-turn-phase", "idle", { timeout: 10_000 });
     await expect(page.locator(".native-lesson-viewer__page")).toContainText("1 de");
 
     // Focus on input element if present, press ArrowRight

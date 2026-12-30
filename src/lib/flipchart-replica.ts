@@ -48,11 +48,6 @@ type Circle = [number, number, number];
 const CRESCENTS = crescentScans as unknown as Record<string, { outer: Circle; inner: Circle; extent?: [number, number] | null }>;
 /** Printed divider bars (glossy colour tubes), measured on the scans: [x, y, w, h, colour stops top→bottom]. */
 const DIVIDERS = dividerScans as unknown as Record<string, [number, number, number, number, string[]][]>;
-/**
- * Card colour where the owner's reference guide departs from the default rose
- * card: sheet 3's poem card is a cool grey-lavender in the reference.
- */
-const CARD_TINT: Record<number, "mist"> = { 3: "mist" };
 /** Drawn-area rect of each picture on its printed scan: [x, y, w, h, score]. */
 const ART_PLACEMENT = artPlacement as unknown as Record<string, [number, number, number, number, number]>;
 
@@ -165,7 +160,6 @@ export type ReplicaSheet = {
   crescent?: ReplicaCrescent;
   art: ReplicaArt[];
   dividers: ReplicaDivider[];
-  cardTint?: "mist";
   /** Owner-approved complete source; separate visible replica layers are inactive. */
   fullSheet?: ApprovedFullSheet;
 };
@@ -859,7 +853,7 @@ export function getReplicaSheet(page: number): ReplicaSheet | null {
     }
   }
 
-  return { page, width: REPLICA_WIDTH, height, tokens, panels, medallions, crescent, art, dividers, cardTint: CARD_TINT[page], fullSheet };
+  return { page, width: REPLICA_WIDTH, height, tokens, panels, medallions, crescent, art, dividers, fullSheet };
 }
 
 type Box = { x: number; y: number; w: number; h: number };

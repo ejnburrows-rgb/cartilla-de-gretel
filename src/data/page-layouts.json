@@ -177,7 +177,7 @@
               "height": 0.135955
             },
             {
-              "caption": "maíz",
+              "caption": "elote",
               "illustrationSrc": "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
               "correct": false,
               "x": 0.239826,
@@ -575,7 +575,7 @@
               "correct": true
             },
             {
-              "caption": "maíz",
+              "caption": "elote",
               "illustrationSrc": "/cartilla/art/faithful/leccion-1/maiz.webp",
               "correct": false
             },
@@ -900,7 +900,7 @@
               "illustrationSrc": "/cartilla/art/faithful/vocal-a/aguja.webp"
             },
             {
-              "caption": "maíz",
+              "caption": "elote",
               "illustrationSrc": "/cartilla/art/faithful/leccion-1/maiz.webp",
               "correct": false
             },
@@ -996,9 +996,9 @@
               "illustrationSrc": "/cartilla/art/faithful/vocal-i/iglu.webp"
             },
             {
-              "caption": "maíz",
+              "caption": "elote",
               "illustrationSrc": "/cartilla/art/faithful/leccion-1/maiz.webp",
-              "correct": false
+              "correct": true
             },
             {
               "caption": "indio",
@@ -1108,9 +1108,9 @@
               "correct": true
             },
             {
-              "caption": "maíz",
+              "caption": "elote",
               "illustrationSrc": "/cartilla/art/faithful/leccion-1/maiz.webp",
-              "correct": false
+              "correct": true
             },
             {
               "caption": "escalera",

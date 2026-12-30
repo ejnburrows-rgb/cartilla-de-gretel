@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { drawLine } from "./support/draw-line";
 import * as path from "path";
 import * as fs from "fs";
 
@@ -112,9 +113,8 @@ test.describe("Workbook Archetypes 3 & 4 Proof Suite", () => {
         const leftBtn = page.locator(".am-direct-pencil__left-card", { hasText: pair.leftText });
         const rightBtn = page.locator(`.am-direct-pencil__column--right .am-direct-pencil__target[aria-label="${pair.rightLabel}"]`);
 
-        await leftBtn.click();
-        await rightBtn.click();
-        await page.waitForTimeout(100);
+        await drawLine(page, leftBtn, rightBtn);
+        await expect(rightBtn).toHaveAttribute("aria-pressed", "true");
       }
 
       // Verify completion state on direct pencil container and native page viewer
@@ -207,9 +207,8 @@ test.describe("Workbook Archetypes 3 & 4 Proof Suite", () => {
       for (const caption of correctTargets) {
         const targetBtn = page.locator(`.am-direct-pencil__target[aria-label="${caption}"]`);
 
-        await centerBtn.click();
-        await targetBtn.click();
-        await page.waitForTimeout(100);
+        await drawLine(page, centerBtn, targetBtn);
+        await expect(targetBtn).toHaveAttribute("aria-pressed", "true");
       }
 
       // Verify completion

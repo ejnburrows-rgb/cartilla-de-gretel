@@ -1,0 +1,309 @@
+{
+  "_comment": "Printed letter and vowel circles measured on the scans in public/cartilla/art/hd/flipchart (median paper colour around each circle, ink excluded). ring: the printed circle. centre: the paper inside it. null: the sheet prints the letter with no visible circle.",
+  "pages": {
+    "3": {
+      "a": {
+        "ring": "#f9fbe5",
+        "centre": "#ffffff"
+      },
+      "e": {
+        "ring": "#fbf4d1",
+        "centre": "#ffffff"
+      },
+      "i": {
+        "ring": "#f9e4c2",
+        "centre": "#fffffe"
+      },
+      "o": {
+        "ring": "#f2b296",
+        "centre": "#f9f0e6"
+      },
+      "u": {
+        "ring": "#f3b7d8",
+        "centre": "#f7f0f7"
+      }
+    },
+    "9": {
+      "Mm": {
+        "ring": "#f9f5f9",
+        "centre": "#ffffff"
+      }
+    },
+    "10": {
+      "Mm": {
+        "ring": "#f9f6fa",
+        "centre": "#ffffff"
+      }
+    },
+    "11": {
+      "Mm": {
+        "ring": "#f4e8f2",
+        "centre": "#f5f2f6"
+      }
+    },
+    "12": {
+      "Pp": {
+        "ring": "#f9ecf7",
+        "centre": "#ffffff"
+      }
+    },
+    "13": {
+      "Pp": {
+        "ring": "#f7ebf6",
+        "centre": "#ffffff"
+      }
+    },
+    "14": {
+      "Pp": {
+        "ring": "#efddf2",
+        "centre": "#fdfcfd"
+      }
+    },
+    "15": {
+      "Ss": {
+        "ring": "#f7f6f8",
+        "centre": "#ffffff"
+      }
+    },
+    "16": {
+      "Ss": null
+    },
+    "17": {
+      "Ss": {
+        "ring": "#f3f0f5",
+        "centre": "#ffffff"
+      }
+    },
+    "18": {
+      "Tt": {
+        "ring": "#e0c8e2",
+        "centre": "#f1e6f2"
+      }
+    },
+    "19": {
+      "Tt": {
+        "ring": "#d1bade",
+        "centre": "#efe4f6"
+      }
+    },
+    "20": {
+      "Tt": {
+        "ring": "#e6daf5",
+        "centre": "#ffffff"
+      }
+    },
+    "21": {
+      "Dd": {
+        "ring": "#bfaed4",
+        "centre": "#e1daf0"
+      }
+    },
+    "22": {
+      "Dd": {
+        "ring": "#d3bee7",
+        "centre": "#efe7f8"
+      }
+    },
+    "23": {
+      "Dd": {
+        "ring": "#bcaacf",
+        "centre": "#eadff4"
+      }
+    },
+    "24": {
+      "Ll": {
+        "ring": "#beadc8",
+        "centre": "#dcd1e4"
+      }
+    },
+    "25": {
+      "Ll": {
+        "ring": "#c2c1e5",
+        "centre": "#e6e6f8"
+      }
+    },
+    "26": {
+      "Ll": {
+        "ring": "#e3dbf1",
+        "centre": "#fefefe"
+      }
+    },
+    "27": {
+      "Nn": {
+        "ring": "#c2bbd9",
+        "centre": "#e2def0"
+      }
+    },
+    "28": {
+      "Nn": {
+        "ring": "#e4e2f7",
+        "centre": "#fbfafc"
+      }
+    },
+    "29": {
+      "Nn": {
+        "ring": "#c9c2db",
+        "centre": "#f3f2f7"
+      }
+    },
+    "30": {
+      "Ññ": {
+        "ring": "#d7e3f5",
+        "centre": "#edf3f8"
+      }
+    },
+    "31": {
+      "Ññ": {
+        "ring": "#e0edfa",
+        "centre": "#f4f8fb"
+      }
+    },
+    "32": {
+      "Ññ": {
+        "ring": "#f3f8fb",
+        "centre": "#ffffff"
+      }
+    },
+    "33": {
+      "Bb": {
+        "ring": "#9db1cb",
+        "centre": "#ced9e5"
+      }
+    },
+    "34": {
+      "Bb": {
+        "ring": "#cce8f9",
+        "centre": "#eff8fb"
+      }
+    },
+    "36": {
+      "Vv": {
+        "ring": "#ceecf1",
+        "centre": "#f4fcfd"
+      }
+    },
+    "37": {
+      "Vv": {
+        "ring": "#b3d6e8",
+        "centre": "#e3f0f8"
+      }
+    },
+    "38": {
+      "Vv": {
+        "ring": "#d8f2f6",
+        "centre": "#ffffff"
+      }
+    },
+    "39": {
+      "Rr": {
+        "ring": "#e5f1f3",
+        "centre": "#f8fafc"
+      }
+    },
+    "40": {
+      "Rr": {
+        "ring": "#ebf9fa",
+        "centre": "#f7fcfd"
+      }
+    },
+    "42": {
+      "rr": {
+        "ring": "#b5d3d1",
+        "centre": "#d9e6e7"
+      }
+    },
+    "43": {
+      "rr": {
+        "ring": "#cee2e7",
+        "centre": "#f0f7f9"
+      }
+    },
+    "44": {
+      "rr": {
+        "ring": "#bddfe4",
+        "centre": "#e2eff2"
+      }
+    },
+    "45": {
+      "Gg": {
+        "ring": "#e7f1f1",
+        "centre": "#f7fafb"
+      }
+    },
+    "46": {
+      "Gg": {
+        "ring": "#f0fafb",
+        "centre": "#fefdfd"
+      }
+    },
+    "48": {
+      "Ff": {
+        "ring": "#dce8d1",
+        "centre": "#eaf1e7"
+      }
+    },
+    "49": {
+      "Ff": {
+        "ring": "#e5f0df",
+        "centre": "#f8fbfb"
+      }
+    },
+    "50": {
+      "Ff": {
+        "ring": "#f3f9f3",
+        "centre": "#ffffff"
+      }
+    },
+    "51": {
+      "Jj": {
+        "ring": "#d7e7ca",
+        "centre": "#edf6f0"
+      }
+    },
+    "52": {
+      "Jj": {
+        "ring": "#e6f7e4",
+        "centre": "#ffffff"
+      }
+    },
+    "54": {
+      "Cc": {
+        "ring": "#edf1d9",
+        "centre": "#f4f6e9"
+      }
+    },
+    "55": {
+      "Cc": null
+    },
+    "56": {
+      "Cc": null
+    },
+    "57": {
+      "Yy": {
+        "ring": "#f9fdf0",
+        "centre": "#ffffff"
+      }
+    },
+    "58": {
+      "Yy": null
+    },
+    "59": {
+      "Yy": null
+    },
+    "60": {
+      "Zz": {
+        "ring": "#fafbde",
+        "centre": "#fafcf6"
+      }
+    },
+    "61": {
+      "Zz": {
+        "ring": "#f9fcea",
+        "centre": "#ffffff"
+      }
+    },
+    "62": {
+      "Zz": null
+    }
+  }
+}

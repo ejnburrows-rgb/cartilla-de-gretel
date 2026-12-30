@@ -364,7 +364,10 @@
   .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-grid:not(.fp-ix-grid--paged) .fp-ix-row,
   .lc-lesson-shell--fit .native-lesson-viewer__content .fp-ix-pick__row { flex: none; height: 92px; }
   .lc-lesson-shell--fit .native-lesson-viewer__content .am-direct-pencil:not(.is-expanded) .am-direct-pencil__stage { flex: none; height: 440px; }
-  /* The back link, the tabs and the lesson picker share one row. */
+}
+/* The back link, the tabs and the lesson picker share one row, once there is
+ * room for all three. Narrower screens keep the tabs on their own full row. */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) {
   .lc-lesson-shell--fit .lc-lesson-main > nav[aria-label="Vista de la lección"] { max-width: calc(100vw - 356px); margin-left: 128px; margin-right: auto; flex-wrap: nowrap; gap: 6px; }
   .lc-lesson-shell--fit .lc-lesson-main > nav[aria-label="Vista de la lección"] button { min-width: 0; padding: 4px 8px; font-size: 12.5px; line-height: 1.15; }
   .lc-lesson-shell--fit .lc-lesson-header label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

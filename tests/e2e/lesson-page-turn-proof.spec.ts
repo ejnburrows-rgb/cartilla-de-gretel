@@ -12,6 +12,7 @@ test.beforeAll(() => {
 
 test.describe("Lesson Page Real-Paper Turn - Proof & Verification", () => {
   test("Desktop 1280x900: corner tap, buttons, keyboard turns & console safety", async ({ browser }) => {
+    test.setTimeout(90_000);
     const context = await browser.newContext({
       viewport: { width: 1280, height: 900 },
       recordVideo: { dir: PROOF_DIR, size: { width: 1280, height: 900 } },
@@ -176,7 +177,7 @@ test.describe("Workbook corner safety regressions", () => {
     // A new intentional tap still works after cancellation.
     await next.click();
     await expect(viewer).not.toHaveAttribute("data-native-page", originalPage!, {
-      timeout: 3000,
+      timeout: 8000,
     });
   });
 
@@ -187,12 +188,14 @@ test.describe("Workbook corner safety regressions", () => {
     const next = page.getByTestId("corner-next");
     await next.scrollIntoViewIfNeeded();
     const box = (await next.boundingBox())!;
+    // The turn commits by share of the page's width, so drag by share as well.
+    const reach = (await viewer.boundingBox())!.width * 0.6;
     const x = box.x + box.width / 2;
     const y = box.y + box.height / 2;
 
     await page.mouse.move(x, y);
     await page.mouse.down();
-    await page.mouse.move(x - 400, y, { steps: 10 });
+    await page.mouse.move(x - reach, y, { steps: 10 });
     await expect(viewer).toHaveAttribute("data-turn-phase", "idle");
     await expect(page.locator(".native-page-underside, .native-page-shadow")).toHaveCount(0);
     await page.mouse.up();

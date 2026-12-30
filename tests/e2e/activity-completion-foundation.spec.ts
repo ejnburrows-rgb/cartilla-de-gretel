@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
+import { drawLine } from './support/draw-line';
 import layouts from '../../src/data/page-layouts.json' with { type: "json" };
 
 function finishedPage(page: number) {
@@ -28,8 +29,9 @@ test('p2 uses shared pencil feedback, stays keyboard accessible, and restores co
   await viewer.getByTestId('button-next').click();
   await expect(viewer).toHaveAttribute('data-native-page', '2');
 
-  const next = viewer.getByTestId('button-next');
-  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  // Open browsing never locks Siguiente, so the page's own record says whether the
+  // work is done. The locked button is proven in student-assignment-flow.
+  await expect(viewer).toHaveAttribute('data-page-complete', 'false');
   expect(await viewer.getByRole('button', { name: /^Vocal/ }).count()).toBe(0);
 
   const wrong = viewer.getByRole('button', { name: 'manzana', exact: true });
@@ -59,7 +61,7 @@ test('p2 uses shared pencil feedback, stays keyboard accessible, and restores co
     await expect(target.locator('[data-mark-status="correct"]')).toHaveCount(1, { timeout: 4000 });
   }
 
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   const stats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
   const result = Object.values(stats['1']).find((s: any) => s.meta?.exercise?.startsWith('vowel_pick_one')) as any;
   expect(result.hits).toBe(5);
@@ -69,7 +71,7 @@ test('p2 uses shared pencil feedback, stays keyboard accessible, and restores co
 
   await page.reload();
   await expect(viewer).toHaveAttribute('data-native-page', '2');
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   await expect(viewer.locator('.fp-ix-cell.graded-correct')).toHaveCount(5);
   await expect(viewer.locator('[data-mark-status="correct"]')).toHaveCount(5);
 });
@@ -89,10 +91,10 @@ test('p5 example + five answers; a wrong try, reload and return never strand com
   const next = viewer.getByTestId('button-next');
   await expect(viewer.getByRole('button', { name: 'ola', exact: true })).toHaveAttribute('data-example', 'true');
   await expect(viewer.getByRole('button', { name: 'ola', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await next.click({ force: true }); await next.click({ force: true });
+  const vowel = viewer.locator('.am-direct-pencil__center');
   expect(await page.evaluate(() => (window as unknown as { proofEvents: Array<{ type: string }> }).proofEvents.filter(event => event.type === 'hint:show').length)).toBe(0);
   const wrong = viewer.getByRole('button', { name: 'iglú', exact: true });
-  await wrong.click();
+  await drawLine(page, vowel, wrong);
   // Owner decision 2026-10-14: lesson pages have no Gretel guide (no cue, hint or
   // Ayuda button). A wrong picture is erased and can simply be tried again.
   await expect(page.locator('[data-testid="gretel-presence"]')).toHaveCount(0);
@@ -100,21 +102,21 @@ test('p5 example + five answers; a wrong try, reload and return never strand com
   await expect(wrong).toBeEnabled({ timeout: 10_000 });
   await expect(wrong).toHaveAttribute('aria-pressed', 'false');
   for (const name of ['oveja', 'ojos']) {
-    const target = viewer.getByRole('button', { name, exact: true }); await target.click();
+    const target = viewer.getByRole('button', { name, exact: true }); await drawLine(page, vowel, target);
     await expect(target).toHaveAttribute('aria-pressed', 'true');
   }
-  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'false');
   await page.reload();
   await expect(viewer).toHaveAttribute('data-native-page', '5');
   await expect(viewer.getByRole('button', { name: 'oveja', exact: true })).toHaveAttribute('aria-pressed', 'true');
   for (const name of ['oreja', 'olla']) {
-    const target = viewer.getByRole('button', { name, exact: true }); await target.click();
+    const target = viewer.getByRole('button', { name, exact: true }); await drawLine(page, vowel, target);
     await expect(target).toHaveAttribute('aria-pressed', 'true');
   }
-  await expect(next).toHaveAttribute('aria-disabled', 'true');
-  const last = viewer.getByRole('button', { name: 'oso', exact: true }); await last.click();
+  await expect(viewer).toHaveAttribute('data-page-complete', 'false');
+  const last = viewer.getByRole('button', { name: 'oso', exact: true }); await drawLine(page, vowel, last);
   await expect(last).toHaveAttribute('aria-pressed', 'true');
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   const stats = await page.evaluate(() => JSON.parse(localStorage.getItem('cartilla.exercise-stats.v1') || '{}'));
   const result = Object.values(stats['2']).find((s: any) => s.meta?.exercise?.startsWith('pencil_line_2:p5')) as any;
   // No Gretel help exists on lesson pages, so finishing after one wrong try is the child's own success.
@@ -123,16 +125,16 @@ test('p5 example + five answers; a wrong try, reload and return never strand com
   // Advance the browser clock beyond the former delayed-reset window.
   await page.clock.install(); await page.clock.fastForward(10000);
   await expect(last).toHaveAttribute('aria-pressed', 'true');
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   await page.screenshot({ path: 'verification-screenshots/p0-p5-assisted-complete.png', fullPage: true });
   await next.click();
   await expect(viewer).toHaveAttribute('data-native-page', '6');
-  await expect(viewer.getByRole('button', { name: /Terminar lección/ })).toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'false');
   await viewer.getByRole('button', { name: /Anterior/ }).click();
   await expect(viewer).toHaveAttribute('data-native-page', '5');
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   await page.reload();
   await expect(viewer).toHaveAttribute('data-native-page', '5');
-  await expect(next).not.toHaveAttribute('aria-disabled', 'true');
+  await expect(viewer).toHaveAttribute('data-page-complete', 'true');
   await expect(viewer.getByRole('button', { name: 'oso', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
