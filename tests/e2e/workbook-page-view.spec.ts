@@ -242,6 +242,18 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
         visibility: getComputedStyle(el.querySelector(".fp-writing-line__model")!).visibility,
       })));
       for (const model of modelVisibility) expect(model.visibility).toBe(model.repeat === "true" ? "hidden" : "visible");
+      const alignment = await freehand.evaluateAll((elements) => elements.map((el) => {
+        const model = el.querySelector(".fp-writing-line__model")!;
+        const paper = el.querySelector(".am-dibuja__paper")!;
+        const m = model.getBoundingClientRect();
+        const p = paper.getBoundingClientRect();
+        return { baselineDifference: Math.abs(m.bottom - p.bottom), paperWidth: p.width, color: getComputedStyle(model).color };
+      }));
+      for (const model of alignment) {
+        expect(model.baselineDifference).toBeLessThan(2);
+        expect(model.paperWidth).toBeGreaterThan(100);
+        expect(model.color).toBe(printed < 19 ? "rgb(31, 158, 148)" : "rgb(44, 43, 40)");
+      }
       if (printed === 63) expect(modelVisibility).toEqual([
         { repeat: "false", visibility: "visible" }, { repeat: "true", visibility: "hidden" },
         { repeat: "true", visibility: "hidden" }, { repeat: "true", visibility: "hidden" },
