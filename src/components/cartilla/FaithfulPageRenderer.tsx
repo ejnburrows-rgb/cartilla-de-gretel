@@ -301,21 +301,24 @@ function VowelMatchAll({ region }: { region: PageRegion }) {
   );
 }
 
-// Vowel targets printed in teal in the verified source instructions, pp. 4–18.
-// A single lowercase target is emphasized only as the final standalone word,
-// never inside other words in the sentence.
-const PRINTED_VOWEL_TARGETS: Partial<Record<number, string>> = {
+// Targets printed in teal in the verified vowel and handwriting instructions.
+// A final lowercase target (including rr) is emphasized only as a standalone
+// word, never inside other words in the sentence.
+const PRINTED_INSTRUCTION_TARGETS: Partial<Record<number, string>> = {
   4: "O o", 5: "Oo", 6: "o",
   7: "A a", 8: "Aa", 9: "a",
   10: "E e", 11: "Ee", 12: "e",
   13: "I i", 14: "Ii", 15: "i",
   16: "U u", 17: "Uu", 18: "u",
+  19: "m", 23: "p", 27: "s", 31: "t", 35: "d", 39: "l", 43: "n",
+  47: "ñ", 51: "b", 55: "v", 59: "r", 63: "rr", 67: "g", 71: "f",
+  75: "j", 79: "c", 83: "y",
 };
 
 function printedInstruction(text: string, pageNumber?: number): ReactNode {
-  const target = pageNumber === undefined ? undefined : PRINTED_VOWEL_TARGETS[pageNumber];
+  const target = pageNumber === undefined ? undefined : PRINTED_INSTRUCTION_TARGETS[pageNumber];
   if (!target) return text;
-  if (target.length === 1) {
+  if (target.length === 1 || target === "rr") {
     if (!text.endsWith(` ${target}.`)) return text;
     const start = text.length - target.length - 1;
     return <>{text.slice(0, start)}<span className="fp-target-emphasis">{target}</span>.</>;
@@ -540,7 +543,7 @@ function RegionView({
       }
       if (interactive && native)
         return (
-          <div className="fp-writing-line fp-writing-line--freehand">
+          <div className="fp-writing-line fp-writing-line--freehand" data-source-repeat={!region.modelText}>
             {traceLetter && <span className="fp-writing-line__model">{traceLetter}</span>}
             <DibujaHost
               pageKey={region.id}

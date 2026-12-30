@@ -320,3 +320,29 @@
   background: #f7fbf9;
   color: #2c2b28;
 }
+
+/* Source handwriting uses dark instructions and a white ruled practice area.
+ * Keep each existing canvas, activity ID and toolbar; only restyle its paper.
+ * Lesson 16 page 55 retains the owner's separately approved treatment. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-region--instruction {
+  color: #2c2b28;
+  font-weight: 400;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand .am-dibuja__paper {
+  border: 0;
+  border-top: 1px solid #343a37;
+  border-bottom: 1px solid #343a37;
+  border-radius: 0;
+  background-color: #fff;
+  background-image: repeating-linear-gradient(90deg, #70aaa4 0 9px, transparent 9px 14px);
+  background-position: center;
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+
+/* Repeated practice keeps its canvas and spoken hint, but the print source
+ * shows the model only on its first line (page 63 has one rr model total). */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand[data-source-repeat="true"] > .fp-writing-line__model {
+  visibility: hidden;
+}
