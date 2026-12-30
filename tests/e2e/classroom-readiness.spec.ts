@@ -79,11 +79,18 @@ test('partial handwriting, freehand work and typed sentences survive leaving, re
   await page.screenshot({path:`${PROOF}/student-writing-resumed.png`,fullPage:true});
 });
 
-for(const [name,width,height] of [['laptop',1366,768],['tablet',768,1024],['phone',390,844],['projector',1920,1080]] as const) {
+for(const [name,width,height] of [['laptop',1366,768],['tablet',768,1024],['phone',390,844],['fold-closed',344,882],['fold-open',690,829],['projector',1920,1080]] as const) {
   test(`student and teacher interface at ${name} size`, async ({page,browser}) => {
     test.setTimeout(120000);
     await page.setViewportSize({width,height});
     await bookmark(page,2,0);
+    const pictures = page.locator('.native-lesson-viewer .fp-ix-cell img.living-illustration__art');
+    await expect(pictures).toHaveCount(16);
+    await expect.poll(() => pictures.evaluateAll(images => images.filter(node => {
+      const image = node as HTMLImageElement;
+      return !image.complete || image.naturalWidth === 0;
+    }).length), {timeout:30000, message:'Every workbook picture must load before visual evidence'}).toBe(0);
+    await pictures.evaluateAll(images => Promise.all(images.map(node => (node as HTMLImageElement).decode())));
     await noHorizontalLoss(page);
     await page.screenshot({path:`${PROOF}/student-${name}.png`,fullPage:true});
     expect(await page.getByRole('button',{name:/Escuchar instrucciones/}).count()).toBe(0);

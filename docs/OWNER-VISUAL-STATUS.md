@@ -16,6 +16,14 @@ Local Chromium verification: [teacher print/report preflight](../tests/e2e/teach
 
 The [existing local CRM demo test](../tests/e2e/crm-local-demo.spec.ts) now covers one complete teacher-to-student session: a teacher creates a synthetic class of two, assigns Lesson 1, and opens the demo student. Opening alone records no lesson-completion credit. The student completes all three pages and final review; the teacher dashboard shows one of two completed after reload, while the second student receives no credit. The isolated Chromium run passed with no backend requests. This verifies the browser-local demo only, not real sign-in, classroom synchronization, physical devices or student data.
 
+### 2026-12-30 · Foldable viewport and source spot-check · Unpublished
+
+The [classroom readiness test](../tests/e2e/classroom-readiness.spec.ts) now includes closed (344 × 882) and open (690 × 829) foldable-sized viewports and waits for all 16 page-4 illustrations to decode before capturing screenshots. Both Chromium checks passed locally, covering the student page, teacher guide, progress and report, and the flipchart presenter. Typecheck, changed-test lint, and 15 focused workbook/image unit tests also passed. These are simulated viewport sizes, not physical foldable, touch, sound, or print testing.
+
+On [source page 4](../public/cartilla/art/source/workbook/page-004.jpg), the instruction and 16 picture positions correspond to the candidate. The source shows a pair of eyes in the last cell; the current [ojos image](../public/cartilla/art/faithful/leccion-1/ojos.webp) shows one. Page 5 has the same source/candidate difference. The [canonical mapping](artwork-reconciliation/mapping/MASTER-MAPPING.csv) records that the existing faithful pair is rotated relative to the source; no replacement or new approval is implied. Full visual review remains open.
+
+Coverage counts are structural, not visual acceptance: the layout data has 109 instruction regions and 333 other non-chrome regions, including 36 syllable-bubble regions; 333 is not a verified count of standalone exercises. The canonical mapping contains 330 rows, and the flipchart data has 62 sheet records. The previously cited 93 scenic backgrounds remain to be reconciled with a defined source and acceptance criteria. Pages 86–87 remain a permanent exception, not a rescan request; the active sequence goes from 85 to 88. The older notes in conversion-status.json still incorrectly describe a rescan and rendering of those pages; they are not current guidance.
+
 ### Recover
 
 All 279 starting branches are in the inventory. 41 integrated, 5 selected for recovery, 23 incomplete, 26 duplicates, 172 superseded, 9 protected and 3 rejected. The remote stopped listing the #1351 source during review. Its commits are in the trial, leaving 278 remote heads including 40 integrated. No branches were removed by this recovery.

@@ -21,7 +21,7 @@ export function getRestoredPageImage(_pageNumber: number): string | null {
 
 /** Stable repository-controlled source page path.
  * Printed pages 86–87 are a verified gap in the authoritative source scan.
- * Native structured pages remain the product surface for those pages. */
+ * Those pages are excluded from the active sequence and must not be reconstructed. */
 export function getBookPageImage(pageNumber: number): string | null {
   if (
     pageNumber >= 1 &&
