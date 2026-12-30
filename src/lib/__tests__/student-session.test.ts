@@ -97,4 +97,26 @@ describe("student-session", () => {
       expect(getStats()).toEqual({});
     });
   });
+
+  describe("VITE_CRM_REVIEW leak regression", () => {
+    it("keeps a real signed-in student session active and unwiped under default VITE_CRM_REVIEW=true and false", async () => {
+      const { afterEach, vi } = await import("vitest");
+      for (const flag of ["true", "false", ""]) {
+        localStorage.clear();
+        sessionStorage.clear();
+        vi.resetModules();
+        vi.stubEnv("MODE", "production");
+        vi.stubEnv("VITE_CRM_REVIEW", flag);
+        try {
+          const mod = await import("../student-session");
+          mod.setStudentSession(SAMPLE);
+          expect(mod.getStudentSession()).toEqual(SAMPLE);
+          expect(JSON.parse(localStorage.getItem("cartilla.student-session.v1")!)).toEqual(SAMPLE);
+        } finally {
+          vi.unstubAllEnvs();
+          vi.resetModules();
+        }
+      }
+    });
+  });
 });

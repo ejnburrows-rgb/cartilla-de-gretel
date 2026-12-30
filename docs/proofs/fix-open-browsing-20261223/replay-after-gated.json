@@ -1,0 +1,36 @@
+[
+  {
+    "mode": "after-gated",
+    "size": 390,
+    "case": "signed-in student",
+    "page1Arrow": "1: arrow locked",
+    "demoButtonVisible": false,
+    "lessonJumperVisible": false,
+    "lesson21": "redirected to /cartilla/lecciones",
+    "sessionPreserved": true
+  },
+  {
+    "mode": "after-gated",
+    "size": 1366,
+    "case": "signed-in student",
+    "page1Arrow": "1: arrow locked",
+    "demoButtonVisible": false,
+    "lessonJumperVisible": false,
+    "lesson21": "redirected to /cartilla/lecciones",
+    "sessionPreserved": true
+  },
+  {
+    "mode": "after-gated",
+    "size": 390,
+    "case": "unsigned visitor (VITE_CRM_REVIEW=false)",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  },
+  {
+    "mode": "after-gated",
+    "size": 1366,
+    "case": "unsigned visitor (VITE_CRM_REVIEW=false)",
+    "page1Arrow": "1 -> 2",
+    "lesson21": "opens on page 75"
+  }
+]

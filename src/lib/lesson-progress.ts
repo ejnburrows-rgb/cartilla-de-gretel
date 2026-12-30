@@ -1,4 +1,5 @@
 import { learnerStorageKey } from "./learner-storage";
+import { getStudentSession } from "./student-session";
 import { useEffect, useState } from "react";
 
 const KEY = "cartilla.lesson-progress.v1";
@@ -53,15 +54,24 @@ export function setDemoSkipEnabled(enabled: boolean) {
   }
 }
 
-/** Open access exposes every lesson; otherwise preserve the sequential rule. */
+/** Demonstration mode: every lesson and Workbook page can be opened without
+ * marking any exercise complete. A signed-in real student keeps the normal
+ * sequential progression even when VITE_CRM_REVIEW is enabled. */
+export function isDemoNavigationEnabled(): boolean {
+  return isDemoSkipEnabled() && !getStudentSession();
+}
+
+/** Demo sessions expose every lesson; signed-in real students keep the sequential rule. */
 export function isLessonUnlocked(n: number): boolean {
-  if (
-    import.meta.env.VITE_CRM_REVIEW === "true" &&
-    import.meta.env.MODE !== "test"
-  ) {
-    return true;
+  if (!getStudentSession()) {
+    if (
+      import.meta.env.VITE_CRM_REVIEW === "true" &&
+      import.meta.env.MODE !== "test"
+    ) {
+      return true;
+    }
+    if (isDemoNavigationEnabled()) return true;
   }
-  if (isDemoSkipEnabled()) return true;
   if (n <= 1) return true;
   return read().has(n - 1);
 }

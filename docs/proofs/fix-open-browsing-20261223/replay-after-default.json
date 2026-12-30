@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "after-default",
+    "size": 390,
+    "case": "signed-in student",
+    "page1Arrow": "1: arrow locked",
+    "demoButtonVisible": false,
+    "lessonJumperVisible": false,
+    "lesson21": "redirected to /cartilla/lecciones",
+    "sessionPreserved": true
+  },
+  {
+    "mode": "after-default",
+    "size": 1366,
+    "case": "signed-in student",
+    "page1Arrow": "1: arrow locked",
+    "demoButtonVisible": false,
+    "lessonJumperVisible": false,
+    "lesson21": "redirected to /cartilla/lecciones",
+    "sessionPreserved": true
+  },
+  {
+    "mode": "after-default",
+    "size": 390,
+    "case": "demo visitor L21",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 1,
+    "toPage77": "76 -> 77",
+    "backTo76": "77 -> 76",
+    "wordsAfterBack": 1,
+    "afterRefresh": "page 76, 1 words circled",
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionRecordingsRequested": []
+  },
+  {
+    "mode": "after-default",
+    "size": 1366,
+    "case": "demo visitor L21",
+    "opens": "75",
+    "toPage76": "75 -> 76",
+    "wordsCircled": 1,
+    "toPage77": "76 -> 77",
+    "backTo76": "77 -> 76",
+    "wordsAfterBack": 1,
+    "afterRefresh": "page 76, 1 words circled",
+    "creditBefore": {},
+    "creditAfterTerminar": {},
+    "urlAfter": "/cartilla/leccion/22",
+    "instructionRecordingsRequested": []
+  },
+  {
+    "mode": "after-default",
+    "size": 390,
+    "case": "demo visitor L24 zero pages",
+    "credit": {},
+    "url": "/cartilla/lecciones"
+  },
+  {
+    "mode": "after-default",
+    "size": 1366,
+    "case": "demo visitor L24 zero pages",
+    "credit": {},
+    "url": "/cartilla/lecciones"
+  },
+  {
+    "mode": "after-default",
+    "size": 390,
+    "case": "demo visitor Rotafolio",
+    "flipchartUrl": "/cartilla/teacher/flipchart?lesson=21",
+    "presentarUrl": "/cartilla/presentar/21"
+  },
+  {
+    "mode": "after-default",
+    "size": 1366,
+    "case": "demo visitor Rotafolio",
+    "flipchartUrl": "/cartilla/teacher/flipchart?lesson=21",
+    "presentarUrl": "/cartilla/presentar/21"
+  },
+  {
+    "mode": "after-default",
+    "size": 390,
+    "case": "explicit demo student",
+    "demoIds": {
+      "classId": "seed-class-demo",
+      "studentId": "seed-student-sofia",
+      "studentName": "Sofía Ramírez"
+    },
+    "toPage76": "75 -> 76",
+    "bannerText": "Alumno de demostración · Sofía Ramírez · Clase de Prueba (Demo Local)El trabajo se guarda en este navegador y actualiza la clase de ejemplo.Volver al CRM",
+    "realSessionStillIntact": true,
+    "presentarPath": "/cartilla/presentar/21"
+  },
+  {
+    "mode": "after-default",
+    "size": 1366,
+    "case": "explicit demo student",
+    "demoIds": {
+      "classId": "seed-class-demo",
+      "studentId": "seed-student-sofia",
+      "studentName": "Sofía Ramírez"
+    },
+    "toPage76": "75 -> 76",
+    "bannerText": "Alumno de demostración · Sofía Ramírez · Clase de Prueba (Demo Local)El trabajo se guarda en este navegador y actualiza la clase de ejemplo.Volver al CRM",
+    "realSessionStillIntact": true,
+    "presentarPath": "/cartilla/presentar/21"
+  }
+]
