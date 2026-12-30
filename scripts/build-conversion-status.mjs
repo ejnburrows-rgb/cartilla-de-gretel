@@ -20,9 +20,11 @@ const records = inventory.flatMap(({ lessonId, pages }) => {
   const [start, end] = lessonRanges.get(lessonId).split('-').map(Number);
   return Array.from({ length: end - start + 1 }, (_, offset) => {
     const physicalPage = start + offset;
-    const regions = layouts[String(physicalPage)]?.regions ?? [];
-    const listedScan = pages[offset] ? `/cartilla/images/source/${pages[offset]}` : null;
-    const canonicalScan = missingCanonicalSourcePages.has(physicalPage)
+    const blocked = missingCanonicalSourcePages.has(physicalPage);
+    // Historical scaffolds for nonexistent leaves are not runtime content.
+    const regions = blocked ? [] : layouts[String(physicalPage)]?.regions ?? [];
+    const listedScan = !blocked && pages[offset] ? `/cartilla/images/source/${pages[offset]}` : null;
+    const canonicalScan = blocked
       ? null
       : `/cartilla/art/source/workbook/page-${String(physicalPage).padStart(3, '0')}.jpg`;
     const image = canonicalScan;
@@ -40,7 +42,7 @@ const records = inventory.flatMap(({ lessonId, pages }) => {
     const existingSource = image ? join(root, 'public', image.slice(1)) : null;
     return {
       physicalPage, lesson: lessonId,
-      renderer: regions.length ? 'FaithfulPageRenderer' : 'PdfPage fallback',
+      renderer: blocked ? 'Not rendered' : regions.length ? 'FaithfulPageRenderer' : 'PdfPage fallback',
       structuredContent: regions.length ? `src/data/page-layouts.json#pages.${physicalPage}` : null,
       exerciseMechanics: mechanics,
       faithfulIllustrations: illustrationAssets,
@@ -49,7 +51,7 @@ const records = inventory.flatMap(({ lessonId, pages }) => {
       sourceScanPresentInCheckout: Boolean(existingSource && (() => { try { readFileSync(existingSource); return true; } catch { return false; } })()),
       animationCandidates: illustrationAssets.filter((asset) => /\/(mono|mariposa|oso|oruga|abeja|pajaro|pez)\./i.test(asset)),
       gretelGuidance: regions.filter((r) => r.regionType === 'instruction' || r.regionType === 'title').map((r) => r.text).filter(Boolean),
-      status: missingCanonicalSourcePages.has(physicalPage) ? 'SOURCE_BLOCKED' : nativePages.has(physicalPage) ? 'NATIVE_COMPLETE' : regions.length ? 'STRUCTURED_PARTIAL' : 'SCAN_ONLY',
+      status: blocked ? 'SOURCE_BLOCKED' : nativePages.has(physicalPage) ? 'NATIVE_COMPLETE' : regions.length ? 'STRUCTURED_PARTIAL' : 'SCAN_ONLY',
       certification: null,
     };
   });
@@ -61,10 +63,18 @@ const output = {
   statusDefinitions: ['SOURCE_BLOCKED', 'SCAN_ONLY', 'STRUCTURED_PARTIAL', 'NATIVE_COMPLETE', 'ANIMATION_READY', 'CERTIFIED'],
   notes: [
     'page-layouts.json is the current canonical runtime structured Workbook data source; the authoritative physical PDFs remain the source authority for fidelity, curriculum, page structure, wording, and page content. The old parallel workbook-manifest.json pipeline was removed.',
-    'Pages 1–90 use the native student route and FaithfulPageRenderer. Pages 86–87 are SOURCE_BLOCKED: they render, but cannot be verified against the printed book until the owner supplies a rescan.',
-    'The authoritative source scan has a verified gap at printed pages 86–87. Native structured content remains the product surface there; no substitute scan is invented.',
+    'The 88 available pages use the native student route. Printed pages 86–87 do not exist in the original and are omitted from the student book and print views.',
+    'The 85→88 sequence is a permanent exception. No replacement pages or exercises are inferred, and no rescan is requested.',
   ],
   pages: records,
 };
-writeFileSync(join(root, 'src/data/conversion-status.json'), JSON.stringify(output, null, 2) + '\n');
+// Keep one complete page per line so this generated inventory remains
+// readable and small enough for normal repository updates.
+const { pages: pageRecords, ...header } = output;
+const formattedHeader = JSON.stringify(header, null, 2).slice(0, -2);
+const formattedPages = pageRecords.map((page) => `    ${JSON.stringify(page)}`).join(',\n');
+writeFileSync(
+  join(root, 'src/data/conversion-status.json'),
+  `${formattedHeader},\n  "pages": [\n${formattedPages}\n  ]\n}\n`,
+);
 console.log(`Mapped ${records.length} student pages; ${records.filter((p) => p.status === 'SCAN_ONLY').length} scan-only; ${records.filter((p) => p.status === 'NATIVE_COMPLETE').length} native complete; ${records.filter((p) => p.status === 'SOURCE_BLOCKED').length} source-blocked.`);

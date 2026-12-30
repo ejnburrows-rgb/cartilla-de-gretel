@@ -302,19 +302,21 @@ test.describe("Workbook Final Student Activity Regression & Fit Suite (#450)", (
   // 6. SOURCE-BLOCKED PAGES 86–87 EXCEPTION
   // =========================================================================
   test.describe("6. Source-Blocked Pages 86–87 Exception", () => {
-    test("Pages 86–87 carry no invented activities or mandatory completion gating", async ({ page }) => {
+    test("The complete book skips absent pages 86–87 in both directions", async ({ page }, testInfo) => {
       await page.setViewportSize({ width: 1280, height: 900 });
-
-      // Navigate to Lesson 30 / end of book (representing pages 86–87)
-      await page.goto("/cartilla/leccion/30", { waitUntil: "domcontentloaded" });
-
-      if (await page.locator(".native-lesson-viewer").isVisible().catch(() => false)) {
-        // Confirm no invented interactive exercise or blocked completion on pages 86–87
-        const gatedExercises = page.locator(".fp-ix-cell[data-mandatory='true']");
-        await expect(gatedExercises).toHaveCount(0);
-      }
-
-      await page.screenshot({ path: path.join(PROOF_DIR, "09-source-blocked-86-87.png") });
+      await page.goto("/cartilla/lecciones");
+      await page.evaluate(() => localStorage.setItem("cartilla.workbook-reader-page.v1", "85"));
+      await page.goto("/cartilla/cuaderno");
+      const viewer = page.locator(".native-lesson-viewer");
+      await expect(viewer).toHaveAttribute("data-native-page", "85", { timeout: 15000 });
+      await page.getByTestId("button-next").click();
+      await expect(viewer).toHaveAttribute("data-native-page", "88");
+      await expect(page.locator("[data-source-blocked]")).toHaveCount(0);
+      await page.screenshot({ path: testInfo.outputPath("workbook-page-88.png") });
+      await page.reload();
+      await expect(viewer).toHaveAttribute("data-native-page", "88");
+      await page.getByTestId("button-prev").click();
+      await expect(viewer).toHaveAttribute("data-native-page", "85");
     });
   });
 });

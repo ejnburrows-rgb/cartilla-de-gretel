@@ -21,7 +21,7 @@ import remasterInventory from "@/data/remaster-inventory.json";
 import { getBestDisplayPath, type RemasterAsset } from "@/lib/remaster-assets";
 
 describe("native workbook coverage", () => {
-  it("has structured native coverage for all 90 instructional pages", () => {
+  it("reports 88 native pages and two absent page numbers without inferred content", () => {
     const layoutPages = Object.keys(pageLayouts.pages)
       .map(Number)
       .sort((a, b) => a - b);
@@ -30,7 +30,18 @@ describe("native workbook coverage", () => {
     for (const page of conversionStatus.pages) {
       const expected = [86, 87].includes(page.physicalPage) ? "SOURCE_BLOCKED" : "NATIVE_COMPLETE";
       expect(page.status, `page ${page.physicalPage}`).toBe(expected);
+      if (expected === "SOURCE_BLOCKED") {
+        expect(page.renderer).toBe("Not rendered");
+        expect(page.structuredContent).toBeNull();
+        expect(page.sourceScan).toBeNull();
+        expect(page.legacyScanReference).toBeNull();
+        expect(page.exerciseMechanics).toEqual([]);
+        expect(page.faithfulIllustrations).toEqual([]);
+        expect(page.gretelGuidance).toEqual([]);
+      }
     }
+    expect(conversionStatus.notes.join(" ")).toContain("85→88");
+    expect(conversionStatus.notes.join(" ")).not.toContain("owner supplies a rescan");
   });
 
   it("routes every lesson page through the native FaithfulPageRenderer", () => {
