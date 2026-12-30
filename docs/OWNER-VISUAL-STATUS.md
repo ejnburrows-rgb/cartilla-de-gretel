@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Reading-page header colors · Unpublished
+
+The printed reading headers use dark lettering in a pale teal halo and two teal-outlined syllable strips, the first pale and the second darker. Seventeen Workbook reading pages now use that source-like treatment instead of dark green lettering and solid green strips. The small sight-word frames on pages 21 and 25 are now pale and square-cornered. Page 57 keeps its separately approved Lesson 16 appearance. The original scans and text were not changed; this is a visual approximation, not a claim of identical typography or page layout.
+
+The [existing page-view suite](../tests/e2e/workbook-page-view.spec.ts) passed all 14 local Chromium tests. Its phone (390 × 844) and desktop (1366 × 768) checks visited all 18 reading pages, tested the 17 restyled headers and small frames, and captured pages 21, 29, 57, 69 and 85. Existing checks also covered frame and passage text, vowel instructions, handwriting frames and drawing restoration. Typecheck and changed-test lint passed. These are simulated sizes, not physical-device or full source-fidelity approval.
+
 ### 2026-12-30 · Printed reading-passage emphasis · Unpublished
 
 Compared the original passages on pages 21, 25, 29, 33, 37, 41, 45, 49, 53, 61 and 73. The specific bold sight words on ten of those pages are restored without altering their spelling, capitalization, punctuation or surrounding text. Page 41 intentionally stays unbolded: although its frame says “también,” the source passage does not emphasize it. Word matching respects complete Unicode words, so, for example, “es” is not emphasized inside “Ese.” Other reading pages have no added emphasis.
