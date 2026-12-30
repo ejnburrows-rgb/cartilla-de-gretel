@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Reading-page text alignment · Unpublished
+
+The source reading pages use left-aligned vocabulary columns and regular dark text rather than centered bold green words. The Workbook now applies that treatment to 17 reading pages, preserving the separately approved Lesson 16 page 57 appearance. Passage text is also dark and regular. Content, line order and interactive state are unchanged. Source-specific bold emphasis within passages and other design differences are not yet reproduced.
+
+The existing reading-page checks passed at simulated 390 × 844 and 1366 × 768 after this change: all 18 frame arrangements remain present, and all 17 restyled pages were checked for color, alignment and vocabulary overflow. Typecheck and changed-test lint passed. These are local Chromium simulations, not physical-device tests or source-identical certification.
+
 ### 2026-12-30 · Reading-page link frames · Unpublished
 
 Compared the link-word area on all 18 printed reading pages. Pages 21 and 25 retain their small individual boxes. Pages 29–89 now show the original long shared frame rather than separate pills; the seven source frames with no words are restored as empty decorative frames and hidden from assistive technology. The existing words, story text and lesson sequence are unchanged.
