@@ -382,3 +382,19 @@
     box-shadow: none;
   }
 }
+
+/* Sheet 33's existing scene crop cuts off the moon. Restore that small detail
+ * directly from the registered HD source without changing the artwork master. */
+.fc-replica[data-replica-page="33"] .fc-replica__canvas::after {
+  content: "";
+  position: absolute;
+  left: calc(454.118 * var(--u));
+  top: calc(25.098 * var(--u));
+  width: calc(112.157 * var(--u));
+  height: calc(127.843 * var(--u));
+  z-index: 1;
+  pointer-events: none;
+  background: url("/cartilla/art/hd/flipchart/page-033.jpg") 51.15% 2.06% / 891.61% 1053.99% no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent), linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}

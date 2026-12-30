@@ -81,3 +81,31 @@ test.describe("full flip chart visual audit capture", () => {
     });
   }
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 900 }]) {
+  test(`sheet 33 restores the source moon at ${viewport.width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/cartilla/presentar/1?sheets=33", { waitUntil: "domcontentloaded" });
+    const board = page.locator('[data-testid="flipchart-native-board"][data-flipchart-page="33"]').first();
+    await expect(board).toBeVisible();
+    await board.locator("img").evaluateAll(async (images) => {
+      await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
+    });
+    const moon = await board.locator(".fc-replica__canvas").evaluate(async (canvas) => {
+      const style = getComputedStyle(canvas, "::after");
+      const image = new Image();
+      image.src = "/cartilla/art/hd/flipchart/page-033.jpg";
+      await image.decode();
+      return { background: style.backgroundImage, pointerEvents: style.pointerEvents, width: image.naturalWidth };
+    });
+    expect(moon.background).toContain("page-033.jpg");
+    expect(moon.pointerEvents).toBe("none");
+    expect(moon.width).toBe(2550);
+    await board.screenshot({ path: testInfo.outputPath(`sheet-33-${viewport.width}.png`), animations: "disabled" });
+
+    await page.goto("/cartilla/presentar/1?sheets=32", { waitUntil: "domcontentloaded" });
+    const other = page.locator('[data-testid="flipchart-native-board"][data-flipchart-page="32"] .fc-replica__canvas').first();
+    await expect(other).toBeVisible();
+    expect(await other.evaluate((canvas) => getComputedStyle(canvas, "::after").content)).toBe("none");
+  });
+}
