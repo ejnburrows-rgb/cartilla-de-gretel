@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { waitForLesson7FirstSheetImages } from "./support/flipchart-images";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -12,6 +13,7 @@ test.beforeAll(() => {
 
 test.describe("Flipchart pre-final regression", () => {
   test("verify faithful page/order presentation, top-bound physical page turn, forward/back/keyboard/reduced motion, projector/laptop/tablet/phone fit", async ({ page }) => {
+    test.setTimeout(120_000);
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (msg) => {
@@ -36,6 +38,8 @@ test.describe("Flipchart pre-final regression", () => {
       // Lesson 7 sheets are flipchart pages 9-11 per src/data/teacher-flipchart.json
       const nativeBoard = page.getByTestId("flipchart-stage").getByTestId("flipchart-native-board");
       await expect(nativeBoard).toHaveAttribute("data-flipchart-page", "9");
+      await waitForLesson7FirstSheetImages(nativeBoard);
+      await expect(nativeBoard.locator(".fc-native-board__pagenum")).toHaveText("7");
 
       // Top-bound physical page turn check
       await expect(panel).toHaveAttribute("data-page-turn-axis", "vertical");
@@ -54,8 +58,7 @@ test.describe("Flipchart pre-final regression", () => {
       await expect(stage).toBeVisible();
 
       // Ensure no default scenic background layer is mounted on the flipchart.
-      const scenicWallpaperCount = await page.locator(".fc-final-background, img[alt='Fondo de página']").count();
-      expect(scenicWallpaperCount).toBe(0);
+      await expect(stage.locator(".final-page-background, .fc-final-background, img[alt='Fondo de página']")).toHaveCount(0);
 
       await page.screenshot({ path: path.join(OUT_DIR, `flipchart-${device.name}-initial.png`) });
 
@@ -69,6 +72,7 @@ test.describe("Flipchart pre-final regression", () => {
 
       // Assert it went to the next page
       await expect(nativeBoard).toHaveAttribute("data-flipchart-page", "10");
+      await expect(nativeBoard.locator(".fc-native-board__pagenum")).toHaveText("8");
 
       // UI Backward
       const prevBtn = panel.getByRole("button", { name: "Lámina anterior", exact: true });

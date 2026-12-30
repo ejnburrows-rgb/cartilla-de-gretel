@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { waitForLesson7FirstSheetImages } from "./support/flipchart-images";
 import * as fs from "fs";
 import * as path from "path";
 
@@ -194,6 +195,8 @@ test.describe("Teacher + Flip Chart Pre-Final Regression", () => {
 
       const nativeBoard = page.getByTestId("flipchart-stage").getByTestId("flipchart-native-board");
       await expect(nativeBoard).toHaveAttribute("data-flipchart-page", "9");
+      await waitForLesson7FirstSheetImages(nativeBoard);
+      await expect(nativeBoard.locator(".fc-native-board__pagenum")).toHaveText("7");
 
       // Verify device fit (no document horizontal overflow)
       const docOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -204,8 +207,7 @@ test.describe("Teacher + Flip Chart Pre-Final Regression", () => {
       await expect(stage).toBeVisible();
 
       // Ensure no default scenic background layer is mounted on the flipchart.
-      const scenicWallpaperCount = await page.locator(".fc-final-background, img[alt='Fondo de página']").count();
-      expect(scenicWallpaperCount).toBe(0);
+      await expect(stage.locator(".final-page-background, .fc-final-background, img[alt='Fondo de página']")).toHaveCount(0);
 
       // Verify no broken images (image element present with src that fails to load)
       const brokenImages = await page.evaluate(() =>
@@ -221,6 +223,7 @@ test.describe("Teacher + Flip Chart Pre-Final Regression", () => {
       await page.keyboard.press("ArrowRight");
       await page.locator("[data-testid='vertical-flip-layer']").waitFor({ state: "detached", timeout: 5000 });
       await expect(nativeBoard).toHaveAttribute("data-flipchart-page", "10");
+      await expect(nativeBoard.locator(".fc-native-board__pagenum")).toHaveText("8");
 
       await page.screenshot({ path: path.join(PROOF_DIR, `flipchart-presenter-${dev.name}-p10.png`) });
 
