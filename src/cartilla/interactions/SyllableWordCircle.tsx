@@ -44,7 +44,15 @@ export function SyllableWordCircle(props: { region: PageRegion; lessonId?: strin
 
 function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; lessonId?: string }) {
   const { emit: gretelEvent, record: recordEvent } = useActivityEvents();
-  const words = (region.matchRows ?? []).flat();
+  const sourceRows = region.matchRows ?? [];
+  const words = sourceRows.flat();
+  // The printed page has two-word rows on pages 68 and 88. Preserve their
+  // source positions without changing the flat indices used by saved work.
+  const twoWordRows = sourceRows.length > 0 && sourceRows.every((row) => row.length === 2);
+  const shortRowsInThreeColumnPage = twoWordRows && sourceRows.length === 2;
+  const sourcePositions = sourceRows.flatMap((row, rowIndex) =>
+    row.map((_, columnIndex) => ({ row: rowIndex + 1, column: columnIndex + 1 })),
+  );
   const isTarget = (i: number) => words[i]?.correct !== false;
   const correctCount = words.filter((entry) => entry.correct !== false).length;
   const key = learnerStorageKey(`cartilla-circle-${region.id}`);
@@ -343,7 +351,10 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
   return (
     <section className="native-syllable" aria-label={`Busca ${syllable} en cada palabra`}>
       <h2>{syllable}</h2>
-      <div className="native-syllable__words">
+      <div
+        className="native-syllable__words"
+        style={twoWordRows ? { gridTemplateColumns: `repeat(${shortRowsInThreeColumnPage ? 3 : 2}, minmax(0, 1fr))` } : undefined}
+      >
         {words.map((entry, i) => {
           const retrying = pending?.wordIndex === i && pending.correct === false;
           const range = activeRangeFor(i);
@@ -353,6 +364,10 @@ function LearnerSyllableWordCircle({ region, lessonId }: { region: PageRegion; l
               key={`${i}-${entry.word}`}
               type="button"
               className={`native-syllable__word${retrying ? " is-retrying" : ""}`}
+              style={shortRowsInThreeColumnPage ? {
+                gridRow: sourcePositions[i].row,
+                gridColumn: sourcePositions[i].column,
+              } : undefined}
               aria-label={entry.word}
               aria-pressed={marked.has(i)}
               aria-disabled={pending !== null}

@@ -113,3 +113,37 @@
   [data-page-view="focus"] [data-focus-step] { transition: none; }
 }
 @media print { .workbook-focus { display: none; } }
+
+/* Source comparison: the syllable pages use teal labels, black regular text,
+ * and one guide to each printed row, rather than a vertical divider. Scope the
+ * correction to the two pages compared with their original scans. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable > h2 {
+  color: #199c98;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__word {
+  color: #242424;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__word .native-syllable__letter {
+  min-width: 0;
+  padding: 0;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__words {
+  position: relative;
+  border-left: 0;
+  padding-left: clamp(20px, 5cqw, 52px);
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view]:is([data-native-page="68"], [data-native-page="88"]) .native-lesson-viewer__content .native-syllable__words::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(14px, 4cqw, 42px);
+  height: 100%;
+  pointer-events: none;
+  background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 43 L100 25 M0 57 L100 75' fill='none' stroke='%23242424' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-page-view][data-native-page="68"] .native-lesson-viewer__content .native-syllable__words::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 43 L100 16 M0 50 L100 50 M0 57 L100 84' fill='none' stroke='%23242424' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}

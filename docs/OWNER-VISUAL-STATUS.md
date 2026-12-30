@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Workbook source-page corrections · Unpublished
+
+Compared [page 68](../public/cartilla/art/source/workbook/page-068.jpg) and [page 88](../public/cartilla/art/source/workbook/page-088.jpg) directly with the running Workbook. Page 68's ga/go/gu exercises now retain the three printed rows of two words. Page 88's zi exercise now places zig-zag and Zimba above Zila and Zita, aligned with the other three-column groups. Both pages now use teal syllable labels, regular dark word text and the printed number of row guides rather than a vertical divider. The original source images, word ordering, answer indices and learner data were not changed.
+
+The existing [page-view browser test](../tests/e2e/workbook-page-view.spec.ts) passed all five checks in isolated Chromium, including source-row positions at 390 × 844 and 1366 × 768 and restoration of Zila from its existing saved index. The two existing syllable-interaction unit suites passed 17 tests; typecheck passed; changed-file lint had no errors and one existing Fast Refresh warning. These are local simulated viewports, not physical-device tests. The exercise rows, typography and guides are closer to the source, not identical: page framing, instruction text, on-screen status and other content still differ, and the remaining Workbook and Flip Chart pages need source comparison.
+
 ### 2026-12-30 · Workbook sequence and Flip Chart checks · Unpublished
 
 The existing [conversion status](../src/data/conversion-status.json) and its [generator](../scripts/build-conversion-status.mjs) incorrectly described nonexistent pages 86–87 as rendered content, including inferred exercises and a request for a rescan. Their records now say “Not rendered,” expose no inferred exercises or legacy scan, and preserve the permanent 85→88 exception. Historical layout data was not deleted. The focused status test failed on the old data and passed after correction; regenerating the status retains both corrected records and notes.
