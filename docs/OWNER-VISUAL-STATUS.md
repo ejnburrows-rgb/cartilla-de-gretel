@@ -12,6 +12,10 @@ Starting from `fdec6e39`, the full-workbook print view rendered 90 sheets, inclu
 
 Local Chromium verification: [teacher print/report preflight](../tests/e2e/teacher-print-report-preflight.spec.ts) passed 5 tests. The full print PDF contained 88 pages; lesson 23 and 24 ordering and layout were checked at 390 × 844 and 1366 × 768. Simulated image-load failure disabled printing; reload after restoring the images enabled it. Two existing print regressions passed, including a three-page Lesson 2 PDF. The focused workbook coverage suite passed 10 tests; typecheck, changed-file lint, `verify:policy`, and `vite build` passed. Browser tests used isolated demo data and a local development server; this is not physical printing, physical-device testing, a full release build, independent review, or a publication.
 
+### 2026-12-30 · Simulated classroom session · Unpublished
+
+The [existing local CRM demo test](../tests/e2e/crm-local-demo.spec.ts) now covers one complete teacher-to-student session: a teacher creates a synthetic class of two, assigns Lesson 1, and opens the demo student. Opening alone records no lesson-completion credit. The student completes all three pages and final review; the teacher dashboard shows one of two completed after reload, while the second student receives no credit. The isolated Chromium run passed with no backend requests. This verifies the browser-local demo only, not real sign-in, classroom synchronization, physical devices or student data.
+
 ### Recover
 
 All 279 starting branches are in the inventory. 41 integrated, 5 selected for recovery, 23 incomplete, 26 duplicates, 172 superseded, 9 protected and 3 rejected. The remote stopped listing the #1351 source during review. Its commits are in the trial, leaving 278 remote heads including 40 integrated. No branches were removed by this recovery.

@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { appendFileSync, writeFileSync } from 'node:fs';
+import { drawLine } from './support/draw-line';
 
 const readinessDiagnostic = process.env.PLAYWRIGHT_CRM_DIAGNOSTICS === '1';
 test.beforeEach(async ({ page }, testInfo) => {
@@ -159,6 +160,87 @@ for (const [name,width,height] of [['laptop',1366,768],['tablet',768,1024],['pho
   expect(backendRequests).toEqual([]);
  });
 }
+
+// Complete one assigned lesson through the existing local-only teacher/student demo.
+// No live backend or student records are used.
+test('simulated teacher assigns a lesson, student completes it, teacher sees earned credit', async ({page}, testInfo) => {
+ test.setTimeout(180000);
+ const backendRequests:string[]=[];
+ await page.route('**/rest/v1/**',route=>{backendRequests.push(route.request().url());return route.abort();});
+ await page.route('**/auth/v1/**',route=>{backendRequests.push(route.request().url());return route.abort();});
+ await page.goto('/cartilla/teacher/crm');
+ await page.getByRole('button',{name:'Nueva clase',exact:true}).click();
+ await page.getByRole('textbox',{name:'Nombre de la nueva clase'}).fill('Clase simulada');
+ await page.getByRole('button',{name:'Crear clase',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Clase simulada',exact:true})).toBeVisible();
+ for(const name of ['Alumna simulada','Alumno simulado']) {
+  await page.getByRole('textbox',{name:'Añadir estudiante'}).fill(name);
+  await page.getByRole('button',{name:'Añadir estudiante'}).click();
+  await expect(page.getByText(name,{exact:true}).first()).toBeVisible();
+ }
+ await page.getByRole('combobox',{name:'Lección para asignar'}).selectOption('1');
+ await page.getByRole('textbox',{name:'Título de la tarea'}).fill('Repaso simulado de vocales');
+ await page.getByRole('button',{name:'Asignar lección',exact:true}).click();
+ const assignment=page.getByText('Repaso simulado de vocales',{exact:true}).locator('..');
+ await expect(assignment).toContainText('0 de 2 completaron');
+ const ids=await page.evaluate(()=>{
+  const state=JSON.parse(localStorage.getItem('cartilla.seed.state.v1')!) as {
+   classes:Array<{id:string;name:string}>;
+   students:Array<{id:string;class_id:string;display_name:string}>;
+  };
+  const cls=state.classes.find(c=>c.name==='Clase simulada')!;
+  return {classId:cls.id,first:state.students.find(s=>s.class_id===cls.id&&s.display_name==='Alumna simulada')!.id,second:state.students.find(s=>s.class_id===cls.id&&s.display_name==='Alumno simulado')!.id};
+ });
+ await page.goto(`/cartilla/teacher/crm/${ids.classId}/${ids.first}`);
+ await page.getByRole('button',{name:'Probar como alumno',exact:true}).click();
+ await expect(page).toHaveURL(/leccion\/1/);
+ const viewer=page.locator('.native-lesson-viewer');
+ await expect(viewer).toHaveAttribute('data-native-page','1');
+ const completedEvents=()=>page.evaluate((studentId)=>{
+  const state=JSON.parse(localStorage.getItem('cartilla.seed.state.v1')!) as {events:Array<{student_id:string;lesson_id:string;event_kind:string}>};
+  return state.events.filter(e=>e.student_id===studentId&&e.lesson_id==='1'&&e.event_kind==='lesson_completed').length;
+ },ids.first);
+ expect(await completedEvents()).toBe(0);
+ const next=page.getByRole('button',{name:/Página siguiente|Siguiente/i}).first();
+ for(const printed of [1,2]) {
+  await expect(viewer).toHaveAttribute('data-native-page',String(printed));
+  await expect(viewer).toHaveAttribute('data-page-complete','false');
+  const pictures=page.locator(printed===1?'.fp-ix-grid button':'.fp-ix-pick button');
+  for(let i=0;i<await pictures.count();i++) {
+   if(await viewer.getAttribute('data-page-complete')==='true')break;
+   const picture=pictures.nth(i);
+   if(await picture.isEnabled() && await picture.getAttribute('aria-pressed')!=='true') {
+    await picture.click();
+    await page.waitForTimeout(900);
+   }
+  }
+  await expect(viewer).toHaveAttribute('data-page-complete','true',{timeout:10000});
+  await expect(viewer).toHaveAttribute('data-turn-phase','idle',{timeout:15000});
+  await next.click();
+ }
+ await expect(viewer).toHaveAttribute('data-native-page','3',{timeout:15000});
+ for(const [vowel,picture] of Object.entries({o:'ocho',a:'araña',i:'iglesia',e:'escoba',u:'uno'})) {
+  const target=viewer.getByRole('button',{name:picture,exact:true});
+  await drawLine(page,viewer.getByRole('button',{name:`Vocal ${vowel}`,exact:true}),target);
+  await expect(target).toHaveAttribute('aria-pressed','true');
+ }
+ await expect(viewer).toHaveAttribute('data-page-complete','true');
+ await page.getByRole('button',{name:'Terminar lección'}).click();
+ await page.getByRole('region',{name:'Repaso final de la lección'}).getByRole('button',{name:'Terminar lección'}).click();
+ await expect.poll(completedEvents).toBe(1);
+ await page.getByRole('link',{name:'Volver al CRM',exact:true}).click();
+ await page.goto('/cartilla/teacher/crm');
+ await expect(page.getByText('Repaso simulado de vocales',{exact:true}).locator('..')).toContainText('1 de 2 completaron');
+ await page.reload();
+ await expect(page.getByText('Repaso simulado de vocales',{exact:true}).locator('..')).toContainText('1 de 2 completaron');
+ const secondCompleted=await page.evaluate(id=>{
+  const state=JSON.parse(localStorage.getItem('cartilla.seed.state.v1')!) as {events:Array<{student_id:string;event_kind:string}>};
+  return state.events.some(e=>e.student_id===id&&e.event_kind==='lesson_completed');
+ },ids.second);
+ expect(secondCompleted).toBe(false);
+ await page.screenshot({path:testInfo.outputPath('classroom-assignment-complete.png'),fullPage:true});
+ expect(backendRequests).toEqual([]);
+});
 
 // Exercise the existing authored handwriting/drawing page under two synthetic identities.
 test('demo handwriting and drawings resume separately; reset preserves ordinary work',async({page})=>{
