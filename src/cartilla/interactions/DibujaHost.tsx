@@ -5,7 +5,7 @@
  * - Toggle always available both ways
  */
 import { useCanvasContinuity } from "@/lib/use-canvas-continuity";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, Images, RotateCcw, Pencil } from "lucide-react";
 import {
   BOOK_DRAW_SWATCHES,
@@ -40,6 +40,8 @@ export interface DibujaHostProps {
   onComplete?: () => void;
   className?: string;
   verb?: "Dibuja" | "Escribe";
+  /** Optional printed model alongside the writing paper. */
+  writingModel?: ReactNode;
 }
 
 const MIN_STROKE_POINTS = 12;
@@ -53,6 +55,7 @@ export function DibujaHost({
   onComplete,
   className,
   verb = "Dibuja",
+  writingModel,
 }: DibujaHostProps) {
   const { emit: gretelEvent, record: recordEvent } = useActivityEvents();
   const [mode, setMode] = useActivityState<InputModeDefault>("drawingMode", initialMode ?? defaultDibujaMode());
@@ -417,6 +420,22 @@ export function DibujaHost({
   };
 
   const done = mode === "draw" ? drawDone : pickDone;
+  const paper = (
+    <div className="am-dibuja__paper">
+      <canvas
+        data-gretel-target="primary"
+        ref={canvasRef}
+        className="am-dibuja__canvas"
+        style={{ touchAction: "none" }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        onPointerLeave={onPointerUp}
+        aria-label={verb === "Escribe" ? "Área para escribir" : "Área para dibujar"}
+      />
+    </div>
+  );
 
   return (
     <div
@@ -454,20 +473,7 @@ export function DibujaHost({
 
       {mode === "draw" ? (
         <div className="am-dibuja__draw">
-          <div className="am-dibuja__paper">
-            <canvas
-              data-gretel-target="primary"
-              ref={canvasRef}
-              className="am-dibuja__canvas"
-              style={{ touchAction: "none" }}
-              onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={onPointerUp}
-              onPointerCancel={onPointerUp}
-              onPointerLeave={onPointerUp}
-              aria-label={verb === "Escribe" ? "Área para escribir" : "Área para dibujar"}
-            />
-          </div>
+          {writingModel ? <div className="am-dibuja__paper-row">{writingModel}{paper}</div> : paper}
           {!drawDone && (
             <div className="am-dibuja__toolbar">
               <div

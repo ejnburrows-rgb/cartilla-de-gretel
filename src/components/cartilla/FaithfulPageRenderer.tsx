@@ -541,19 +541,23 @@ function RegionView({
           </div>
         );
       }
-      if (interactive && native)
+      if (interactive && native) {
+        // Keep the separately approved page 55 and non-workbook callers unchanged.
+        const alignPrintedModel = !!traceLetter && pageNumber !== undefined && pageNumber >= 1 && pageNumber <= 90 && pageNumber !== 55;
         return (
-          <div className="fp-writing-line fp-writing-line--freehand" data-source-repeat={!region.modelText}>
-            {traceLetter && <span className="fp-writing-line__model">{traceLetter}</span>}
+          <div className={`fp-writing-line fp-writing-line--freehand${alignPrintedModel ? " fp-writing-line--model-aligned" : ""}`} data-source-repeat={!region.modelText}>
+            {traceLetter && !alignPrintedModel && <span className="fp-writing-line__model">{traceLetter}</span>}
             <DibujaHost
               pageKey={region.id}
               hint={traceLetter}
               lessonId={lessonId}
               initialMode="draw"
               verb="Escribe"
+              writingModel={alignPrintedModel ? <span className="fp-writing-line__model" aria-hidden="true">{traceLetter}</span> : undefined}
             />
           </div>
         );
+      }
       return (
         <div className="fp-writing-line">
           {region.modelText ? (

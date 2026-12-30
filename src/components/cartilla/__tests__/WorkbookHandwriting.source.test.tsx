@@ -95,6 +95,19 @@ const GUIDED_MODELS = [
 ];
 
 describe("Workbook handwriting source gating reaches the existing renderer", () => {
+  it("places workbook models beside their papers while preserving the page 55 exception", () => {
+    const { container, rerender } = render(
+      <FaithfulPageRenderer pageNumber={6} regions={writingPair("o")} interactive native />,
+    );
+    expect(container.querySelectorAll(".am-dibuja__paper-row")).toHaveLength(2);
+    expect(container.querySelectorAll(".am-dibuja__paper-row > .fp-writing-line__model")).toHaveLength(2);
+    expect(screen.getAllByLabelText("Área para escribir")).toHaveLength(2);
+    rerender(<FaithfulPageRenderer pageNumber={55} regions={writingPair("o")} interactive native />);
+    expect(container.querySelectorAll(".am-dibuja__paper-row")).toHaveLength(0);
+    expect(container.querySelectorAll(".fp-writing-line--freehand > .fp-writing-line__model")).toHaveLength(2);
+    expect(screen.getAllByLabelText("Área para escribir")).toHaveLength(2);
+  });
+
   it.each(FREEHAND_MODELS)(
     "%s and its inherited practice line use real freehand canvases",
     (letter) => {
