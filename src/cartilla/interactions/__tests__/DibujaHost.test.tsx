@@ -216,4 +216,17 @@ describe("DibujaHost — dual mode", () => {
     expect(playCorrectChord).toHaveBeenCalled();
     expect(screen.getByText(/Qué lindo dibujo/i)).toBeTruthy();
   });
+
+  it("writing completion and editing use writing-specific language", () => {
+    render(<DibujaHost pageKey="writing-feedback" verb="Escribe" initialMode="draw" />);
+    const canvas = screen.getByLabelText("Área para escribir");
+    fireEvent.pointerDown(canvas, { clientX: 10, clientY: 10 });
+    fireEvent.pointerMove(canvas, { clientX: 20, clientY: 20 });
+    fireEvent.pointerUp(canvas);
+    fireEvent.click(screen.getByRole("button", { name: "Listo" }));
+    expect(screen.getByRole("status").textContent).toBe("¡Terminaste de escribir!");
+    expect(screen.queryByText("¡Qué lindo dibujo!")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Seguir escribiendo" }));
+    expect(screen.getByRole("button", { name: "Listo" })).toBeTruthy();
+  });
 });

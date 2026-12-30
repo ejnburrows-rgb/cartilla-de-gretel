@@ -540,13 +540,15 @@ export function DibujaHost({
           )}
           {drawDone && (
             <div className="am-dibuja__completed-banner">
-              <span className="am-dibuja__success" role="status">¡Qué lindo dibujo!</span>
+              <span className="am-dibuja__success" role="status">
+                {verb === "Escribe" ? "¡Terminaste de escribir!" : "¡Qué lindo dibujo!"}
+              </span>
               <button
                 type="button"
                 className="am-dibuja__edit-btn"
                 onClick={() => setDrawDone(false)}
               >
-                Seguir dibujando
+                {verb === "Escribe" ? "Seguir escribiendo" : "Seguir dibujando"}
               </button>
             </div>
           )}
