@@ -53,3 +53,31 @@ for (const kind of ["wrong feedback", "correct return"] as const) {
     await expect(page.getByRole("status")).toHaveText("");
   });
 }
+
+for (const viewport of [{name:"phone",width:390,height:844},{name:"desktop",width:1366,height:768}]) {
+  test(`Cow source proportions and single fence labels — ${viewport.name}`, async ({page}, info) => {
+    await page.setViewportSize({width:viewport.width,height:viewport.height});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto("/cartilla/juego/cow-game-m", {waitUntil:"domcontentloaded"});
+    const main = page.getByRole("main",{name:"Juego de la vaca"});
+    await expect(main.locator(".cg-cow")).toHaveCount(5);
+    await expect(main.locator(".cg-slot")).toHaveCount(5);
+    const images = main.locator("img");
+    await expect.poll(() => images.evaluateAll(nodes => nodes.filter(image => !image.complete || image.naturalWidth === 0).length), {timeout:30000}).toBe(0);
+    await images.evaluateAll(nodes => Promise.all(nodes.map(image => image.decode())));
+    await page.screenshot({path:info.outputPath("cow-initial-decoded.png")});
+    for (const cow of await main.locator(".cg-cow").all()) {
+      const box = await cow.boundingBox();
+      expect(box).not.toBeNull();
+      expect(Math.abs(box!.width / box!.height - 453 / 518)).toBeLessThan(0.01);
+    }
+    const labels = ["mo","mu","ma","mi","me"].map(syllable => `Casilla ${syllable}`);
+    expect(await main.locator(".cg-slot").evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label")))).toEqual(labels);
+    await expect(main.locator(".cg-scene-fence")).toHaveAttribute("src", viewport.name === "phone"
+      ? "/cartilla/art/games/cow/scene-portrait-fence.webp"
+      : "/cartilla/art/games/cow/scene-fence.webp");
+    // The authorized fence image already carries these five labels; duplicate
+    // overlaid labels obscure the empty delivery doors shown in the reference.
+    await expect(main.locator(".cg-slot-text")).toHaveCount(0);
+  });
+}
