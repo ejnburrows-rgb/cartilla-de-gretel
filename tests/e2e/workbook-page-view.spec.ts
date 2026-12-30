@@ -208,9 +208,10 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
   });
 }
 
-test("handwriting pages use the original blank drawing frame and left-aligned prompts", async ({ page }, testInfo) => {
+for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+ test(`handwriting pages use source-like guides and prompts at ${viewport.width}px`, async ({ page }, testInfo) => {
   test.setTimeout(120_000);
-  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.setViewportSize(viewport);
   await page.goto("/cartilla/lecciones");
   const pages = [6, 9, 12, 15, 18, ...Array.from({ length: 17 }, (_, i) => 19 + i * 4)];
   for (const printed of pages) {
@@ -229,10 +230,41 @@ test("handwriting pages use the original blank drawing frame and left-aligned pr
       radius: getComputedStyle(el).borderTopLeftRadius,
       border: getComputedStyle(el).borderTopColor,
     }));
-    if (printed !== 55) expect(appearance).toEqual({ image: "none", color: "rgb(255, 255, 255)", radius: "0px", border: "rgb(8, 126, 118)" });
-    if (printed === 6) await page.screenshot({ path: testInfo.outputPath("page-6-drawing-frame.png") });
+    if (printed !== 55) {
+      expect(appearance).toEqual({ image: "none", color: "rgb(255, 255, 255)", radius: "0px", border: "rgb(8, 126, 118)" });
+      const instructionColors = await instructions.evaluateAll((elements) => elements.map((el) => getComputedStyle(el).color));
+      expect(instructionColors).toEqual(["rgb(44, 43, 40)", "rgb(44, 43, 40)"]);
+      const targets: Record<number, string> = { 6: "o", 9: "a", 12: "e", 15: "i", 18: "u", 19: "m", 23: "p", 27: "s", 31: "t", 35: "d", 39: "l", 43: "n", 47: "ñ", 51: "b", 59: "r", 63: "rr", 67: "g", 71: "f", 75: "j", 79: "c", 83: "y" };
+      await expect(instructions.nth(1).locator(".fp-target-emphasis")).toHaveText(targets[printed]!);
+      const freehand = viewer.locator(".fp-writing-line--freehand");
+      const modelVisibility = await freehand.evaluateAll((elements) => elements.map((el) => ({
+        repeat: el.getAttribute("data-source-repeat"),
+        visibility: getComputedStyle(el.querySelector(".fp-writing-line__model")!).visibility,
+      })));
+      for (const model of modelVisibility) expect(model.visibility).toBe(model.repeat === "true" ? "hidden" : "visible");
+      if (printed === 63) expect(modelVisibility).toEqual([
+        { repeat: "false", visibility: "visible" }, { repeat: "true", visibility: "hidden" },
+        { repeat: "true", visibility: "hidden" }, { repeat: "true", visibility: "hidden" },
+      ]);
+      const papers = freehand.locator(".am-dibuja__paper");
+      for (const paper of await papers.all()) {
+        const rules = await paper.evaluate((el) => ({
+          background: getComputedStyle(el).backgroundImage,
+          color: getComputedStyle(el).backgroundColor,
+          radius: getComputedStyle(el).borderRadius,
+          top: getComputedStyle(el).borderTopColor,
+          bottom: getComputedStyle(el).borderBottomColor,
+          width: parseFloat(getComputedStyle(el).borderTopWidth),
+        }));
+        expect(rules.background).toContain("repeating-linear-gradient");
+        expect(rules).toMatchObject({ color: "rgb(255, 255, 255)", radius: "0px", top: "rgb(52, 58, 55)", bottom: "rgb(52, 58, 55)" });
+        expect(rules.width).toBeGreaterThan(0);
+      }
+    }
+    if ([6, 19, 63].includes(printed)) await page.screenshot({ path: testInfo.outputPath(`page-${printed}-writing-rules-${viewport.width}.png`) });
   }
-});
+ });
+}
 
 test("source-like drawing frame still accepts and restores a drawing", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -262,6 +294,42 @@ test("source-like drawing frame still accepts and restores a drawing", async ({ 
   await page.reload();
   await expect(draw.getByText("¡Qué lindo dibujo!")).toBeVisible({ timeout: 20_000 });
   await expect.poll(inkPixels, { timeout: 10_000 }).toBeGreaterThan(0);
+});
+
+
+test("ruled freehand writing keeps independent ink and completion after reload", async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/cartilla/lecciones");
+  await page.evaluate(() => localStorage.setItem("cartilla.workbook-reader-page.v1", "6"));
+  await page.goto("/cartilla/cuaderno");
+  const first = page.locator('[data-gretel-activity="page-6-p6-write-o"] .am-dibuja');
+  const second = page.locator('[data-gretel-activity="page-6-p6-write-o2"] .am-dibuja');
+  await expect(first.locator("canvas")).toBeVisible();
+  async function draw(host: typeof first) {
+    const canvas = host.locator("canvas");
+    await canvas.scrollIntoViewIfNeeded();
+    const box = (await canvas.boundingBox())!;
+    await page.mouse.move(box.x + box.width * .2, box.y + box.height * .3);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * .7, box.y + box.height * .7, { steps: 12 });
+    await page.mouse.up();
+  }
+  const ink = (host: typeof first) => host.locator("canvas").evaluate((element) => {
+    const canvas = element as HTMLCanvasElement;
+    return canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data.some((value, index) => index % 4 === 3 && value > 0);
+  });
+  await draw(first);
+  await first.getByRole("button", { name: "Listo" }).click();
+  await expect(first.getByRole("status")).toBeVisible();
+  expect(await ink(second)).toBe(false);
+  await draw(second);
+  expect(await ink(second)).toBe(true);
+  await page.reload();
+  await expect(first.getByRole("status")).toBeVisible({ timeout: 20_000 });
+  await expect.poll(() => ink(first)).toBe(true);
+  await expect.poll(() => ink(second)).toBe(true);
+  await expect(second.getByRole("button", { name: "Listo" })).toBeEnabled();
+  await page.screenshot({ path: testInfo.outputPath("page-6-independent-freehand.png") });
 });
 
 for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
