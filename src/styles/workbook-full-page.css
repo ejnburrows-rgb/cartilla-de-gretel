@@ -241,3 +241,34 @@
   border-radius: 0;
   box-shadow: none;
 }
+
+/* Pages 29–89 print the link words inside one long frame, including the
+ * deliberately empty frames. Pages 21 and 25 retain their small boxes. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-words--source {
+  box-sizing: border-box;
+  min-height: clamp(22px, calc(var(--ph) * .05), 42px);
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 clamp(18px, 5cqw, 50px);
+  padding: 2px clamp(6px, 1.4cqw, 14px);
+  border: 1px solid #72a9a2;
+  background: #f7fbf9;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-words--source[data-word-count="3"],
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-words--source[data-word-count="7"] {
+  justify-content: space-between;
+  gap: 2px;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .fp-native-letter-page .fp-native-sight-words--source > .fp-native-sight-word {
+  min-width: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #2c2b28;
+  box-shadow: none;
+  font-size: clamp(14px, min(calc(var(--ph) * .035), 4.2cqw), 32px);
+  font-weight: 700;
+}

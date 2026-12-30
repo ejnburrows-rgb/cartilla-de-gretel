@@ -610,13 +610,19 @@ function RegionView({
         <p className="fp-region--vocab-grid">{region.text}</p>
       );
     case "sentence-line": {
-      // The box holds the lesson's link words, two spaces apart ("alto  con  bueno"
-      // on page 53): one pill per word, as the book prints separate words. Some
-      // lessons (16, 18, 19, 21–24) have none: no empty frame.
+      // The printed source uses small individual boxes on pages 21 and 25,
+      // then one full-width frame from page 29 onward, even when it is empty.
       const words = (region.text ?? "").split(/\s{2,}/).map((word) => word.trim()).filter(Boolean);
-      if (words.length === 0) return null;
+      const printedFrame = native && pageNumber !== undefined && pageNumber >= 29 && pageNumber <= 89;
+      if (words.length === 0) {
+        return printedFrame ? <div className="fp-native-sight-words fp-native-sight-words--source" aria-hidden="true" /> : null;
+      }
       return native ? (
-        <div className="fp-native-sight-words" aria-label={words.length > 1 ? "Palabras de enlace" : "Palabra de enlace"}>
+        <div
+          className={`fp-native-sight-words${printedFrame ? " fp-native-sight-words--source" : ""}`}
+          data-word-count={words.length}
+          aria-label={words.length > 1 ? "Palabras de enlace" : "Palabra de enlace"}
+        >
           {words.map((word) => (
             <span key={word} className="fp-native-sight-word">{word}</span>
           ))}
