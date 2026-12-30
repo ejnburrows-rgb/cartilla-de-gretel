@@ -1,4 +1,4 @@
-# Workbook Archetype Standard
+# Workbook Official Views and Practice Formats
 
 This document records the owner-selected official archetypes and their required formats.
 

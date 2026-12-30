@@ -1,3 +1,5 @@
+> **HISTORICAL — archived 2026-12-30.** Proposal only; it never authorized activation. `verify.yml` already runs on pull requests to `main`. Current work: [GitHub #877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877).
+
 # Cartilla — Activate GitHub PR Quality Gates (Controlled Handoff)
 
 **Repository:** `ejnburrows-rgb/cartilla-de-gretel`  

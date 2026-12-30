@@ -1,6 +1,6 @@
 # Piano Hablador — placement decision history
 
-**Current placement standard:** The later owner-selected October 30 standard, recorded in merged [PR #1224](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1224) and [docs/ops/WORKBOOK_ARCHETYPE_STANDARD.md](ops/WORKBOOK_ARCHETYPE_STANDARD.md), requires a dedicated `Cancionero / Piano` lesson tab on every lesson with a songbook page and support for `/cartilla/practica?modo=piano`. This supersedes the October 14 placement hold below. It records the approved target, not proof of implementation or live delivery. `STUDENT_INTERACTION_STANDARD.md` still governs microphone-only acoustic behavior; `AGENTS.md` governs authentic audio, current work and approvals.
+**Current placement standard:** The later owner-selected October 30 standard, recorded in merged [PR #1224](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1224) and [docs/ops/WORKBOOK_OFFICIAL_VIEWS.md](ops/WORKBOOK_OFFICIAL_VIEWS.md), requires a dedicated `Cancionero / Piano` lesson tab on every lesson with a songbook page and support for `/cartilla/practica?modo=piano`. This supersedes the October 14 placement hold below. It records the approved target, not proof of implementation or live delivery. `STUDENT_INTERACTION_STANDARD.md` still governs microphone-only acoustic behavior; `AGENTS.md` governs authentic audio, current work and approvals.
 
 ## Historical October 14 decision and implementation snapshot
 
