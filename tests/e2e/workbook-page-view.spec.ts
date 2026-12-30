@@ -206,3 +206,59 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
     }
   });
 }
+
+test("handwriting pages use the original blank drawing frame and left-aligned prompts", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/cartilla/lecciones");
+  const pages = [6, 9, 12, 15, 18, ...Array.from({ length: 17 }, (_, i) => 19 + i * 4)];
+  for (const printed of pages) {
+    await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", String(n)), printed);
+    await page.goto("/cartilla/cuaderno");
+    const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
+    await expect(viewer).toBeVisible({ timeout: 20_000 });
+    const instructions = viewer.locator(".faithful-page--archetype-5 .fp-region--instruction");
+    await expect(instructions).toHaveCount(2);
+    expect(await instructions.evaluateAll((elements) => elements.map((el) => getComputedStyle(el).textAlign))).toEqual(["left", "left"]);
+    const drawing = viewer.locator('[data-gretel-activity$="-draw"] .am-dibuja__paper');
+    await expect(drawing.locator("canvas")).toHaveCount(1);
+    const appearance = await drawing.evaluate((el) => ({
+      image: getComputedStyle(el).backgroundImage,
+      color: getComputedStyle(el).backgroundColor,
+      radius: getComputedStyle(el).borderTopLeftRadius,
+      border: getComputedStyle(el).borderTopColor,
+    }));
+    if (printed !== 55) expect(appearance).toEqual({ image: "none", color: "rgb(255, 255, 255)", radius: "0px", border: "rgb(8, 126, 118)" });
+    if (printed === 6) await page.screenshot({ path: testInfo.outputPath("page-6-drawing-frame.png") });
+  }
+});
+
+test("source-like drawing frame still accepts and restores a drawing", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/cartilla/lecciones");
+  await page.evaluate(() => localStorage.setItem("cartilla.workbook-reader-page.v1", "6"));
+  await page.goto("/cartilla/cuaderno");
+  const draw = page.locator('[data-gretel-activity="page-6-p6-draw"] .am-dibuja');
+  const canvas = draw.locator("canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  const box = (await canvas.boundingBox())!;
+  await page.mouse.move(box.x + 25, box.y + 25);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 100, box.y + 75, { steps: 20 });
+  await page.mouse.up();
+  const inkPixels = () => canvas.evaluate((element) => {
+    const surface = element as HTMLCanvasElement;
+    const pixels = surface.getContext("2d")!.getImageData(0, 0, surface.width, surface.height).data;
+    let count = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 0) count++;
+    return count;
+  });
+  expect(await inkPixels()).toBeGreaterThan(0);
+  const finish = draw.getByRole("button", { name: "Listo" });
+  await expect(finish).toBeEnabled();
+  await finish.click();
+  await expect(draw.getByText("¡Qué lindo dibujo!")).toBeVisible();
+  await page.reload();
+  await expect(draw.getByText("¡Qué lindo dibujo!")).toBeVisible({ timeout: 20_000 });
+  await expect.poll(inkPixels, { timeout: 10_000 }).toBeGreaterThan(0);
+});

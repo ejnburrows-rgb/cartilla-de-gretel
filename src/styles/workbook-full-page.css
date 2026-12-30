@@ -225,3 +225,19 @@
 .lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .fp-region--instruction .fp-target-emphasis {
   white-space: nowrap;
 }
+
+/* The source handwriting pages place their two instructions flush left and
+ * use a blank, square-cornered drawing frame. The drawing canvas and tool
+ * controls are unchanged. Page 55 keeps its separately approved treatment. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .faithful-page--archetype-5 .gretel-activity:has(.fp-region--instruction) > .gretel-activity__content {
+  align-items: stretch;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .native-lesson-viewer__content .faithful-page--archetype-5 .fp-region--instruction {
+  text-align: left;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="55"]) .native-lesson-viewer__content .faithful-page--archetype-5 .gretel-activity[data-gretel-activity$="-draw"] .am-dibuja__paper {
+  background: #fff;
+  border: 1.5px solid #087e76;
+  border-radius: 0;
+  box-shadow: none;
+}
