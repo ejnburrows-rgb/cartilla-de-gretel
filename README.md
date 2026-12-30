@@ -33,14 +33,14 @@ Each subject has one authoritative home. Other files are pointers, or historical
 | Visual design system | [DESIGN.md](DESIGN.md) |
 | Background-image generation method | [repo.md](repo.md) |
 | Owner visual boards | [docs/OWNER-VISUAL-STATUS.md](docs/OWNER-VISUAL-STATUS.md) |
-| Artwork-to-slot placements | [docs/artwork-reconciliation/mapping/MASTER-MAPPING.csv](docs/artwork-reconciliation/mapping/MASTER-MAPPING.csv). Open conflict: this register is dated Oct 14 and is treated as historical above, but [docs/ARTWORK_MAPPING_CANONICAL.md](docs/ARTWORK_MAPPING_CANONICAL.md) calls it canonical. The owner must choose one. |
+| Artwork-to-slot placements | [docs/artwork-reconciliation/mapping/MASTER-MAPPING.csv](docs/artwork-reconciliation/mapping/MASTER-MAPPING.csv). Canonical, owner-approved artwork-to-page mapping. The governing rules are in [docs/ARTWORK_MAPPING_CANONICAL.md](docs/ARTWORK_MAPPING_CANONICAL.md). The October 14 historical supporting report is not proof of current production completeness. |
 | Release safeguards | [AGENTS.md](AGENTS.md) rules; `git.deploymentEnabled` must be `false` in [vercel.json](vercel.json); `pnpm verify:policy` must pass |
 | Release evidence | `docs/proofs/` (evidence only, not instructions) |
 | Historical material | `docs/archive/` (directives, handoffs, agent scratch, evidence) |
 
 `.agents/PROJECT_MEMORY.md`, `tasks/plan.md`, `tasks/todo.md` and `MASTER_REFERENCE.md` stay in place because `scripts/check-merge-policy.mjs` reads them. Do not treat them as instructions.
 
-## Artwork evidence (historical, October 14, 2026)
+## Artwork evidence (historical supporting report, October 14, 2026)
 
 The original reconciliation [PR #751](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/751) is **closed and unmerged**; its [mapping report](https://github.com/ejnburrows-rgb/cartilla-de-gretel/blob/evidence/artwork-coverage-20261014/docs/proofs/artwork-coverage-2026-10-14/MASTER-MAPPING.md) is historical evidence, not the current production inventory. Confirmed art repairs were integrated through [PR #1205](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1205). For current missing source art and verified placements, check [#877](https://github.com/ejnburrows-rgb/cartilla-de-gretel/issues/877) and the actual built app. Never use old report totals as a current completion score.
 
