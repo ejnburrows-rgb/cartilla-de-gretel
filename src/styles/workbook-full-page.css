@@ -197,3 +197,31 @@
   background-size: 528.25% 1951.61%;
   background-position: 3.43% 75.78%;
 }
+
+/* Verified vowel pages 4–18 print a dark bold heading on its own line,
+ * regular dark instructions, and teal vowel targets. Keep existing page
+ * sizing and interaction controls; do not restyle other lessons. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is(
+  [data-native-page="4"], [data-native-page="5"], [data-native-page="6"],
+  [data-native-page="7"], [data-native-page="8"], [data-native-page="9"],
+  [data-native-page="10"], [data-native-page="11"], [data-native-page="12"],
+  [data-native-page="13"], [data-native-page="14"], [data-native-page="15"],
+  [data-native-page="16"], [data-native-page="17"], [data-native-page="18"]
+) .native-lesson-viewer__content .fp-region--instruction {
+  color: #2c2b28;
+  font-weight: 400;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is(
+  [data-native-page="4"], [data-native-page="5"], [data-native-page="6"],
+  [data-native-page="7"], [data-native-page="8"], [data-native-page="9"],
+  [data-native-page="10"], [data-native-page="11"], [data-native-page="12"],
+  [data-native-page="13"], [data-native-page="14"], [data-native-page="15"],
+  [data-native-page="16"], [data-native-page="17"], [data-native-page="18"]
+) .native-lesson-viewer__content .fp-region--instruction .fp-label {
+  display: block;
+  color: #32322f;
+  font-weight: 700;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .fp-region--instruction .fp-target-emphasis {
+  white-space: nowrap;
+}

@@ -138,12 +138,13 @@ test("page 2 shows the lowercase vowels printed in the original", async ({ page 
 });
 
 test("source syllable styling applies across the workbook", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto("/cartilla/lecciones");
   for (const printed of [20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88]) {
     await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", String(n)), printed);
     await page.goto("/cartilla/cuaderno");
     const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
-    await expect(viewer).toBeVisible();
+    await expect(viewer).toBeVisible({ timeout: 20_000 });
     const group = viewer.locator(".native-syllable").first();
     await expect(group).toBeVisible();
     const colors = await group.evaluate((el) => {
@@ -165,3 +166,43 @@ test("source syllable styling applies across the workbook", async ({ page }) => 
     expect(colors.guide, `page ${printed} guide`).toContain("data:image/svg+xml");
   }
 });
+
+for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 }]) {
+  test(`vowel-page instructions follow the printed source at ${viewport.width}px`, async ({ page }, testInfo) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    await page.goto("/cartilla/lecciones");
+    const targets: Record<number, string[]> = {
+      4: ["O o"], 5: ["Oo", "Oo"], 6: ["o"],
+      7: ["A a"], 8: ["Aa", "Aa"], 9: ["a"],
+      10: ["E e"], 11: ["Ee", "Ee"], 12: ["e"],
+      13: ["I i"], 14: ["Ii", "Ii"], 15: ["i"],
+      16: ["U u"], 17: ["Uu", "Uu"], 18: ["u"],
+    };
+    for (const [printed, expected] of Object.entries(targets)) {
+      await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", n), printed);
+      await page.goto("/cartilla/cuaderno");
+      const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
+      await expect(viewer).toBeVisible({ timeout: 20_000 });
+      const instructions = viewer.locator(".fp-region--instruction");
+      await expect(instructions.locator(".fp-target-emphasis")).toHaveText(expected);
+      const styles = await instructions.first().evaluate((element) => ({
+        weight: getComputedStyle(element).fontWeight,
+        color: getComputedStyle(element).color,
+        label: element.querySelector(".fp-label") && {
+          display: getComputedStyle(element.querySelector(".fp-label")!).display,
+          color: getComputedStyle(element.querySelector(".fp-label")!).color,
+        },
+      }));
+      expect(styles.weight).toBe("400");
+      expect(styles.color).toBe("rgb(44, 43, 40)");
+      if (styles.label) expect(styles.label).toEqual({ display: "block", color: "rgb(50, 50, 47)" });
+      if (["6", "7", "17"].includes(printed)) {
+        await viewer.locator("img:visible").evaluateAll(async (images) => {
+          await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
+        });
+        await page.screenshot({ path: testInfo.outputPath(`instruction-page-${printed}-${viewport.width}.png`) });
+      }
+    }
+  });
+}

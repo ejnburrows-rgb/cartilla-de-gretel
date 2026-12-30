@@ -301,6 +301,33 @@ function VowelMatchAll({ region }: { region: PageRegion }) {
   );
 }
 
+// Vowel targets printed in teal in the verified source instructions, pp. 4–18.
+// A single lowercase target is emphasized only as the final standalone word,
+// never inside other words in the sentence.
+const PRINTED_VOWEL_TARGETS: Partial<Record<number, string>> = {
+  4: "O o", 5: "Oo", 6: "o",
+  7: "A a", 8: "Aa", 9: "a",
+  10: "E e", 11: "Ee", 12: "e",
+  13: "I i", 14: "Ii", 15: "i",
+  16: "U u", 17: "Uu", 18: "u",
+};
+
+function printedInstruction(text: string, pageNumber?: number): ReactNode {
+  const target = pageNumber === undefined ? undefined : PRINTED_VOWEL_TARGETS[pageNumber];
+  if (!target) return text;
+  if (target.length === 1) {
+    if (!text.endsWith(` ${target}.`)) return text;
+    const start = text.length - target.length - 1;
+    return <>{text.slice(0, start)}<span className="fp-target-emphasis">{target}</span>.</>;
+  }
+  return text.split(target).map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 && <span className="fp-target-emphasis">{target}</span>}
+      {part}
+    </Fragment>
+  ));
+}
+
 function RegionView({
   region,
   interactive,
@@ -455,16 +482,8 @@ function RegionView({
         lessonNumber === 16 && region.text ? (
           // Lesson 16 wide-screen design: garden-palette instruction letters.
           <Lesson16GardenText text={region.text} />
-        ) : pageNumber === 17 && region.text ? (
-          region.text.split(/(Uu)/g).map((part, index) =>
-            part === "Uu" ? (
-              <span key={part + "-" + index} className="fp-target-emphasis">
-                {part}
-              </span>
-            ) : (
-              part
-            ),
-          )
+        ) : region.text ? (
+          printedInstruction(region.text, pageNumber)
         ) : (
           region.text
         );
