@@ -6,6 +6,12 @@
 
 The classroom trial started at `753dfa33`. During comparison, #1351 joined the trial at `c7deb7e0`. Its application files matched the tested selection. That merge is the parent of this recovery. Production at [the verified address](https://cartilla-de-gretel-psi.vercel.app) remained on main `cc792b8116eaf790aea849e8b7f25b0ced28a0fb`, deployment `dpl_24SHV3dqL75XqsyHZG3W3Q2wX66p`. Git publishing is enabled on main and disabled on the trial. The separate cartilla-de-gretel.vercel.app address returned a different bundle. Its owner and revision remain unconfirmed.
 
+### 2026-12-30 · Reading-page link frames · Unpublished
+
+Compared the link-word area on all 18 printed reading pages. Pages 21 and 25 retain their small individual boxes. Pages 29–89 now show the original long shared frame rather than separate pills; the seven source frames with no words are restored as empty decorative frames and hidden from assistive technology. The existing words, story text and lesson sequence are unchanged.
+
+Two local Chromium checks visited all 18 pages at simulated 390 × 844 and 1366 × 768, verified the displayed words and frame geometry, and captured pages 29, 57 and 69. Ninety-eight existing source-content unit tests, typecheck and changed-file lint passed. An initial browser assertion expected an exact one-pixel border, but page scaling yielded a fractional computed width; the zoom-aware rerun passed. These checks cover the frames, not all reading-page typography, physical devices or full source fidelity.
+
 ### 2026-12-30 · Handwriting drawing frames and source notes · Unpublished
 
 Compared the drawing areas on all 22 available handwriting pages with their original source scans. The two instructions are now left-aligned; on 21 pages the drawing surface is a plain white, square-cornered teal frame rather than a ruled rounded card. Page 55 retains its separately approved cream/glow styling. These changes do not remove or rearrange writing activities, controls, IDs, grading, saved drawings or completion. In particular, the current four interactive writing regions and toolbars still do **not** reproduce the original two full-width handwriting lines.
