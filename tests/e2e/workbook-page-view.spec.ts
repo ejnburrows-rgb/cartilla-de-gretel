@@ -313,6 +313,29 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
         await expect(frame).not.toHaveClass(/fp-native-sight-words--source/);
       }
       if (printed !== "57") {
+        const header = await viewer.locator(".fp-native-letter-page").evaluate((el) => {
+          const title = el.querySelector<HTMLElement>(".fp-native-title")!;
+          const strips = [...el.querySelectorAll<HTMLElement>(".fp-native-syllables")];
+          return {
+            titleColor: getComputedStyle(title).color,
+            backgrounds: strips.map((strip) => getComputedStyle(strip).backgroundColor),
+            borders: strips.map((strip) => parseFloat(getComputedStyle(strip).borderTopWidth)),
+            textColors: strips.map((strip) => getComputedStyle(strip.querySelector("span")!).color),
+          };
+        });
+        expect(header.titleColor).toBe("rgb(44, 43, 40)");
+        expect(header.backgrounds).toEqual(["rgb(239, 248, 246)", "rgb(184, 220, 214)"]);
+        expect(header.borders.every((width) => width > 0)).toBe(true);
+        expect(header.textColors).toEqual(["rgb(44, 43, 40)", "rgb(44, 43, 40)"]);
+        if (["21", "25"].includes(printed)) {
+          const smallFrame = frame.locator(".fp-native-sight-word").first();
+          const style = await smallFrame.evaluate((el) => ({
+            color: getComputedStyle(el).color,
+            background: getComputedStyle(el).backgroundColor,
+            radius: getComputedStyle(el).borderRadius,
+          }));
+          expect(style).toEqual({ color: "rgb(44, 43, 40)", background: "rgb(247, 251, 249)", radius: "0px" });
+        }
         const typography = await viewer.locator(".fp-native-vocab > span").first().evaluate((el) => ({
           align: getComputedStyle(el).justifyItems,
           weight: getComputedStyle(el).fontWeight,
@@ -326,7 +349,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
         const passage = viewer.locator(".fp-region--reading-sentences p").first();
         expect(await passage.evaluate((el) => getComputedStyle(el).color)).toBe("rgb(44, 43, 40)");
       }
-      if (["29", "57", "69"].includes(printed)) {
+      if (["21", "29", "57", "69", "85"].includes(printed)) {
         await page.screenshot({ path: testInfo.outputPath(`reading-frame-${printed}-${viewport.width}.png`) });
       }
     }

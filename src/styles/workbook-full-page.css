@@ -290,3 +290,30 @@
 .lc-lesson-shell--fit .native-lesson-viewer[data-page-view] .fp-region--reading-sentences .fp-reading-emphasis {
   font-weight: 700;
 }
+
+/* The printed reading headers use dark letters in a pale teal halo and
+ * two outlined teal strips: the first pale, the second darker. Page 57
+ * retains the separately approved Lesson 16 treatment. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-native-title {
+  color: #2c2b28;
+  background: radial-gradient(circle, #fff 52%, #d8efeb 68%, #b7ded8 76%, #f7fbfa 90%);
+  box-shadow: none;
+  text-shadow: none;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables {
+  border: 1px solid #72a9a2;
+  background: #eff8f6;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .gretel-activity:has(.fp-native-syllables) + .gretel-activity .fp-native-syllables {
+  background: #b8dcd6;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:not([data-native-page="57"]) .native-lesson-viewer__content .fp-native-letter-page .fp-native-syllables > span {
+  color: #2c2b28;
+}
+/* On the first two reading pages the source has a small pale frame. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is([data-native-page="21"], [data-native-page="25"]) .native-lesson-viewer__content .fp-native-sight-word {
+  border-color: #72a9a2;
+  border-radius: 0;
+  background: #f7fbf9;
+  color: #2c2b28;
+}
