@@ -75,7 +75,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=
 VITE_CRM_REVIEW=
 ```
 
-`VITE_CRM_REVIEW` unset or `"true"` is the shipped default: open browser-local demo access with no sign-in. Production never sets it, so the public site runs in demo mode. `"false"` enables the login-gated student and teacher flow. Confirm the owner's intent before any real-student use; see the open decision in the cleanup PR.
+`VITE_CRM_REVIEW` unset or `"true"` is the shipped default: open browser-local demo access with no sign-in. Production never sets it, so the public site runs in demo mode. `"false"` enables the login-gated student and teacher flow. Owner intent: preserve the public demo, enforce sequential progress for signed-in students, and verify teacher CRM isolation before any real-student use. [PR #1344](https://github.com/ejnburrows-rgb/cartilla-de-gretel/pull/1344) is the candidate student-progression correction; it does not independently secure the teacher CRM.
 
 No paid AI API is required.
 
