@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import pageLayouts from "../../src/data/page-layouts.json" with { type: "json" };
 
 async function open(page: Page, lesson: number, index: number, printed: number) {
   await page.addInitScript(
@@ -274,11 +275,22 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1366, height: 768 
       45: ["esa", "a"], 49: ["del"], 53: ["alto", "con", "bueno"], 57: [],
       61: ["bien"], 65: [], 69: [], 73: ["hay"], 77: [], 81: [], 85: [], 89: [],
     };
+    const sourceEmphasis: Record<number, string[]> = {
+      21: ["y"], 25: ["Yo"],
+      29: ["La", "es", "de", "La", "está", "en", "la", "la", "la", "es", "de", "Es", "el", "el", "un", "en", "la"],
+      33: ["tiene", "patio", "tiene", "tiene", "No", "no", "no"], 37: ["son", "están"],
+      45: ["esa", "a", "a", "a", "esa", "Esa"], 49: ["del"],
+      53: ["alto", "con", "alto", "bueno"], 61: ["bien"], 73: ["hay"],
+    };
     for (const [printed, words] of Object.entries(sourceWords)) {
       await page.evaluate((n) => localStorage.setItem("cartilla.workbook-reader-page.v1", n), printed);
       await page.goto("/cartilla/cuaderno");
       const viewer = page.locator(`.native-lesson-viewer[data-native-page="${printed}"]`);
       await expect(viewer).toBeVisible({ timeout: 20_000 });
+      const layouts = pageLayouts.pages as Record<string, { regions: { regionType: string; sentences?: string[] }[] }>;
+      const sentences = layouts[printed]!.regions.find((region) => region.regionType === "reading-sentences")!.sentences!;
+      await expect(viewer.locator(".fp-region--reading-sentences p")).toHaveText(sentences);
+      await expect(viewer.locator(".fp-region--reading-sentences .fp-reading-emphasis")).toHaveText(sourceEmphasis[Number(printed)] ?? []);
       const frame = viewer.locator(".fp-native-sight-words");
       await expect(frame).toBeVisible();
       await expect(frame.locator(".fp-native-sight-word")).toHaveText(words);
