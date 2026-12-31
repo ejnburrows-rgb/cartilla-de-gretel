@@ -14,6 +14,7 @@ import { COMPLETAR_PALABRAS_M } from "@/content/games/completar-palabras";
 import { CompletarPalabras } from "@/components/cartilla/games/CompletarPalabras";
 import type { CompletarPalabrasContent } from "@/content/games/completar-palabras";
 import type { GameContent } from "@/lib/games/gameContent";
+import { ChanoScene } from "@/components/cartilla/games/chano/ChanoScene";
 
 export const Route = createFileRoute("/cartilla/juego/$gameId")({
   component: Juego,
@@ -86,6 +87,9 @@ function Juego() {
       />
     );
   }
+
+  // Payaso Chano is one full-screen illustrated scene (no shell, no mascot).
+  if (content.type === "payaso-chano") return <ChanoScene content={content} />;
 
   return (
     <GameShell content={content}>
