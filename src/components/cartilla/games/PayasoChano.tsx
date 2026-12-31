@@ -260,12 +260,6 @@ export function PayasoChano({ content, lessonId, onComplete }: PayasoChanoProps)
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <a
-              href="/games/payaso-chano.html"
-              className="lesson-focus-ring inline-flex min-h-14 items-center justify-center rounded-2xl border-2 border-[#D99B1E] bg-[#FFF6D6] px-4 py-2 text-sm font-black text-[#25313A] shadow-[0_3px_0_#B87E14] hover:bg-[#FDE79C] active:translate-y-[2px] active:shadow-none"
-            >
-              Chano animado
-            </a>
             <button
               type="button"
               onClick={() => playWord(word.audioUrl)}
