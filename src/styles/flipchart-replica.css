@@ -117,13 +117,13 @@
   border-radius: calc(26 * var(--u));
   background: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--panel) 28%, #fcecef),
-    color-mix(in srgb, var(--panel) 28%, #f8dfe5)
+    color-mix(in srgb, var(--panel) 88%, #ffffff),
+    var(--panel)
   );
-  border: calc(2.5 * var(--u)) solid rgba(196, 70, 102, 0.24);
+  border: calc(2.5 * var(--u)) solid color-mix(in srgb, var(--panel) 72%, rgba(90, 68, 52, 0.35));
   box-shadow:
-    0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(120, 40, 60, 0.12),
-    inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.75);
+    0 calc(8 * var(--u)) calc(22 * var(--u)) rgba(90, 60, 40, 0.12),
+    inset 0 calc(2 * var(--u)) 0 rgba(255, 255, 255, 0.72);
 }
 
 /* Sheet 3: the reference guide's cool grey-lavender poem card. */
@@ -288,8 +288,8 @@
   font-weight: 700;
 }
 
-.fc-replica .fc-replica__text--title span {
-  color: #b5112f !important;
+.fc-replica .fc-replica__text--italic {
+  font-style: italic;
 }
 
 /* Reading lines are set in the regular weight, as in the reference guides. */
@@ -325,20 +325,18 @@
 .fc-replica .fc-replica__text--syllable .fc-replica__ink {
   box-sizing: border-box;
   width: calc(var(--chip-w, 0) * var(--u));
-  padding: 0.16em 0.22em 0.2em;
+  padding: 0.16em 0.12em 0.2em;
   text-align: center;
   border-radius: 0.26em;
 }
 
-/* Band syllables read as one bold rose word each, as in the reference. */
+/* Preserve the printed red-consonant + black-vowel emphasis inside band syllables. */
 .fc-replica .fc-replica__text--syllable span {
-  color: #b5112f !important;
   font-weight: 700 !important;
 }
 
-/* Crescent syllables read as one rose word each, as in the reference. */
+/* Preserve the printed red-consonant + black-vowel emphasis inside crescent syllables. */
 .fc-replica .fc-replica__text--crescent span {
-  color: #c0204f !important;
   font-weight: 700 !important;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
 }

@@ -6,16 +6,18 @@
 // guia JSON but this file still said null for all of them). Deriving from
 // the same source of truth the guide pages use means this can't happen
 // again.
-import { getEvaluationPage, getRhymeTitle } from "@/content/guia/loader";
+import { getEvaluationPage, getRhymeText, getRhymeTitle } from "@/content/guia/loader";
 
 export interface TeacherFolderLessonData {
   evaluationPage: number | null;
   rhymeTitle: string | null;
+  rhymeText: string | null;
 }
 
 export function getTeacherFolderData(lessonN: number): TeacherFolderLessonData {
   return {
     evaluationPage: getEvaluationPage(lessonN),
     rhymeTitle: getRhymeTitle(lessonN),
+    rhymeText: getRhymeText(lessonN),
   };
 }

@@ -1,0 +1,992 @@
+{
+  "checks": [
+    {
+      "page": "presentar/7 p9",
+      "w": 1920,
+      "crescent": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 977.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 977.5,
+        "right": 106.3125,
+        "bottom": 1008,
+        "left": 10
+      },
+      "sheet": {
+        "x": 613.65625,
+        "y": 85.09375,
+        "width": 692.65625,
+        "height": 929.796875,
+        "top": 85.09375,
+        "right": 1306.3125,
+        "bottom": 1014.890625,
+        "left": 613.65625
+      }
+    },
+    {
+      "page": "presentar/7 p10",
+      "w": 1920,
+      "syls": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 977.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 977.5,
+        "right": 106.3125,
+        "bottom": 1008,
+        "left": 10
+      },
+      "lastVerse": {
+        "x": 256.234375,
+        "y": 1059.0604248046875,
+        "width": 6.703125,
+        "height": 1.078125,
+        "top": 1059.0604248046875,
+        "right": 262.9375,
+        "bottom": 1060.1385498046875,
+        "left": 256.234375
+      },
+      "sheet": {
+        "x": 624.3125,
+        "y": 85.171875,
+        "width": 671.34375,
+        "height": 929.625,
+        "top": 85.171875,
+        "right": 1295.65625,
+        "bottom": 1014.796875,
+        "left": 624.3125
+      }
+    },
+    {
+      "page": "presentar/1 vocales-p3",
+      "w": 1920,
+      "titles": [
+        {
+          "text": "Las hermanitas",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        },
+        {
+          "text": "vocales",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(rgb(238, 240, 243), rgb(231, 234, 238)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/2 O-p4",
+      "w": 1920,
+      "titles": [
+        {
+          "text": "Arre caballito",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.91451 0.881255), color(srgb 0.980235 0.877804 0.85302)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/3 A-p5",
+      "w": 1920,
+      "titles": [
+        {
+          "text": "La niña enfermita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.944157 0.920784), color(srgb 0.980235 0.907451 0.892549)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/4 E-p6",
+      "w": 1920,
+      "titles": [
+        {
+          "text": "La niña distraída",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.902118), color(srgb 0.980235 0.894275 0.873882)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/5 I-L5-p7",
+      "w": 1920,
+      "titles": [],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.909804), color(srgb 0.980235 0.894275 0.881569)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/6 U-p8",
+      "w": 1920,
+      "titles": [
+        {
+          "text": "La brujita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.913412 0.935059), color(srgb 0.980235 0.876706 0.906824)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/17",
+      "w": 1920,
+      "hdr": "La consonante Rr",
+      "letter": "Rr"
+    },
+    {
+      "page": "presentar/18",
+      "w": 1920,
+      "hdr": "La consonante rr",
+      "letter": "rr"
+    },
+    {
+      "page": "teacher/flipchart?lesson=7",
+      "w": 1920,
+      "opts": [
+        "Lección 17 — La consonante Rr",
+        "Lección 18 — La consonante rr"
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 1015.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 1015.5,
+        "right": 106.3125,
+        "bottom": 1046,
+        "left": 10
+      },
+      "sheet": {
+        "x": 760.484375,
+        "y": 151.28125,
+        "width": 635,
+        "height": 852.40625,
+        "top": 151.28125,
+        "right": 1395.484375,
+        "bottom": 1003.6875,
+        "left": 760.484375
+      }
+    },
+    {
+      "page": "presentar/7 p9",
+      "w": 1366,
+      "crescent": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 665.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 665.5,
+        "right": 106.3125,
+        "bottom": 696,
+        "left": 10
+      },
+      "sheet": {
+        "x": 452.875,
+        "y": 85.09375,
+        "width": 460.234375,
+        "height": 617.8125,
+        "top": 85.09375,
+        "right": 913.109375,
+        "bottom": 702.90625,
+        "left": 452.875
+      }
+    },
+    {
+      "page": "presentar/7 p10",
+      "w": 1366,
+      "syls": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 665.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 665.5,
+        "right": 106.3125,
+        "bottom": 696,
+        "left": 10
+      },
+      "lastVerse": {
+        "x": 256.234375,
+        "y": 747.0604858398438,
+        "width": 6.703125,
+        "height": 1.078125,
+        "top": 747.0604858398438,
+        "right": 262.9375,
+        "bottom": 748.1386108398438,
+        "left": 256.234375
+      },
+      "sheet": {
+        "x": 459.96875,
+        "y": 85.171875,
+        "width": 446.03125,
+        "height": 617.640625,
+        "top": 85.171875,
+        "right": 906,
+        "bottom": 702.8125,
+        "left": 459.96875
+      }
+    },
+    {
+      "page": "presentar/1 vocales-p3",
+      "w": 1366,
+      "titles": [
+        {
+          "text": "Las hermanitas",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        },
+        {
+          "text": "vocales",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(rgb(238, 240, 243), rgb(231, 234, 238)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/2 O-p4",
+      "w": 1366,
+      "titles": [
+        {
+          "text": "Arre caballito",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.91451 0.881255), color(srgb 0.980235 0.877804 0.85302)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/3 A-p5",
+      "w": 1366,
+      "titles": [
+        {
+          "text": "La niña enfermita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.944157 0.920784), color(srgb 0.980235 0.907451 0.892549)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/4 E-p6",
+      "w": 1366,
+      "titles": [
+        {
+          "text": "La niña distraída",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.902118), color(srgb 0.980235 0.894275 0.873882)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/5 I-L5-p7",
+      "w": 1366,
+      "titles": [],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.909804), color(srgb 0.980235 0.894275 0.881569)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/6 U-p8",
+      "w": 1366,
+      "titles": [
+        {
+          "text": "La brujita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.913412 0.935059), color(srgb 0.980235 0.876706 0.906824)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/17",
+      "w": 1366,
+      "hdr": "La consonante Rr",
+      "letter": "Rr"
+    },
+    {
+      "page": "presentar/18",
+      "w": 1366,
+      "hdr": "La consonante rr",
+      "letter": "rr"
+    },
+    {
+      "page": "teacher/flipchart?lesson=7",
+      "w": 1366,
+      "opts": [
+        "Lección 17 — La consonante Rr",
+        "Lección 18 — La consonante rr"
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 703.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 703.5,
+        "right": 106.3125,
+        "bottom": 734,
+        "left": 10
+      },
+      "sheet": {
+        "x": 599.703125,
+        "y": 151.265625,
+        "width": 402.578125,
+        "height": 540.421875,
+        "top": 151.265625,
+        "right": 1002.28125,
+        "bottom": 691.6875,
+        "left": 599.703125
+      }
+    },
+    {
+      "page": "presentar/7 p9",
+      "w": 390,
+      "crescent": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(192, 32, 79)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(192, 32, 79)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 741.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 741.5,
+        "right": 106.3125,
+        "bottom": 772,
+        "left": 10
+      },
+      "sheet": {
+        "x": 13.59375,
+        "y": 188.953125,
+        "width": 362.796875,
+        "height": 487.015625,
+        "top": 188.953125,
+        "right": 376.390625,
+        "bottom": 675.96875,
+        "left": 13.59375
+      }
+    },
+    {
+      "page": "presentar/7 p10",
+      "w": 390,
+      "syls": [
+        {
+          "text": "ma",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "a",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "me",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "e",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mi",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "i",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mo",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "o",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        },
+        {
+          "text": "mu",
+          "spans": [
+            {
+              "t": "m",
+              "color": "rgb(181, 17, 47)"
+            },
+            {
+              "t": "u",
+              "color": "rgb(181, 17, 47)"
+            }
+          ]
+        }
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 741.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 741.5,
+        "right": 106.3125,
+        "bottom": 772,
+        "left": 10
+      },
+      "lastVerse": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "sheet": {
+        "x": 13.59375,
+        "y": 181.265625,
+        "width": 362.796875,
+        "height": 502.375,
+        "top": 181.265625,
+        "right": 376.390625,
+        "bottom": 683.640625,
+        "left": 13.59375
+      }
+    },
+    {
+      "page": "presentar/1 vocales-p3",
+      "w": 390,
+      "titles": [
+        {
+          "text": "Las hermanitas",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        },
+        {
+          "text": "vocales",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(rgb(238, 240, 243), rgb(231, 234, 238)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/2 O-p4",
+      "w": 390,
+      "titles": [
+        {
+          "text": "Arre caballito",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.91451 0.881255), color(srgb 0.980235 0.877804 0.85302)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/3 A-p5",
+      "w": 390,
+      "titles": [
+        {
+          "text": "La niña enfermita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.944157 0.920784), color(srgb 0.980235 0.907451 0.892549)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/4 E-p6",
+      "w": 390,
+      "titles": [
+        {
+          "text": "La niña distraída",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.902118), color(srgb 0.980235 0.894275 0.873882)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/5 I-L5-p7",
+      "w": 390,
+      "titles": [],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.93098 0.909804), color(srgb 0.980235 0.894275 0.881569)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/6 U-p8",
+      "w": 390,
+      "titles": [
+        {
+          "text": "La brujita",
+          "color": [
+            "rgb(181, 17, 47)"
+          ],
+          "fontStyle": "normal",
+          "fontWeight": "700"
+        }
+      ],
+      "panelBg": "rgba(0, 0, 0, 0) linear-gradient(color(srgb 0.991529 0.913412 0.935059), color(srgb 0.980235 0.876706 0.906824)) repeat scroll 0% 0% / auto padding-box border-box"
+    },
+    {
+      "page": "presentar/17",
+      "w": 390,
+      "hdr": "La consonante Rr",
+      "letter": "Rr"
+    },
+    {
+      "page": "presentar/18",
+      "w": 390,
+      "hdr": "La consonante rr",
+      "letter": "rr"
+    },
+    {
+      "page": "teacher/flipchart?lesson=7",
+      "w": 390,
+      "opts": [
+        "Lección 17 — La consonante Rr",
+        "Lección 18 — La consonante rr"
+      ],
+      "demoBtn": {
+        "x": 10,
+        "y": 779.5,
+        "width": 96.3125,
+        "height": 30.5,
+        "top": 779.5,
+        "right": 106.3125,
+        "bottom": 810,
+        "left": 10
+      },
+      "sheet": {
+        "x": 37,
+        "y": 411.078125,
+        "width": 315.984375,
+        "height": 424.171875,
+        "top": 411.078125,
+        "right": 352.984375,
+        "bottom": 835.25,
+        "left": 37
+      }
+    },
+    {
+      "page": "teacher/guia?folder=poemas",
+      "w": 1366,
+      "poemRows": [
+        "1Las vocales: O A E I U\"Cinco hermanitas\" · audio: pendiente (no existe grabación aún) Asignar",
+        "2La vocal O\"Arre caballito\" · audio: pendiente (no existe grabación aún) Asignar",
+        "3La vocal A\"La niña enfermita\" · audio: pendiente (no existe grabación aún) Asignar",
+        "4La vocal E\"La niña distraída\" · audio: pendiente (no existe grabación aún) Asignar",
+        "5La vocal I\"La niña llorona\" · audio: pendiente (no existe grabación aún) Asignar"
+      ],
+      "assignModalText": "Asignar actividadPoema — Lección 1 (Cinco hermanitas)ClaseSelecciona una clase…Asignar aToda la claseEstudiantes específicosAsignar"
+    },
+    {
+      "page": "teacher/guia?folder=poemas",
+      "w": 390,
+      "poemRows": [
+        "1Las vocales: O A E I U\"Cinco hermanitas\" · audio: pendiente (no existe grabación aún) Asignar",
+        "2La vocal O\"Arre caballito\" · audio: pendiente (no existe grabación aún) Asignar",
+        "3La vocal A\"La niña enfermita\" · audio: pendiente (no existe grabación aún) Asignar",
+        "4La vocal E\"La niña distraída\" · audio: pendiente (no existe grabación aún) Asignar",
+        "5La vocal I\"La niña llorona\" · audio: pendiente (no existe grabación aún) Asignar"
+      ],
+      "assignModalText": "Asignar actividadPoema — Lección 1 (Cinco hermanitas)ClaseSelecciona una clase…Asignar aToda la claseEstudiantes específicosAsignar"
+    }
+  ],
+  "errors": []
+}

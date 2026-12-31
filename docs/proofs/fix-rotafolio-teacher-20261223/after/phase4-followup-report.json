@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "w": 1366,
+      "l15PoemHasLe": true,
+      "modalStatus": "Modo demo o sin sesión docente: inicia sesión como maestro y crea una clase en Panel Maestro para asignar esta actividad a tus alumnos.",
+      "bPoemVisibleOnP33": true,
+      "p17Title": "La consonante Rr",
+      "p18Title": "La consonante rr",
+      "tile17": "17 R ra · re · ri · ro · ru",
+      "tile18": "18 RR rra · rre · rri · rro · rru",
+      "clickPath": [
+        {
+          "step": 0,
+          "url": "http://localhost:5175/cartilla",
+          "screen": "Welcome cover (/cartilla)"
+        },
+        {
+          "step": 1,
+          "url": "http://localhost:5175/cartilla/lecciones",
+          "screen": "Mis lecciones grid (/cartilla/lecciones)"
+        },
+        {
+          "step": 2,
+          "url": "http://localhost:5175/cartilla/leccion/7",
+          "screen": "Lesson 7 native workbook (/cartilla/leccion/7)"
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "l15PoemHasLe": true,
+      "modalStatus": "Modo demo o sin sesión docente: inicia sesión como maestro y crea una clase en Panel Maestro para asignar esta actividad a tus alumnos.",
+      "bPoemVisibleOnP33": true,
+      "p17Title": "La consonante Rr",
+      "p18Title": "La consonante rr",
+      "tile17": null,
+      "tile18": null,
+      "clickPath": []
+    }
+  ],
+  "errors": []
+}

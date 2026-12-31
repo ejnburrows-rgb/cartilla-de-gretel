@@ -7,6 +7,15 @@ import { AssignActivityModal } from "../AssignActivityModal";
 import * as FolderAssignmentsFunctions from "@/lib/folder-assignments.functions";
 import "@testing-library/jest-dom";
 
+let classesQueryState: { data?: any; isLoading: boolean; isError?: boolean } = {
+  data: [
+    { id: "class-1", name: "Class 1", student_count: 2 },
+    { id: "class-2", name: "Class 2", student_count: 1 },
+  ],
+  isLoading: false,
+  isError: false,
+};
+
 vi.mock("@tanstack/react-query", async () => {
   const actual = await vi.importActual<any>("@tanstack/react-query");
   return {
@@ -19,13 +28,7 @@ vi.mock("@tanstack/react-query", async () => {
     }),
     useQuery: (options: any) => {
       if (options.queryKey[0] === "teacher-classes") {
-        return {
-          data: [
-            { id: "class-1", name: "Class 1", student_count: 2 },
-            { id: "class-2", name: "Class 2", student_count: 1 },
-          ],
-          isLoading: false,
-        };
+        return classesQueryState;
       }
       if (options.queryKey[0] === "teacher-class") {
         const cId = options.queryKey[1];
@@ -63,6 +66,14 @@ vi.mock("@/lib/folder-assignments.functions", () => ({
 describe("AssignActivityModal", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    classesQueryState = {
+      data: [
+        { id: "class-1", name: "Class 1", student_count: 2 },
+        { id: "class-2", name: "Class 2", student_count: 1 },
+      ],
+      isLoading: false,
+      isError: false,
+    };
   });
 
   it("clears selected students when class changes", async () => {
@@ -106,5 +117,15 @@ describe("AssignActivityModal", () => {
         studentIds: ["student-3"],
       }),
     });
+  });
+
+  it("explains clearly when opened in demo or unauthenticated mode without teacher classes", () => {
+    classesQueryState = { data: undefined, isLoading: false, isError: true };
+    render(
+      <AssignActivityModal folderKey="poemas" lessonId="1" activityLabel="Poema — Lección 1 (Cinco hermanitas)" onClose={vi.fn()} />
+    );
+
+    expect(screen.getByRole("status")).toHaveTextContent(/Modo demo o sin sesión docente/i);
+    expect(screen.getByRole("button", { name: "Asignar" })).toBeDisabled();
   });
 });

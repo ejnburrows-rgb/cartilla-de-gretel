@@ -45,7 +45,7 @@ function Token({ token }: { token: ReplicaToken }) {
   } as CSSProperties;
   return (
     <p
-      className={`fc-replica__text fc-replica__text--${token.kind} fc-replica__text--${token.align}${token.justifyW ? " fc-replica__text--justify" : ""}`}
+      className={`fc-replica__text fc-replica__text--${token.kind} fc-replica__text--${token.align}${token.italic ? " fc-replica__text--italic" : ""}${token.justifyW ? " fc-replica__text--justify" : ""}`}
       data-token-kind={token.kind}
       data-fit-w={token.fitW}
       data-fit-cap={token.fitCap}

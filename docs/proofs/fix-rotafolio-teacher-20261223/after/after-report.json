@@ -1,0 +1,1330 @@
+{
+  "checks": [
+    {
+      "w": 1920,
+      "p9Info": {
+        "crescent": [
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "hOverflow": false
+      },
+      "p10Closed": {
+        "syls": [
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "overlapsSheet": false
+      },
+      "p10Open": {
+        "demoBottom": 129.8125,
+        "sheetTop": 143.1875,
+        "lastVerseText": "Mi mamá me mima.",
+        "lastVerseBottom": 990.96728515625,
+        "sheetBottom": 1014.8125,
+        "overlapsSheet": false,
+        "overlapsLastVerse": false,
+        "lastVerseInsideSheet": true
+      },
+      "titleChecks": [
+        {
+          "lesson": 1,
+          "label": "vocales-p3",
+          "titles": [
+            {
+              "text": "Las hermanitas",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            },
+            {
+              "text": "vocales",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 2,
+          "label": "O-p4",
+          "titles": [
+            {
+              "text": "Arre caballito",
+              "color": "rgb(0, 140, 153)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 4,
+          "label": "E-p6",
+          "titles": [
+            {
+              "text": "La niña distraída",
+              "color": "rgb(57, 125, 49)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 5,
+          "label": "I-L5-p7",
+          "titles": [
+            {
+              "text": "La niña llorona",
+              "color": "rgb(36, 36, 85)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 6,
+          "label": "U-p8",
+          "titles": [
+            {
+              "text": "La brujita",
+              "color": "rgb(52, 53, 104)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        }
+      ],
+      "rrChecks": [
+        {
+          "hdr": "La consonante Rr",
+          "letter": "Rr",
+          "crescent": [
+            {
+              "text": "ra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "re",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        },
+        {
+          "hdr": "La consonante rr",
+          "letter": "rr",
+          "crescent": [
+            {
+              "text": "rra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rre",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        }
+      ],
+      "tfCheck": {
+        "rOpts": [
+          "Lección 17 — La consonante Rr",
+          "Lección 18 — La consonante rr"
+        ],
+        "overlapsSheet": false
+      }
+    },
+    {
+      "w": 1366,
+      "p9Info": {
+        "crescent": [
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "hOverflow": false
+      },
+      "p10Closed": {
+        "syls": [
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "overlapsSheet": false
+      },
+      "p10Open": {
+        "demoBottom": 165.8125,
+        "sheetTop": 179.171875,
+        "lastVerseText": "Mi mamá me mima.",
+        "lastVerseBottom": 688.4476928710938,
+        "sheetBottom": 702.796875,
+        "overlapsSheet": false,
+        "overlapsLastVerse": false,
+        "lastVerseInsideSheet": true
+      },
+      "titleChecks": [
+        {
+          "lesson": 1,
+          "label": "vocales-p3",
+          "titles": [
+            {
+              "text": "Las hermanitas",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            },
+            {
+              "text": "vocales",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 2,
+          "label": "O-p4",
+          "titles": [
+            {
+              "text": "Arre caballito",
+              "color": "rgb(0, 140, 153)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 4,
+          "label": "E-p6",
+          "titles": [
+            {
+              "text": "La niña distraída",
+              "color": "rgb(57, 125, 49)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 5,
+          "label": "I-L5-p7",
+          "titles": [
+            {
+              "text": "La niña llorona",
+              "color": "rgb(36, 36, 85)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 6,
+          "label": "U-p8",
+          "titles": [
+            {
+              "text": "La brujita",
+              "color": "rgb(52, 53, 104)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        }
+      ],
+      "rrChecks": [
+        {
+          "hdr": "La consonante Rr",
+          "letter": "Rr",
+          "crescent": [
+            {
+              "text": "ra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "re",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        },
+        {
+          "hdr": "La consonante rr",
+          "letter": "rr",
+          "crescent": [
+            {
+              "text": "rra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rre",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        }
+      ],
+      "tfCheck": {
+        "rOpts": [
+          "Lección 17 — La consonante Rr",
+          "Lección 18 — La consonante rr"
+        ],
+        "overlapsSheet": false
+      }
+    },
+    {
+      "w": 390,
+      "p9Info": {
+        "crescent": [
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "hOverflow": false
+      },
+      "p10Closed": {
+        "syls": [
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mu",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mo",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "ma",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "me",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          },
+          {
+            "text": "mi",
+            "inkOverflow": false,
+            "colors": [
+              "rgb(187, 7, 51)",
+              "rgb(16, 16, 24)"
+            ]
+          }
+        ],
+        "overlapsSheet": false
+      },
+      "p10Open": {
+        "demoBottom": 326.515625,
+        "sheetTop": 341.078125,
+        "lastVerseText": "Mi mamá me mima.",
+        "lastVerseBottom": 771.7199096679688,
+        "sheetBottom": 783.828125,
+        "overlapsSheet": false,
+        "overlapsLastVerse": false,
+        "lastVerseInsideSheet": true
+      },
+      "titleChecks": [
+        {
+          "lesson": 1,
+          "label": "vocales-p3",
+          "titles": [
+            {
+              "text": "Las hermanitas",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            },
+            {
+              "text": "vocales",
+              "color": "rgb(187, 7, 51)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 2,
+          "label": "O-p4",
+          "titles": [
+            {
+              "text": "Arre caballito",
+              "color": "rgb(0, 140, 153)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 4,
+          "label": "E-p6",
+          "titles": [
+            {
+              "text": "La niña distraída",
+              "color": "rgb(57, 125, 49)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 5,
+          "label": "I-L5-p7",
+          "titles": [
+            {
+              "text": "La niña llorona",
+              "color": "rgb(36, 36, 85)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        },
+        {
+          "lesson": 6,
+          "label": "U-p8",
+          "titles": [
+            {
+              "text": "La brujita",
+              "color": "rgb(52, 53, 104)",
+              "fontStyle": "italic",
+              "fontWeight": "700",
+              "insidePanel": true
+            }
+          ]
+        }
+      ],
+      "rrChecks": [
+        {
+          "hdr": "La consonante Rr",
+          "letter": "Rr",
+          "crescent": [
+            {
+              "text": "ra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "re",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "ru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        },
+        {
+          "hdr": "La consonante rr",
+          "letter": "rr",
+          "crescent": [
+            {
+              "text": "rra",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rre",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rri",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rro",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            },
+            {
+              "text": "rru",
+              "colors": [
+                "rgb(205, 0, 48)",
+                "rgb(17, 17, 17)"
+              ]
+            }
+          ]
+        }
+      ],
+      "tfCheck": {
+        "rOpts": [
+          "Lección 17 — La consonante Rr",
+          "Lección 18 — La consonante rr"
+        ],
+        "overlapsSheet": false
+      }
+    },
+    {
+      "page": "poemas-and-access",
+      "poemRows": [
+        "1Las vocales: O A E I U\"Cinco hermanitas\" · audio: pendiente (no existe grabación aún) Asignar",
+        "2La vocal O\"Arre caballito\" · audio: pendiente (no existe grabación aún) Asignar",
+        "3La vocal A\"La niña enfermita\" · audio: pendiente (no existe grabación aún) Asignar",
+        "4La vocal E\"La niña distraída\" · audio: pendiente (no existe grabación aún) Asignar",
+        "5La vocal I\"La niña llorona\" · audio: pendiente (no existe grabación aún) Asignar"
+      ],
+      "modalState": {
+        "classOptions": [
+          "Selecciona una clase…"
+        ],
+        "submitDisabled": true
+      },
+      "lesson7Landed": {
+        "url": "/cartilla/leccion/7",
+        "hasNativePage": true,
+        "textSample": "Saltar al contenido principal\nMis lecciones\nIr a lección:\nLección 1 — Las vocales: O A E I U\nLección 2 — La vocal O\nLección 3 — La vocal A\nLección 4 — La vocal E\nLección 5 — La vocal I\nLección 6 — La "
+      }
+    }
+  ],
+  "audioChecks": [
+    {
+      "page": "presentar/7 p9",
+      "w": 1920,
+      "mamaTap": [
+        {
+          "src": "/audio/voz/vocabulario/mamá.mp3",
+          "ts": 1798056512107
+        }
+      ],
+      "letterMmTap": []
+    },
+    {
+      "page": "presentar/7 p9",
+      "w": 1366,
+      "mamaTap": [
+        {
+          "src": "/audio/voz/vocabulario/mamá.mp3",
+          "ts": 1798056536954
+        }
+      ],
+      "letterMmTap": []
+    },
+    {
+      "page": "presentar/7 p9",
+      "w": 390,
+      "mamaTap": [
+        {
+          "src": "/audio/voz/vocabulario/mamá.mp3",
+          "ts": 1798056557492
+        }
+      ],
+      "letterMmTap": []
+    },
+    {
+      "urracaTap": [
+        {
+          "src": "/audio/voz/vocabulario/urraca.mp3",
+          "ts": 1798056576985
+        }
+      ],
+      "avionTap": [
+        {
+          "src": "/audio/voz/vocabulario/avión.mp3",
+          "ts": 1798056579004
+        }
+      ],
+      "vowelATap": []
+    }
+  ],
+  "errors": []
+}

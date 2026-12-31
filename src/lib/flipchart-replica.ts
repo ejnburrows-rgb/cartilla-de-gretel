@@ -29,6 +29,7 @@ type RawItem = {
   fontSize: number;
   color: string;
   fontWeight?: number | string;
+  fontStyle?: string;
   backgroundColor?: string;
   segments?: Array<{ text: string; color: string }>;
   /** Set when a word space separates this piece from the previous one on its line. */
@@ -81,6 +82,7 @@ export type ReplicaToken = {
   segments: ReplicaSegment[];
   align: "left" | "center";
   bold: boolean;
+  italic?: boolean;
   panel?: number;
   /** Printed baseline (sheet units). */
   base: number;
@@ -331,7 +333,8 @@ function inkClass(color?: string) {
   const hex = (color ?? "#000000").replace("#", "");
   if (hex.length !== 6) return "dark";
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
-  if (r + g + b < 200) return "dark";
+  const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+  if (r + g + b < 200 && chroma < 25) return "dark";
   return r > g + 60 ? "red" : `c${Math.round(r / 64)}${Math.round(g / 64)}${Math.round(b / 64)}`;
 }
 
@@ -481,6 +484,7 @@ export function getReplicaSheet(page: number): ReplicaSheet | null {
         segments,
         align: "left",
         bold: group.every(isBold),
+        italic: group.every((g) => g.fontStyle === "italic"),
         panel: panel?.id,
       });
     }
@@ -507,6 +511,7 @@ export function getReplicaSheet(page: number): ReplicaSheet | null {
         const center = first + index * step;
         t.x = center - t.w / 2;
         t.chipW = Math.min(step * 0.86, panel.w / row.length);
+        t.fitCap = t.chipW * 0.78;
       });
     } else if (
       (members.length >= 2 || (members.length === 1 && panel.w > 600)) &&
@@ -558,7 +563,7 @@ export function getReplicaSheet(page: number): ReplicaSheet | null {
       const panelCenter = panel.x + panel.w / 2;
       for (const t of titles) {
         t.kind = "title";
-        const centered = Math.abs(t.x + t.w / 2 - panelCenter) < 40 && (!lefts.length || Math.abs(t.x - Math.min(...lefts)) > 30);
+        const centered = Math.abs(t.x + t.w / 2 - panelCenter) < 40 && (!lefts.length || Math.abs(t.x - Math.min(...lefts)) > 20);
         t.align = centered ? "center" : "left";
         if (centered) t.x = panelCenter - t.w / 2;
       }

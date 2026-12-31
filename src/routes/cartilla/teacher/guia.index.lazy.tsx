@@ -203,12 +203,40 @@ function FolderLessonRow({
     activityLabel = `Evaluación — Lección ${entry.n} (página ${data.evaluationPage ?? "?"})`;
   } else {
     content = data.rhymeTitle ? (
-      <span>
-        "{data.rhymeTitle}"{" "}
-        <span className="text-[var(--tc-ink-faint)] font-medium">
-          · audio: pendiente (no existe grabación aún)
-        </span>
-      </span>
+      <div className="space-y-1">
+        <div>
+          "{data.rhymeTitle}"{" "}
+          <span className="text-[var(--tc-ink-faint)] font-medium">
+            · audio: pendiente (no existe grabación aún)
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-3 text-xs font-bold">
+          <Link
+            to="/cartilla/presentar/$n"
+            params={{ n: String(entry.n) }}
+            className="underline decoration-dotted text-[var(--tc-ink)] hover:opacity-80"
+          >
+            Ver lámina del rotafolio
+          </Link>
+          <Link
+            to="/cartilla/teacher/guia/$n"
+            params={{ n: String(entry.n) }}
+            className="underline decoration-dotted text-[var(--tc-ink-soft)] hover:text-[var(--tc-ink)]"
+          >
+            Abrir en guía
+          </Link>
+        </div>
+        {data.rhymeText && (
+          <details className="mt-1">
+            <summary className="cursor-pointer text-xs font-bold text-[#be123c] hover:underline">
+              Leer poema aquí
+            </summary>
+            <p className="mt-1.5 whitespace-pre-line rounded-xl bg-rose-50/70 px-3 py-2 text-sm font-medium leading-relaxed text-[var(--tc-ink)] border border-rose-100">
+              {data.rhymeText}
+            </p>
+          </details>
+        )}
+      </div>
     ) : (
       <span className="text-amber-600 font-bold">
         Poema pendiente de la guía original.
@@ -227,7 +255,7 @@ function FolderLessonRow({
       </span>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-black text-[var(--tc-ink)]">{entry.title}</p>
-        <p className="text-sm text-[var(--tc-ink-soft)]">{content}</p>
+        <div className="text-sm text-[var(--tc-ink-soft)]">{content}</div>
       </div>
       <button
         onClick={() => onAssign(activityLabel)}

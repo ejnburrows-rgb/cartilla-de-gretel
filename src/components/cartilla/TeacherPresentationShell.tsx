@@ -207,8 +207,8 @@ export function TeacherPresentationShell({
         </header>
       )}
 
-      {/* Full-width stage — no max-w postage stamp */}
-      {!bare && <DemoControlCenter floating />}
+      {/* Demo controls sit outside the teaching sheet so rows are never covered. */}
+      {!bare && !focusMode && <DemoControlCenter placement="docked" />}
       <main className="fc-presenter__main" data-testid="teacher-presenter-stage">
         <div className="fc-presenter__stage">{children}</div>
       </main>
