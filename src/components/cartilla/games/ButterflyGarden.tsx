@@ -46,7 +46,15 @@ const SPRITE_RATIO = 0.78;
 
 // art positions (garden %) of the original sun and watering can
 const SUN_ART = { x: 78.5, y: 0, w: 21 };
-const CAN_ART = { x: 82.5, y: 77.5, w: 17.5 };
+const CAN_WIDTH_PCT = 17.5;
+const CAN_ASPECT = 360 / 249;
+const CAN_EDGE_INSET_PCT = 1.5;
+// Convert the can's width to a percentage of garden height so its base stays inside the crop.
+const CAN_ART = {
+  x: 100 - CAN_EDGE_INSET_PCT - CAN_WIDTH_PCT,
+  y: 100 - CAN_EDGE_INSET_PCT - (CAN_WIDTH_PCT * ART_RATIO) / CAN_ASPECT,
+  w: CAN_WIDTH_PCT,
+};
 
 const FLOWERS = [
   { id: "pinkdaisy", x: 17.4, y: 18.47, w: 13.97, d: 0 },
