@@ -21,6 +21,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CartillaIndexRouteImport } from './routes/cartilla/index'
 import { Route as RevisionArquetiposRouteImport } from './routes/revision_.arquetipos'
+import { Route as PrototypeWorkbookSectionsRouteImport } from './routes/prototype.workbook-sections'
 import { Route as PrototypeLesson3ARouteImport } from './routes/prototype.lesson-3-a'
 import { Route as CartillaVocesRouteImport } from './routes/cartilla/voces'
 import { Route as CartillaUnirseRouteImport } from './routes/cartilla/unirse'
@@ -128,6 +129,12 @@ const RevisionArquetiposRoute = RevisionArquetiposRouteImport.update({
   path: '/revision/arquetipos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrototypeWorkbookSectionsRoute =
+  PrototypeWorkbookSectionsRouteImport.update({
+    id: '/prototype/workbook-sections',
+    path: '/prototype/workbook-sections',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const PrototypeLesson3ARoute = PrototypeLesson3ARouteImport.update({
   id: '/prototype/lesson-3-a',
   path: '/prototype/lesson-3-a',
@@ -442,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototype/workbook-sections': typeof PrototypeWorkbookSectionsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -499,6 +507,7 @@ export interface FileRoutesByTo {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototype/workbook-sections': typeof PrototypeWorkbookSectionsRoute
   '/revision/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -555,6 +564,7 @@ export interface FileRoutesById {
   '/cartilla/unirse': typeof CartillaUnirseRoute
   '/cartilla/voces': typeof CartillaVocesRoute
   '/prototype/lesson-3-a': typeof PrototypeLesson3ARoute
+  '/prototype/workbook-sections': typeof PrototypeWorkbookSectionsRoute
   '/revision_/arquetipos': typeof RevisionArquetiposRoute
   '/cartilla/': typeof CartillaIndexRoute
   '/cartilla/imprimir/$n': typeof CartillaImprimirNRoute
@@ -615,6 +625,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototype/workbook-sections'
     | '/revision/arquetipos'
     | '/cartilla/'
     | '/cartilla/imprimir/$n'
@@ -672,6 +683,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototype/workbook-sections'
     | '/revision/arquetipos'
     | '/cartilla'
     | '/cartilla/imprimir/$n'
@@ -727,6 +739,7 @@ export interface FileRouteTypes {
     | '/cartilla/unirse'
     | '/cartilla/voces'
     | '/prototype/lesson-3-a'
+    | '/prototype/workbook-sections'
     | '/revision_/arquetipos'
     | '/cartilla/'
     | '/cartilla/imprimir/$n'
@@ -786,6 +799,7 @@ export interface RootRouteChildren {
   CartillaUnirseRoute: typeof CartillaUnirseRoute
   CartillaVocesRoute: typeof CartillaVocesRoute
   PrototypeLesson3ARoute: typeof PrototypeLesson3ARoute
+  PrototypeWorkbookSectionsRoute: typeof PrototypeWorkbookSectionsRoute
   RevisionArquetiposRoute: typeof RevisionArquetiposRoute
   CartillaIndexRoute: typeof CartillaIndexRoute
   CartillaImprimirNRoute: typeof CartillaImprimirNRoute
@@ -880,6 +894,13 @@ declare module '@tanstack/react-router' {
       path: '/revision/arquetipos'
       fullPath: '/revision/arquetipos'
       preLoaderRoute: typeof RevisionArquetiposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prototype/workbook-sections': {
+      id: '/prototype/workbook-sections'
+      path: '/prototype/workbook-sections'
+      fullPath: '/prototype/workbook-sections'
+      preLoaderRoute: typeof PrototypeWorkbookSectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prototype/lesson-3-a': {
@@ -1311,6 +1332,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartillaUnirseRoute: CartillaUnirseRoute,
   CartillaVocesRoute: CartillaVocesRoute,
   PrototypeLesson3ARoute: PrototypeLesson3ARoute,
+  PrototypeWorkbookSectionsRoute: PrototypeWorkbookSectionsRoute,
   RevisionArquetiposRoute: RevisionArquetiposRoute,
   CartillaIndexRoute: CartillaIndexRoute,
   CartillaImprimirNRoute: CartillaImprimirNRoute,
