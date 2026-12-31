@@ -14,7 +14,8 @@ for (const viewport of [{ width: 1366, height: 768 }, { width: 1024, height: 768
     for (const option of ["A", "B"]) {
       await page.getByRole("button", { name: `Opción ${option}`, exact: true }).click();
       const section = page.getByRole("region", { name: `Opción ${option}` });
-      await expect(section.locator(".section-preview__scan")).toHaveAttribute("src", "/cartilla/art/source/workbook/page-007.jpg");
+      await expect(section.locator(".faithful-page")).toBeVisible();
+      await expect(section.locator(".section-preview__scan")).toHaveCount(0);
       await expect(section.locator(".fp-ix-cell")).toHaveCount(16);
       const correct = section.getByRole("button", { name: "abanico", exact: true });
       const wrong = section.getByRole("button", { name: "oruga", exact: true });

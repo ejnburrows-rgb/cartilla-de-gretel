@@ -17,23 +17,17 @@
 .section-preview__status { display: inline-block; margin: 0 0 8px; padding: 5px 9px; border-radius: 4px; background: #f8ecd1; color: #614a1e; font-size: 14px; }
 .section-preview__source-page { position: relative; width: min(100%, 720px); margin: 0 auto; }
 .section-preview__option--b .section-preview__source-page { width: min(100%, 480px); }
-.section-preview__scan { display: block; width: 100%; height: auto; }
-/* Boundaries measured against the 935 × 1210 original, not replacement art. */
-.section-preview__scan-grid { position: absolute; left: 1.9%; top: 19.8%; width: 82.9%; height: 63%; }
-.section-preview__scan-grid .fp-ix-grid { display: grid; grid-template-rows: repeat(4, minmax(0,1fr)); gap: 0; width: 100%; height: 100%; }
-.section-preview__scan-grid .fp-ix-row { display: grid; gap: 0; min-height: 0; }
-.section-preview__scan-grid .fp-ix-cell { display: block; min-width: 0; min-height: 0; height: 100%; width: 100%; padding: 0; border: 0; border-radius: 0; aspect-ratio: auto; background: transparent; box-shadow: none; }
-.section-preview__scan-grid .fp-ix-cell:hover { transform: none; background: rgba(0, 113, 102, .08); box-shadow: inset 0 0 0 2px #00776e; }
-.section-preview__scan-grid .fp-ix-cell:focus-visible { outline: 3px solid #004d45; outline-offset: -4px; }
-.section-preview__scan-grid .fp-ix-cell > span { visibility: hidden; }
-.section-preview__scan-grid .fp-ix-cell[disabled] { opacity: 1; }
+/* Existing PageFrame and InteractivePictureGrid; no scanned page background. */
+.section-preview__source-page .faithful-page { background: #fff; border-radius: 0; }
+.section-preview__source-page .faithful-page__body { gap: 0; }
+.section-preview__source-page .faithful-page__lesson { border: 0; padding: 0; background: none; box-shadow: none; font-weight: 400; }
+.section-preview__instruction { margin: 0 0 4%; color: #273134; font-size: clamp(16px, 3.2cqw, 28px); line-height: 1.3; }
+.section-preview__instruction strong { font-weight: 700; }
+.section-preview__source-page .fp-ix-grid, .section-preview__source-page .fp-ix-row { gap: 0; }
+.section-preview__source-page .fp-ix-cell { min-width: 0; min-height: 0; border: 1px solid #15978c; border-radius: 0; background: #fff; box-shadow: none; padding: 7%; aspect-ratio: 1; }
+.section-preview__source-page .fp-ix-cell:hover { transform: none; box-shadow: inset 0 0 0 2px #006f65; }
+.section-preview__source-page .fp-ix-cell img { width: 100%; height: 100%; object-fit: contain; }
+/* Existing source crop: retain the printed pair of eyes rather than the single-eye asset. */
+.section-preview__source-page .fp-ix-cell[aria-label="ojos"] img { opacity: 0; }
+.section-preview__source-page .fp-ix-cell[aria-label="ojos"]::before { content: ""; position: absolute; left: 50%; top: 50%; width: 88%; aspect-ratio: 177 / 62; transform: translate(-50%, -50%); background-image: url("/cartilla/art/source/workbook/page-007.jpg"); background-size: 528.25% 1951.61%; background-position: 3.43% 75.78%; background-repeat: no-repeat; pointer-events: none; }
 @media(max-width: 800px) { .section-preview__header { position: static; display: block; } .section-preview__switch { margin-top: 12px; } .section-preview__options--both { grid-template-columns: 1fr; } }
-/* Existing color artwork sits within the original printed grid; preserve the grid and source scan. */
-.section-preview__scan-grid .fp-ix-cell::before { content: ""; position: absolute; inset: 2px; background: #fff; }
-.section-preview__scan-grid .fp-ix-cell > span { visibility: visible; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 7%; }
-.section-preview__scan-grid .fp-ix-cell > span img { width: 100%; height: 100%; object-fit: contain; }
-/* The scan already contains the original pair of teal eyes; do not substitute one eye. */
-.section-preview__scan-grid .fp-ix-cell[aria-label="ojos"]::before { display: none; }
-.section-preview__scan-grid .fp-ix-cell[aria-label="ojos"] > span { visibility: hidden; }
-/* Keep the four-by-four printed rules visible above the color artwork. */
-.section-preview__scan-grid .fp-ix-cell::after { content: ""; position: absolute; inset: 0; border: 1px solid #138c80; pointer-events: none; z-index: 2; }
