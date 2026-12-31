@@ -997,7 +997,7 @@ export function DirectPencilConnector({
                     ]
                       .filter(Boolean)
                       .join(" ")}
-                    disabled={connected}
+                    aria-disabled={connected ? "true" : undefined}
                     onPointerDown={(e) => handlePointerDownLeft(e, t)}
                     onClick={(e) => { if (e.detail === 0) handleLeftClick(t); }}
                     aria-label={`Vocal ${t.label}`}
@@ -1030,7 +1030,7 @@ export function DirectPencilConnector({
                     ]
                       .filter(Boolean)
                       .join(" ")}
-                    disabled={connected}
+                    aria-disabled={connected ? "true" : undefined}
                     onClick={(e) => { if (e.detail === 0) handleRightClick(t); }}
                     aria-label={t.label}
                     aria-pressed={connected}
@@ -1073,7 +1073,7 @@ export function DirectPencilConnector({
         ]
           .filter(Boolean)
           .join(" ")}
-        disabled={isMarked}
+        aria-disabled={isMarked ? "true" : undefined}
         onClick={(e) => { if (e.detail === 0) handleTargetClick(t); }}
         aria-label={t.label}
         aria-pressed={isMarked}
@@ -1128,10 +1128,11 @@ export function PencilMarkFromWorkbook({
       const isCorrect = correct.some((o) => o.id === object.id);
       const done = marked.has(object.id);
       const active = pending?.id === object.id;
+      const blocked = done || (pending !== null && !active);
       return <button key={object.id} type="button" className="am-pencil-mark-grid__item"
         aria-label={object.alt ?? object.text ?? object.id} aria-pressed={done || active}
-        disabled={done || (pending !== null && !active)}
-        onClick={() => setPending({id: object.id, correct: isCorrect})}>
+        aria-disabled={blocked ? "true" : undefined}
+        onClick={() => { if (!blocked && !active) setPending({id: object.id, correct: isCorrect}); }}>
         {object.src ? <img src={object.src} alt="" draggable={false} /> : <span>{object.text ?? object.alt ?? object.id}</span>}
         {(active || done) && <span className="am-pencil-mark-grid__overlay" aria-hidden="true">
           <WorkbookPencilMark markType="circle" round itemId={object.id}

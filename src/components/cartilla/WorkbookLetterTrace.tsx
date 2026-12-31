@@ -9,7 +9,8 @@
 // the other interactive exercises (recordEvent + gretelEvent); student
 // workbook only.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { playNote, playCorrectChord } from "@/lib/piano-audio";
+import { playCorrectChord } from "@/lib/piano-audio";
+import { playLetterPhonemeOnce } from "@/lib/letter-phoneme-audio";
 import { useActivityEvents, useActivityState } from "@/lib/activity-events";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useCursorMode } from "@/lib/cursor-mode";
@@ -125,22 +126,21 @@ export function WorkbookLetterTrace({
         holdTimerRef.current = window.setTimeout(() => {
           setHolding(false);
           setStatus("done");
-          playCorrectChord();
+          if (!playLetterPhonemeOnce(modelText)) playCorrectChord();
           report(fumbles);
         }, PENCIL_CONTRACT.holdMs);
         return;
       }
       setStatus("done");
-      playCorrectChord();
+      if (!playLetterPhonemeOnce(modelText)) playCorrectChord();
       report(fumbles);
     },
-    [contract, reducedMotion, report],
+    [contract, reducedMotion, modelText, report],
   );
 
   const tap = useLetterTapTrace({
     strokes,
     onComplete: onTapComplete,
-    onCorrectTap: (idx) => playNote(261.63 + idx * 15, 0.08),
     onWrongTap: () => gretelEvent("answer:wrong"),
   });
 
@@ -176,14 +176,14 @@ export function WorkbookLetterTrace({
       holdTimerRef.current = window.setTimeout(() => {
         setHolding(false);
         setStatus("done");
-        playCorrectChord();
+        if (!playLetterPhonemeOnce(modelText)) playCorrectChord();
         // Real score: clean trace = 1.0; each off-path excursion costs 0.25, min 0.
         report(slipsRef.current);
       }, PENCIL_CONTRACT.holdMs);
       return;
     }
     setStatus("done");
-    playCorrectChord();
+    if (!playLetterPhonemeOnce(modelText)) playCorrectChord();
     // Real score: clean trace = 1.0; each off-path excursion costs 0.25, min 0.
     report(slipsRef.current);
   }
@@ -200,7 +200,6 @@ export function WorkbookLetterTrace({
       setCurrent((prev) => (prev.length === 0 ? [nextCheckpoint] : prev));
       setPointIdx((i) => (i === 0 ? 1 : i));
       setStatus("tracing");
-      playNote(261.63 + pointIdx * 15, 0.08);
     }
   }
 
@@ -236,7 +235,6 @@ export function WorkbookLetterTrace({
     if (cp && Math.hypot(p.x - cp.x, p.y - cp.y) <= CHECKPOINT_TOL) {
       const nextCurrent = [...current, cp];
       setCurrent(nextCurrent);
-      playNote(261.63 + pointIdx * 15, 0.08);
       const nextIdx = pointIdx + 1;
       if (nextIdx < stroke.length) {
         setPointIdx(nextIdx);

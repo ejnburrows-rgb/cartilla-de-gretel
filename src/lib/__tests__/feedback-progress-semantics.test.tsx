@@ -57,7 +57,9 @@ it('picture grids use source-faithful pencil/eraser, retain correct marks and do
   expect(screen.getByRole('button', { name: 'olla' })).toHaveAttribute('aria-pressed', 'false');
 
   select('oso');
-  expect(screen.getByRole('button', { name: 'oso' })).toBeDisabled();
+  const osoBtn = screen.getByRole('button', { name: 'oso' });
+  expect(osoBtn).toHaveAttribute('aria-disabled', 'true');
+  expect(osoBtn).not.toBeDisabled();
   select('olla');
   expect(getStats()['1'].picture_grid_multi.meta).toMatchObject({
     completed: true, attemptCorrect: true, corrected: true,
