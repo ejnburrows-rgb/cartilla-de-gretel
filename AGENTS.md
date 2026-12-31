@@ -31,3 +31,7 @@ Keep git.deploymentEnabled:false. Do not change deploymentEnabled, merge to main
 ## Owner communication
 
 Report observed behavior in plain language. Separate live results from unpublished work, unverified claims and blockers. Use the owner's requested report format and no more than five product questions. Handle technical details independently.
+
+### Owner-required visual proof and try link
+
+Every agent must give the owner an image, a video, and a direct link to try the work. Use genuine, task-relevant proof and clearly identify whether the link is an isolated preview or a live release. If any item is unavailable, explicitly say what is unavailable and why; never fabricate evidence or imply that unverified work is live. This request does not authorize deployment, publication, spending, private data exposure, or bypassing existing approval and security requirements.
