@@ -1,0 +1,2001 @@
+{
+  "base": "https://cartilla-de-gretel.vercel.app",
+  "ts": "2026-12-23T19:18:36.521Z",
+  "bug1_1": [
+    {
+      "printed": 11,
+      "size": 390,
+      "dragged": [
+        "elefante",
+        "erizo",
+        "estrella"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": -125,
+          "bboxW": 0,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": 0,
+          "bboxW": 88.1,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": 125,
+          "bboxW": 88.1,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": 125,
+          "bboxW": 0,
+          "bboxH": 125.4
+        }
+      ]
+    },
+    {
+      "printed": 14,
+      "size": 390,
+      "dragged": [
+        "imán",
+        "iglú",
+        "igual",
+        "indio"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": -125,
+          "bboxW": 88.1,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 88,
+          "dy": -125,
+          "bboxW": 88.1,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": 0,
+          "bboxW": 88.1,
+          "bboxH": 0
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 88,
+          "dy": 0,
+          "bboxW": 88.1,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": 125,
+          "bboxW": 0,
+          "bboxH": 125.4
+        }
+      ]
+    },
+    {
+      "printed": 17,
+      "size": 390,
+      "dragged": [
+        "uniforme",
+        "uno",
+        "uvas",
+        "unicornio"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": -125,
+          "bboxW": 88.1,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": -125,
+          "bboxW": 0,
+          "bboxH": 125.4
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": 0,
+          "bboxW": 88.1,
+          "bboxH": 0
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 88,
+          "dy": 0,
+          "bboxW": 88.1,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -88,
+          "dy": 125,
+          "bboxW": 88.1,
+          "bboxH": 125.4
+        }
+      ]
+    },
+    {
+      "printed": 11,
+      "size": 1366,
+      "dragged": [
+        "elefante",
+        "erizo",
+        "estrella"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": -145,
+          "bboxW": 0,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -314,
+          "dy": 0,
+          "bboxW": 313.7,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -314,
+          "dy": 145,
+          "bboxW": 313.7,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": 145,
+          "bboxW": 0,
+          "bboxH": 144.7
+        }
+      ]
+    },
+    {
+      "printed": 14,
+      "size": 1366,
+      "dragged": [
+        "imán",
+        "iglú",
+        "igual",
+        "indio"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -320,
+          "dy": -145,
+          "bboxW": 319.7,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 320,
+          "dy": -145,
+          "bboxW": 319.7,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -320,
+          "dy": 0,
+          "bboxW": 319.7,
+          "bboxH": 0
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 320,
+          "dy": 0,
+          "bboxW": 319.7,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": 145,
+          "bboxW": 0,
+          "bboxH": 144.7
+        }
+      ]
+    },
+    {
+      "printed": 17,
+      "size": 1366,
+      "dragged": [
+        "uniforme",
+        "uno",
+        "uvas",
+        "unicornio"
+      ],
+      "filterUnits": "userSpaceOnUse",
+      "lines": [
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -314,
+          "dy": -145,
+          "bboxW": 313.7,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 0,
+          "dy": -145,
+          "bboxW": 0,
+          "bboxH": 144.7
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -314,
+          "dy": 0,
+          "bboxW": 313.7,
+          "bboxH": 0
+        },
+        {
+          "example": false,
+          "swAttr": "4.8",
+          "swComp": "4.8px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": 314,
+          "dy": 0,
+          "bboxW": 313.7,
+          "bboxH": 0
+        },
+        {
+          "example": true,
+          "swAttr": "3",
+          "swComp": "3px",
+          "stroke": "rgb(37, 131, 81)",
+          "opacity": "1",
+          "dx": -314,
+          "dy": 145,
+          "bboxW": 313.7,
+          "bboxH": 144.7
+        }
+      ]
+    }
+  ],
+  "bug1_3": [
+    {
+      "printed": 51,
+      "size": 390,
+      "i1": 6202,
+      "eOn": "true",
+      "iAfterErase": 0,
+      "swatchCount": 1,
+      "swatchLabel": "Color #E85D4C",
+      "eAfterColor": "false",
+      "iAfterColorDraw": 6203,
+      "drewAfterColor": true,
+      "zoomResult": null
+    },
+    {
+      "printed": 78,
+      "size": 390,
+      "i1": 4194,
+      "eOn": "true",
+      "iAfterErase": 0,
+      "swatchCount": 1,
+      "swatchLabel": "Color #E85D4C",
+      "eAfterColor": "false",
+      "iAfterColorDraw": 4181,
+      "drewAfterColor": true,
+      "zoomResult": null
+    },
+    {
+      "printed": 51,
+      "size": 1366,
+      "i1": 2573,
+      "eOn": "true",
+      "iAfterErase": 0,
+      "swatchCount": 1,
+      "swatchLabel": "Color #E85D4C",
+      "eAfterColor": "false",
+      "iAfterColorDraw": 2573,
+      "drewAfterColor": true,
+      "zoomResult": null
+    },
+    {
+      "printed": 78,
+      "size": 1366,
+      "i1": 2901,
+      "eOn": "true",
+      "iAfterErase": 0,
+      "swatchCount": 1,
+      "swatchLabel": "Color #E85D4C",
+      "eAfterColor": "false",
+      "iAfterColorDraw": 2903,
+      "drewAfterColor": true,
+      "zoomResult": null
+    }
+  ],
+  "bug1_6": [
+    {
+      "printed": 20,
+      "size": 390,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 142,
+          "firstWordTop": 195,
+          "bodyH": 844,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:m\na\nm\ni",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 313,
+            "firstWordTop": 393,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_2:a\nm\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 313,
+            "firstWordTop": 393,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_3:m\na\nm\ná",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 313,
+            "firstWordTop": 393,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        }
+      ]
+    },
+    {
+      "printed": 48,
+      "size": 390,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 142,
+          "firstWordTop": 195,
+          "bodyH": 844,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:m\na\nñ\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        },
+        {
+          "step": "answer_2:m\na\nñ\na\nn\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        },
+        {
+          "step": "answer_3:m\no\nn\nt\na\nñ\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        }
+      ]
+    },
+    {
+      "printed": 76,
+      "size": 390,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 142,
+          "firstWordTop": 195,
+          "bodyH": 844,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:j\na\nb\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 225,
+            "firstWordTop": 292,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 313,
+            "firstWordTop": 393,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_2:j\na\nb\nó\nn",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        },
+        {
+          "step": "answer_3:j\na\nm\ná\ns",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        }
+      ]
+    },
+    {
+      "printed": 84,
+      "size": 390,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 142,
+          "firstWordTop": 195,
+          "bodyH": 844,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:y\na\nt\ne",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 238,
+            "firstWordTop": 306,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 312,
+            "firstWordTop": 391,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        },
+        {
+          "step": "answer_2:Y\na\nr\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 232,
+            "firstWordTop": 299,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 312,
+            "firstWordTop": 391,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        },
+        {
+          "step": "answer_3:p\na\ny\na\ns\no",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 142,
+            "firstWordTop": 195,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 238,
+            "firstWordTop": 306,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 314,
+            "firstWordTop": 394,
+            "bodyH": 844,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 172
+        }
+      ]
+    },
+    {
+      "printed": 20,
+      "size": 1366,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 74,
+          "firstWordTop": 148,
+          "bodyH": 768,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:m\na\nm\ni",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 157,
+            "firstWordTop": 248,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 242,
+            "firstWordTop": 352,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 168
+        },
+        {
+          "step": "answer_2:a\nm\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 150,
+            "firstWordTop": 240,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 238,
+            "firstWordTop": 347,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 164
+        },
+        {
+          "step": "answer_3:m\na\nm\ná",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 163,
+            "firstWordTop": 256,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 245,
+            "firstWordTop": 355,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        }
+      ]
+    },
+    {
+      "printed": 48,
+      "size": 1366,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 74,
+          "firstWordTop": 148,
+          "bodyH": 768,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:m\na\nñ\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 150,
+            "firstWordTop": 240,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 243,
+            "firstWordTop": 353,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 169
+        },
+        {
+          "step": "answer_2:m\na\nñ\na\nn\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 163,
+            "firstWordTop": 256,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 245,
+            "firstWordTop": 355,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_3:m\no\nn\nt\na\nñ\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 157,
+            "firstWordTop": 248,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 245,
+            "firstWordTop": 355,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        }
+      ]
+    },
+    {
+      "printed": 76,
+      "size": 1366,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 74,
+          "firstWordTop": 148,
+          "bodyH": 768,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:j\na\nb\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 150,
+            "firstWordTop": 240,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 245,
+            "firstWordTop": 355,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_2:j\na\nb\nó\nn",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 150,
+            "firstWordTop": 240,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 244,
+            "firstWordTop": 354,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        },
+        {
+          "step": "answer_3:j\na\nm\ná\ns",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 163,
+            "firstWordTop": 256,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 244,
+            "firstWordTop": 354,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        }
+      ]
+    },
+    {
+      "printed": 84,
+      "size": 1366,
+      "shifts": [
+        {
+          "step": "initial",
+          "scrollY": 0,
+          "viewerTop": 74,
+          "firstWordTop": 148,
+          "bodyH": 768,
+          "zoomed": false
+        },
+        {
+          "step": "answer_1:y\na\nt\ne",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 157,
+            "firstWordTop": 248,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 244,
+            "firstWordTop": 354,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        },
+        {
+          "step": "answer_2:Y\na\nr\na",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 163,
+            "firstWordTop": 256,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 245,
+            "firstWordTop": 355,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 171
+        },
+        {
+          "step": "answer_3:p\na\ny\na\ns\no",
+          "pre": {
+            "scrollY": 0,
+            "viewerTop": 74,
+            "firstWordTop": 148,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "mid": {
+            "scrollY": 0,
+            "viewerTop": 157,
+            "firstWordTop": 248,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "post": {
+            "scrollY": 0,
+            "viewerTop": 244,
+            "firstWordTop": 354,
+            "bodyH": 768,
+            "zoomed": false
+          },
+          "dyImmediate": 0,
+          "dyAfterZoom": 0,
+          "dyViewerTop": 170
+        }
+      ]
+    }
+  ],
+  "bug1_9": [
+    {
+      "size": 390,
+      "has0of8": true,
+      "finalCelebration": false,
+      "modalExcerpt": "Saltar al contenido principal Cartilla GRETEL DICE: ¡Hola! Elige cualquier lección para abrir tu cuaderno de trabajo. Mis lecciones Llevas 20 de 24 Continuar lección 24 Cuaderno Completo El Piano Hablador Minijuegos y Pr",
+      "pill": "Llevas 20 de 24",
+      "contText": "Continuar lección 24",
+      "contLands": "/cartilla/leccion/24"
+    },
+    {
+      "size": 1366,
+      "has0of8": true,
+      "finalCelebration": false,
+      "modalExcerpt": "Saltar al contenido principal Cartilla GRETEL DICE: ¡Hola! Elige cualquier lección para abrir tu cuaderno de trabajo. Mis lecciones Llevas 20 de 24 Continuar lección 24 Cuaderno Completo El Piano Hablador Minijuegos y Pr",
+      "pill": "Llevas 20 de 24",
+      "contText": "Continuar lección 24",
+      "contLands": "/cartilla/leccion/24"
+    }
+  ],
+  "bug2_1": [
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 1,
+      "printed": 1,
+      "word": "uniforme",
+      "matchCount": 3,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/optimized/workbook/leccion-1/uniforme.svg",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053710469
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053710469
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/optimized/workbook/leccion-1/uniforme.svg",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 5,
+      "printed": 13,
+      "word": "iguana",
+      "matchCount": 4,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/iguana.mp3",
+              "file": "iguana.mp3",
+              "ts": 1798053714557
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053714557
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 5,
+      "printed": 14,
+      "word": "iguana",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": true,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": true,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 16,
+      "word": "unicornio",
+      "matchCount": 4,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053722272
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053722272
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 16,
+      "word": "uniforme",
+      "matchCount": 6,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053726399
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053726399
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053727909
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053727909
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 17,
+      "word": "unicornio",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053731498
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053731498
+            }
+          ]
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053732231
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053732231
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 17,
+      "word": "uniforme",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053734614
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053734614
+            }
+          ]
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053735274
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053735274
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "where": "teacher-flipchart-L6",
+      "imgs": [
+        {
+          "alt": "urraca",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+          "w": 95
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+          "w": 96
+        },
+        {
+          "alt": "unicornio",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
+          "w": 98
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
+          "w": 99
+        },
+        {
+          "alt": "uniforme",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-uniforme.png",
+          "w": 99
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-uniforme.png",
+          "w": 99
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 1,
+      "printed": 1,
+      "word": "uniforme",
+      "matchCount": 3,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/optimized/workbook/leccion-1/uniforme.svg",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053746341
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053746341
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/optimized/workbook/leccion-1/uniforme.svg",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 5,
+      "printed": 13,
+      "word": "iguana",
+      "matchCount": 4,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/iguana.mp3",
+              "file": "iguana.mp3",
+              "ts": 1798053750662
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053750662
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 5,
+      "printed": 14,
+      "word": "iguana",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": true,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "iguana",
+          "src": "/cartilla/art/faithful/vocal-i/iguana.webp",
+          "disabled": true,
+          "example": true,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 16,
+      "word": "unicornio",
+      "matchCount": 4,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053759077
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053759077
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 16,
+      "word": "uniforme",
+      "matchCount": 6,
+      "hits": [
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053763081
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053763081
+            }
+          ]
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": true,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "fp-ix-cell relative ",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        },
+        {
+          "component": "PictureAudioHost",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [],
+          "statuses": []
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 17,
+      "word": "unicornio",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053768999
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053768999
+            }
+          ]
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "unicornio",
+          "src": "/cartilla/art/faithful/vocal-u/unicornio.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/unicornio.mp3",
+              "file": "unicornio.mp3",
+              "ts": 1798053769775
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053769775
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "wb",
+      "lesson": 6,
+      "printed": 17,
+      "word": "uniforme",
+      "matchCount": 2,
+      "hits": [
+        {
+          "component": "DirectPencilConnector",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053772293
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053772293
+            }
+          ]
+        },
+        {
+          "component": "DirectPencilConnector",
+          "label": "uniforme",
+          "src": "/cartilla/art/faithful/leccion-1/traje.webp",
+          "disabled": false,
+          "example": false,
+          "hidden": false,
+          "plays": [
+            {
+              "src": "https://cartilla-de-gretel.vercel.app/audio/voz/vocabulario/uniforme.mp3",
+              "file": "uniforme.mp3",
+              "ts": 1798053773005
+            }
+          ],
+          "statuses": [
+            {
+              "detail": "recorded",
+              "ts": 1798053773005
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": 1366,
+      "where": "teacher-flipchart-L6",
+      "imgs": [
+        {
+          "alt": "urraca",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+          "w": 130
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-urraca.png",
+          "w": 131
+        },
+        {
+          "alt": "unicornio",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
+          "w": 134
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-unicornio.png",
+          "w": 135
+        },
+        {
+          "alt": "uniforme",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-uniforme.png",
+          "w": 136
+        },
+        {
+          "alt": "",
+          "src": "/cartilla/art/optimized/flipchart-native/p008-uniforme.png",
+          "w": 136
+        }
+      ]
+    }
+  ],
+  "teacherFlipchart18": [
+    {
+      "size": 390,
+      "h2": "Lección 18: La consonante rr",
+      "opt17": "Lección 17 — La consonante Rr",
+      "opt18": "Lección 18 — La consonante rr"
+    },
+    {
+      "size": 1366,
+      "h2": "Lección 18: La consonante rr",
+      "opt17": "Lección 17 — La consonante Rr",
+      "opt18": "Lección 18 — La consonante rr"
+    }
+  ]
+}
