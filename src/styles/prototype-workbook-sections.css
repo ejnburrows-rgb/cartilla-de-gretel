@@ -28,3 +28,12 @@
 .section-preview__scan-grid .fp-ix-cell > span { visibility: hidden; }
 .section-preview__scan-grid .fp-ix-cell[disabled] { opacity: 1; }
 @media(max-width: 800px) { .section-preview__header { position: static; display: block; } .section-preview__switch { margin-top: 12px; } .section-preview__options--both { grid-template-columns: 1fr; } }
+/* Existing color artwork sits within the original printed grid; preserve the grid and source scan. */
+.section-preview__scan-grid .fp-ix-cell::before { content: ""; position: absolute; inset: 2px; background: #fff; }
+.section-preview__scan-grid .fp-ix-cell > span { visibility: visible; position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 7%; }
+.section-preview__scan-grid .fp-ix-cell > span img { width: 100%; height: 100%; object-fit: contain; }
+/* The scan already contains the original pair of teal eyes; do not substitute one eye. */
+.section-preview__scan-grid .fp-ix-cell[aria-label="ojos"]::before { display: none; }
+.section-preview__scan-grid .fp-ix-cell[aria-label="ojos"] > span { visibility: hidden; }
+/* Keep the four-by-four printed rules visible above the color artwork. */
+.section-preview__scan-grid .fp-ix-cell::after { content: ""; position: absolute; inset: 0; border: 1px solid #138c80; pointer-events: none; z-index: 2; }

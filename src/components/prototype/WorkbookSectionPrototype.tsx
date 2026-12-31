@@ -28,7 +28,7 @@ function IsolatedActivity({ children, option }: { children: ReactNode; option: s
 
 function PictureOption({ variant }: { variant: "A" | "B" }) {
   return <section className={`section-preview__option section-preview__option--${variant.toLowerCase()}`} aria-label={`Opción ${variant}`}>
-    <div className="section-preview__option-heading"><span>Opción {variant}</span><span>{variant === "A" ? "Página original" : "Página ajustada a pantalla"}</span></div>
+    <div className="section-preview__option-heading"><span>Opción {variant}</span><span>{variant === "A" ? "Disposición original con ilustraciones en color" : "Disposición original ajustada a pantalla"}</span></div>
     <IsolatedActivity option={variant}>
       <div className="section-preview__source-page">
         <img className="section-preview__scan" src="/cartilla/art/source/workbook/page-007.jpg" alt="Página original: Instrucciones: Marca con una x los dibujos de las palabras que comienzan con A a." />
