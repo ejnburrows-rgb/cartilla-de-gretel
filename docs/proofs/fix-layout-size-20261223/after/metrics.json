@@ -1,0 +1,1890 @@
+[
+  {
+    "vp": "390x844",
+    "page": 20,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.86",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 23,
+      "sylWord": 14,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 85,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 48,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.86",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 23,
+      "sylWord": 14,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 85,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 51,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 1405
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 1403
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": "true",
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 274,
+        "h": 66,
+        "pctOfPageH": 5
+      },
+      {
+        "kind": "Escribe",
+        "w": 274,
+        "h": 66,
+        "pctOfPageH": 5
+      },
+      {
+        "kind": "Dibuja",
+        "w": 308,
+        "h": 230,
+        "pctOfPageH": 16
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 53,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.97",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 40.5,
+      "syllableStrip": 19.1,
+      "vocab": 14.4,
+      "sightWord": 19.1,
+      "reading": 16.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 1,
+    "sightWords": [
+      "alto",
+      "con",
+      "bueno"
+    ],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "390x844",
+    "page": 55,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 1405
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 1403
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": "true",
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 273,
+        "h": 66,
+        "pctOfPageH": 5
+      },
+      {
+        "kind": "Escribe",
+        "w": 273,
+        "h": 66,
+        "pctOfPageH": 5
+      },
+      {
+        "kind": "Dibuja",
+        "w": 308,
+        "h": 230,
+        "pctOfPageH": 16
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.86",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 23,
+      "sylWord": 14,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 85,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 77,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.97",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 40.5,
+      "syllableStrip": 19.1,
+      "vocab": 14.4,
+      "sightWord": null,
+      "reading": 16.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "390x844",
+    "page": 78,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.77",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": 23.3,
+      "fillChoice": 19.4,
+      "writingPrompt": 16
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": {
+      "w": 306,
+      "h": 111,
+      "x": 50,
+      "y": 619,
+      "bottom": 729,
+      "right": 356,
+      "pctOfPageH": 17
+    },
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "390x844",
+    "page": 81,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.97",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 40.5,
+      "syllableStrip": 19.1,
+      "vocab": 14.4,
+      "sightWord": null,
+      "reading": 16.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 3,
+    "sylStripCount": 3
+  },
+  {
+    "vp": "390x844",
+    "page": 84,
+    "scrollW": 390,
+    "innerW": 390,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 370,
+      "h": 646
+    },
+    "bodyRect": {
+      "w": 368,
+      "h": 644
+    },
+    "fitZoom": "0.86",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 18,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 23,
+      "sylWord": 14,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 85,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 20,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 38.8,
+      "sylWord": 23.9,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 181,
+      "h": 59
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 48,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 38.8,
+      "sylWord": 23.9,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 181,
+      "h": 59
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 51,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "0.85",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 271,
+        "h": 71,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Escribe",
+        "w": 271,
+        "h": 71,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Dibuja",
+        "w": 638,
+        "h": 246,
+        "pctOfPageH": 28
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 53,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "0.92",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 66.7,
+      "syllableStrip": 35.1,
+      "vocab": 29.1,
+      "sightWord": 35.1,
+      "reading": 29.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 1,
+    "sightWords": [
+      "alto",
+      "con",
+      "bueno"
+    ],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "768x1024",
+    "page": 55,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "0.86",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 270,
+        "h": 72,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Escribe",
+        "w": 270,
+        "h": 72,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Dibuja",
+        "w": 638,
+        "h": 249,
+        "pctOfPageH": 28
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 76,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 38.8,
+      "sylWord": 23.9,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 181,
+      "h": 59
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 77,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 66.7,
+      "syllableStrip": 35.1,
+      "vocab": 29.1,
+      "sightWord": null,
+      "reading": 29.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "768x1024",
+    "page": 78,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": 31.6,
+      "fillChoice": 26.3,
+      "writingPrompt": 16
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": {
+      "w": 647,
+      "h": 305,
+      "x": 64,
+      "y": 618,
+      "bottom": 922,
+      "right": 711,
+      "pctOfPageH": 35
+    },
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "768x1024",
+    "page": 81,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 66.7,
+      "syllableStrip": 35.1,
+      "vocab": 29.1,
+      "sightWord": null,
+      "reading": 29.9,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 3,
+    "sylStripCount": 3
+  },
+  {
+    "vp": "768x1024",
+    "page": 84,
+    "scrollW": 768,
+    "innerW": 768,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 748,
+      "h": 878
+    },
+    "bodyRect": {
+      "w": 746,
+      "h": 876
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 20.9,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 38.8,
+      "sylWord": 23.9,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 181,
+      "h": 59
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 20,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.87",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 40.4,
+      "sylWord": 33.4,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 269,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 48,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.87",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 40.4,
+      "sylWord": 33.4,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 269,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 51,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.79",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 407,
+        "h": 52,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Escribe",
+        "w": 407,
+        "h": 52,
+        "pctOfPageH": 8
+      },
+      {
+        "kind": "Dibuja",
+        "w": 927,
+        "h": 181,
+        "pctOfPageH": 26
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 53,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.9",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 52.9,
+      "syllableStrip": 27.8,
+      "vocab": 26.4,
+      "sightWord": 27.8,
+      "reading": 23.7,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 1,
+    "sightWords": [
+      "alto",
+      "con",
+      "bueno"
+    ],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "1366x768",
+    "page": 55,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.78",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 406,
+        "h": 52,
+        "pctOfPageH": 7
+      },
+      {
+        "kind": "Escribe",
+        "w": 406,
+        "h": 52,
+        "pctOfPageH": 7
+      },
+      {
+        "kind": "Dibuja",
+        "w": 927,
+        "h": 179,
+        "pctOfPageH": 26
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.87",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 40.4,
+      "sylWord": 33.4,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 269,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 77,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.99",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 52.9,
+      "syllableStrip": 27.8,
+      "vocab": 26.4,
+      "sightWord": null,
+      "reading": 23.7,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "1366x768",
+    "page": 78,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": 25.1,
+      "fillChoice": 20.9,
+      "writingPrompt": 16
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": {
+      "w": 941,
+      "h": 155,
+      "x": 218,
+      "y": 548,
+      "bottom": 702,
+      "right": 1159,
+      "pctOfPageH": 22
+    },
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1366x768",
+    "page": 81,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.99",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 52.9,
+      "syllableStrip": 27.8,
+      "vocab": 26.4,
+      "sightWord": null,
+      "reading": 23.7,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 3,
+    "sylStripCount": 3
+  },
+  {
+    "vp": "1366x768",
+    "page": 84,
+    "scrollW": 1366,
+    "innerW": 1366,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1086,
+      "h": 696
+    },
+    "bodyRect": {
+      "w": 1084,
+      "h": 694
+    },
+    "fitZoom": "0.87",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 30.3,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 40.4,
+      "sylWord": 33.4,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 269,
+      "h": 40
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 20,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 56,
+      "sylWord": 42,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 399,
+      "h": 65
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 48,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 56,
+      "sylWord": 42,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 399,
+      "h": 65
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 51,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "0.91",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 592,
+        "h": 87,
+        "pctOfPageH": 9
+      },
+      {
+        "kind": "Escribe",
+        "w": 592,
+        "h": 87,
+        "pctOfPageH": 9
+      },
+      {
+        "kind": "Dibuja",
+        "w": 1343,
+        "h": 303,
+        "pctOfPageH": 30
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 53,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "0.94",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 76.6,
+      "syllableStrip": 38,
+      "vocab": 38,
+      "sightWord": 40,
+      "reading": 34,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 1,
+    "sightWords": [
+      "alto",
+      "con",
+      "bueno"
+    ],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "1920x1080",
+    "page": 55,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "0.91",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [
+      {
+        "kind": "Escribe",
+        "w": 591,
+        "h": 87,
+        "pctOfPageH": 9
+      },
+      {
+        "kind": "Escribe",
+        "w": 591,
+        "h": 87,
+        "pctOfPageH": 9
+      },
+      {
+        "kind": "Dibuja",
+        "w": 1343,
+        "h": 303,
+        "pctOfPageH": 30
+      }
+    ],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 76,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 56,
+      "sylWord": 42,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 399,
+      "h": 65
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 77,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 76.6,
+      "syllableStrip": 38,
+      "vocab": 38,
+      "sightWord": null,
+      "reading": 34,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 5,
+    "sylStripCount": 5
+  },
+  {
+    "vp": "1920x1080",
+    "page": 78,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": 34,
+      "fillChoice": 28,
+      "writingPrompt": 16
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": {
+      "w": 1364,
+      "h": 359,
+      "x": 286,
+      "y": 649,
+      "bottom": 1008,
+      "right": 1650,
+      "pctOfPageH": 36
+    },
+    "sylStripCols": null,
+    "sylStripCount": null
+  },
+  {
+    "vp": "1920x1080",
+    "page": 81,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": null,
+      "title": 76.6,
+      "syllableStrip": 38,
+      "vocab": 38,
+      "sightWord": null,
+      "reading": 34,
+      "sylHeading": null,
+      "sylWord": null,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": null,
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": 3,
+    "sylStripCount": 3
+  },
+  {
+    "vp": "1920x1080",
+    "page": 84,
+    "scrollW": 1920,
+    "innerW": 1920,
+    "hOverflow": false,
+    "pageRect": {
+      "w": 1572,
+      "h": 1008
+    },
+    "bodyRect": {
+      "w": 1570,
+      "h": 1006
+    },
+    "fitZoom": "1",
+    "fitOverflowAttr": null,
+    "bodyOverflowY": false,
+    "bodyOverflowX": false,
+    "clippedChildren": 0,
+    "wordWrapOverflow": 0,
+    "fonts": {
+      "instruction": 32,
+      "title": null,
+      "syllableStrip": null,
+      "vocab": null,
+      "sightWord": null,
+      "reading": null,
+      "sylHeading": 56,
+      "sylWord": 42,
+      "fillWord": null,
+      "fillChoice": null,
+      "writingPrompt": null
+    },
+    "sylWordBox": {
+      "w": 399,
+      "h": 65
+    },
+    "sightContainer": 0,
+    "sightWords": [],
+    "papers": [],
+    "writingTextarea": null,
+    "sylStripCols": null,
+    "sylStripCount": null
+  }
+]

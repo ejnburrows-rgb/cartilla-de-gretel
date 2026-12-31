@@ -1,0 +1,426 @@
+[
+  {
+    "vp": "390x844",
+    "page": 20,
+    "syl": "ma",
+    "word": "mami",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 113,
+      "w": 20,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 113,
+      "w": 39,
+      "h": 38
+    },
+    "letterXs": [
+      "m:113-126",
+      "a:126-135",
+      "m:135-148",
+      "i:148-153"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 48,
+    "syl": "ña",
+    "word": "maña",
+    "startIdx": 2,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 133,
+      "w": 20,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 113,
+      "w": 39,
+      "h": 38
+    },
+    "letterXs": [
+      "m:113-126",
+      "a:126-135",
+      "ñ:135-144",
+      "a:144-153"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "syl": "ja",
+    "word": "jabón",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 204,
+      "w": 16,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 204,
+      "w": 40,
+      "h": 38
+    },
+    "letterXs": [
+      "j:204-208",
+      "a:208-217",
+      "b:217-226",
+      "ó:226-235",
+      "n:235-244"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "syl": "ja",
+    "word": "jamás",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 293,
+      "w": 17,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 293,
+      "w": 42,
+      "h": 38
+    },
+    "letterXs": [
+      "j:293-298",
+      "a:298-306",
+      "m:306-319",
+      "á:319-328",
+      "s:328-335"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "syl": "je",
+    "word": "ajeno",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 302,
+      "w": 16,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 294,
+      "w": 40,
+      "h": 38
+    },
+    "letterXs": [
+      "a:294-303",
+      "j:303-308",
+      "e:308-316",
+      "n:316-325",
+      "o:325-334"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "syl": "ji",
+    "word": "ají",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 130,
+      "w": 13,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 124,
+      "w": 18,
+      "h": 38
+    },
+    "letterXs": [
+      "a:124-133",
+      "j:133-137",
+      "í:137-142"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 76,
+    "syl": "ji",
+    "word": "ajillo",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 212,
+      "w": 13,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 206,
+      "w": 36,
+      "h": 38
+    },
+    "letterXs": [
+      "a:206-214",
+      "j:214-219",
+      "i:219-224",
+      "l:224-228",
+      "l:228-233",
+      "o:233-241"
+    ]
+  },
+  {
+    "vp": "390x844",
+    "page": 84,
+    "syl": "ya",
+    "word": "yate",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "14.0",
+    "markRect": {
+      "x": 117,
+      "w": 16,
+      "h": 26
+    },
+    "wordRect": {
+      "x": 117,
+      "w": 32,
+      "h": 38
+    },
+    "letterXs": [
+      "y:117-125",
+      "a:125-134",
+      "t:134-140",
+      "e:140-149"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 20,
+    "syl": "ma",
+    "word": "mami",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 407,
+      "w": 52,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 407,
+      "w": 103,
+      "h": 38
+    },
+    "letterXs": [
+      "m:407-441",
+      "a:441-464",
+      "m:464-497",
+      "i:497-511"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 48,
+    "syl": "ña",
+    "word": "maña",
+    "startIdx": 2,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 459,
+      "w": 52,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 407,
+      "w": 104,
+      "h": 38
+    },
+    "letterXs": [
+      "m:407-441",
+      "a:441-464",
+      "ñ:464-488",
+      "a:488-511"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "syl": "ja",
+    "word": "jabón",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 688,
+      "w": 43,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 688,
+      "w": 108,
+      "h": 38
+    },
+    "letterXs": [
+      "j:688-702",
+      "a:702-725",
+      "b:725-749",
+      "ó:749-772",
+      "n:772-796"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "syl": "ja",
+    "word": "jamás",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 969,
+      "w": 45,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 969,
+      "w": 113,
+      "h": 38
+    },
+    "letterXs": [
+      "j:969-982",
+      "a:982-1005",
+      "m:1005-1038",
+      "á:1038-1061",
+      "s:1061-1082"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "syl": "je",
+    "word": "ajeno",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 993,
+      "w": 43,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 972,
+      "w": 107,
+      "h": 38
+    },
+    "letterXs": [
+      "a:972-995",
+      "j:995-1008",
+      "e:1008-1031",
+      "n:1031-1055",
+      "o:1055-1079"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "syl": "ji",
+    "word": "ají",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 451,
+      "w": 33,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 434,
+      "w": 50,
+      "h": 38
+    },
+    "letterXs": [
+      "a:434-457",
+      "j:457-471",
+      "í:471-484"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 76,
+    "syl": "ji",
+    "word": "ajillo",
+    "startIdx": 1,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 709,
+      "w": 33,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 692,
+      "w": 100,
+      "h": 38
+    },
+    "letterXs": [
+      "a:692-715",
+      "j:715-729",
+      "i:729-742",
+      "l:742-755",
+      "l:755-769",
+      "o:769-792"
+    ]
+  },
+  {
+    "vp": "1366x768",
+    "page": 84,
+    "syl": "ya",
+    "word": "yate",
+    "startIdx": 0,
+    "ariaPressed": "true",
+    "hasMark": true,
+    "fontSize": "33.4",
+    "markRect": {
+      "x": 416,
+      "w": 43,
+      "h": 64
+    },
+    "wordRect": {
+      "x": 416,
+      "w": 86,
+      "h": 38
+    },
+    "letterXs": [
+      "y:416-439",
+      "a:439-462",
+      "t:462-479",
+      "e:479-502"
+    ]
+  }
+]
