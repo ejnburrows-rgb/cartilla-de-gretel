@@ -354,3 +354,18 @@
 .lc-lesson-shell--fit .native-lesson-viewer[data-page-view]:is([data-native-page="6"], [data-native-page="9"], [data-native-page="12"], [data-native-page="15"], [data-native-page="18"]) .native-lesson-viewer__content .faithful-page--archetype-5 .fp-writing-line--freehand .am-dibuja__paper-row .fp-writing-line__model {
   color: var(--book-teal);
 }
+
+/* The source page 63 model is printed within the first ruled writing area.
+ * Translate only the existing model: keep its flex slot and canvas dimensions
+ * unchanged so saved ink is not resized or moved. The canvas stays on top and
+ * receives pointer input even over the printed glyph. */
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-native-page="63"] .native-lesson-viewer__content .fp-writing-line--freehand[data-source-repeat="false"] .am-dibuja__paper-row > .fp-writing-line__model {
+  position: relative;
+  transform: translateX(calc(100% + 2cqw + .12em));
+  z-index: 1;
+  pointer-events: none;
+}
+.lc-lesson-shell--fit .native-lesson-viewer[data-page-view][data-native-page="63"] .native-lesson-viewer__content .fp-writing-line--freehand[data-source-repeat="false"] .am-dibuja__canvas {
+  position: relative;
+  z-index: 2;
+}
