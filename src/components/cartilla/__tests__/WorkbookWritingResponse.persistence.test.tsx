@@ -190,6 +190,26 @@ describe("remaining handwriting and completion", () => {
     fireEvent.click(screen.getByRole("button", { name: "Limpiar trazo" }));
     expect(screen.getByRole("button", { name: "Listo" })).toBeDisabled();
   });
+
+  it("Decision #5: blank and whitespace block Listo; 1 character or 1 stroke completes without spelling checks", async () => {
+    mount();
+    const listo = () => screen.getByRole("button", { name: "Listo" });
+    expect(listo()).toBeDisabled();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "   " } });
+    expect(listo()).toBeDisabled();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "x" } });
+    expect(listo()).toBeEnabled();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "" } });
+    expect(listo()).toBeDisabled();
+    await freehand();
+    expect(listo()).toBeDisabled();
+    fireEvent.pointerDown(canvas(), { clientX: 20, clientY: 20 });
+    fireEvent.pointerMove(canvas(), { clientX: 24, clientY: 22 });
+    fireEvent.pointerUp(canvas());
+    expect(listo()).toBeEnabled();
+    fireEvent.click(listo());
+    expect(screen.getByRole("button", { name: "Completado" })).toBeTruthy();
+  });
 });
 describe("interrupted handwriting and stale restores", () => {
   it.each(["unmount", "pagehide", "hidden"])(

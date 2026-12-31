@@ -149,18 +149,18 @@ describe("Workbook handwriting source gating reaches the existing renderer", () 
     expect(screen.queryByLabelText("Área para escribir")).toBeNull();
   });
 
-  it("supports the same audited O template in mouse tap and touch drag modes", () => {
-    for (const mode of ["tap", "drag"]) {
+  it("uses the same audited O template in freehand drag mode on both mouse and touch pointers", () => {
+    for (const pointer of ["fine", "coarse"]) {
       vi.stubGlobal(
         "matchMedia",
         vi.fn((query: string) => ({
-          matches: mode === "tap" ? query === "(pointer: fine)" : query === "(pointer: coarse)",
+          matches: query === `(pointer: ${pointer})`,
           addEventListener: vi.fn(),
           removeEventListener: vi.fn(),
         })),
       );
       const { container, unmount } = render(<WorkbookLetterTrace modelText="O" />);
-      expect(container.querySelector(".fp-trace")?.getAttribute("data-mode")).toBe(mode);
+      expect(container.querySelector(".fp-trace")?.getAttribute("data-mode")).toBe("drag");
       expect(container.querySelector('path[stroke-dasharray="1,11"]')?.getAttribute("d")).toBe(
         "M 72 27 L 50 20 L 25 25 L 20 60 L 25 95 L 50 100 L 75 95 L 80 60 L 72 27",
       );

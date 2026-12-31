@@ -66,8 +66,26 @@ describe("page requirements come from the verified page layout", () => {
       for (const a of requiredActivitiesForPage(p)) {
         expect(a.id.startsWith(`page-${p}-`)).toBe(true);
         expect(a.label.length).toBeGreaterThan(0);
+        expect(a.inlinePrompt.length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it("uses distinct wording for tracing, writing, drawing, and syllable rows (pp. 51, 55, 59, 76)", () => {
+    for (const [page, upper, lower] of [[51, "B", "b"], [55, "V", "v"], [59, "R", "r"]] as const) {
+      const reqs = requiredActivitiesForPage(page);
+      expect(reqs.some((r) => r.label === `el trazo de la letra ${upper}` && r.inlinePrompt === `Falta: traza la letra ${upper}`)).toBe(true);
+      expect(reqs.some((r) => r.label === `la escritura de la letra ${lower}` && r.inlinePrompt === `Falta: escribe la letra ${lower}`)).toBe(true);
+      expect(reqs.some((r) => r.label === "tu dibujo" && r.inlinePrompt === "Falta: haz tu dibujo")).toBe(true);
+    }
+    const jReqs = requiredActivitiesForPage(76);
+    expect(jReqs.map((r) => r.inlinePrompt)).toEqual([
+      'Falta: encierra "ja"',
+      'Falta: encierra "je"',
+      'Falta: encierra "ji"',
+      'Falta: encierra "jo"',
+      'Falta: encierra "ju"',
+    ]);
   });
 });
 

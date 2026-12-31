@@ -47,9 +47,30 @@ type LessonFilter = "all" | "vowels" | "consonants";
 function Lecciones() {
   const { isCompleted, completed } = useLessonProgress();
   const [filter, setFilter] = useState<LessonFilter>("all");
+  const [lessonAck] = useState<{ lesson: number; doneCount: number } | null>(() => {
+    try {
+      const raw = window.sessionStorage.getItem("cartilla.lesson-ack.v1");
+      if (!raw) return null;
+      window.sessionStorage.removeItem("cartilla.lesson-ack.v1");
+      const parsed = JSON.parse(raw) as { lesson?: unknown; doneCount?: unknown };
+      if (typeof parsed.lesson === "number" && typeof parsed.doneCount === "number") {
+        return { lesson: parsed.lesson, doneCount: parsed.doneCount };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  });
   const resume = readLearnerResume();
   const doneCount = [...completed].filter((n) => n >= 1 && n <= TOTAL_LESSONS).length;
-  const currentLesson = CATALOG.find((entry) => !isCompleted(entry.n))?.n ?? TOTAL_LESSONS;
+  const firstUnfinished = CATALOG.find((entry) => !isCompleted(entry.n))?.n ?? null;
+  const currentLesson = firstUnfinished ?? TOTAL_LESSONS;
+  const continueLesson =
+    resume && !isCompleted(resume.lesson)
+      ? resume.lesson
+      : firstUnfinished !== null && (resume || doneCount > 0)
+        ? firstUnfinished
+        : null;
   const progressPercent = Math.round((doneCount / TOTAL_LESSONS) * 100);
 
   const handleTileClick = () => {
@@ -70,6 +91,31 @@ function Lecciones() {
         <Link to="/cartilla" className="lc-lessons__back">
           <ArrowLeft size={20} /> Cartilla
         </Link>
+        {lessonAck && lessonAck.doneCount < TOTAL_LESSONS && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mx-auto mb-3 flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald-400 bg-emerald-50 px-4 py-3 text-emerald-950 shadow-xs"
+            data-testid="lesson-ack-banner"
+          >
+            <p className="m-0 text-sm font-bold sm:text-base">
+              ¡Terminaste la lección {lessonAck.lesson}! Llevas {doneCount} de {TOTAL_LESSONS} lecciones.{" "}
+              {firstUnfinished !== null
+                ? `Te faltan ${TOTAL_LESSONS - doneCount}; sigue con las lecciones pendientes.`
+                : ""}
+            </p>
+            {firstUnfinished !== null && (
+              <Link
+                to="/cartilla/leccion/$n"
+                params={{ n: String(firstUnfinished) }}
+                onClick={handleTileClick}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-extrabold text-white shadow-2xs transition hover:bg-emerald-800"
+              >
+                <Play size={16} fill="currentColor" /> Ir a la lección {firstUnfinished}
+              </Link>
+            )}
+          </div>
+        )}
         <section className="lc-lessons__companion-card" aria-label="Progreso y lecciones">
           <div className="lc-lessons__companion-content">
             <div className="lc-lessons__bubble">
@@ -90,14 +136,14 @@ function Lecciones() {
                 Llevas {doneCount} de {TOTAL_LESSONS}
               </span>
             </div>
-            {resume && (
+            {continueLesson !== null && (
               <Link
                 to="/cartilla/leccion/$n"
-                params={{ n: String(resume.lesson) }}
+                params={{ n: String(continueLesson) }}
                 onClick={handleTileClick}
                 className="lc-lessons__continue-btn"
               >
-                <Play size={18} fill="currentColor" /> Continuar lección {resume.lesson}
+                <Play size={18} fill="currentColor" /> Continuar lección {continueLesson}
               </Link>
             )}
           </div>

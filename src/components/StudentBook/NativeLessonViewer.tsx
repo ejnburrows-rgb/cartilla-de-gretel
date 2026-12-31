@@ -121,23 +121,47 @@ export function NativeLessonViewer({
   useEffect(() => {
     if (!completion.complete) return;
     setHint("");
-    document.querySelectorAll("[data-page-remaining]").forEach((el) => el.removeAttribute("data-page-remaining"));
+    document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+      el.removeAttribute("data-page-remaining");
+      el.removeAttribute("data-page-remaining-label");
+    });
   }, [completion.complete]);
 
-  // Update hint if activity changes
+  // Update hint and per-activity inline labels if remaining items change
   const remainingKey = completion.remaining.map((activity) => activity.id).join("|");
   useEffect(() => {
     if (completion.complete) return;
-    setHint((current) => (current ? remainingHint(completion.remaining) : current));
+    setHint((current) => {
+      if (!current) return current;
+      document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+        el.removeAttribute("data-page-remaining");
+        el.removeAttribute("data-page-remaining-label");
+      });
+      completion.remaining.forEach((activity) => {
+        const node = document.querySelector(`[data-gretel-activity="${activity.id}"]`);
+        if (node) {
+          node.setAttribute("data-page-remaining", "true");
+          node.setAttribute("data-page-remaining-label", activity.inlinePrompt);
+        }
+      });
+      return remainingHint(completion.remaining);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingKey]);
 
   const showRemaining = useCallback(() => {
     const text = remainingHint(completion.remaining);
     setHint(text);
-    document.querySelectorAll("[data-page-remaining]").forEach((el) => el.removeAttribute("data-page-remaining"));
+    document.querySelectorAll("[data-page-remaining]").forEach((el) => {
+      el.removeAttribute("data-page-remaining");
+      el.removeAttribute("data-page-remaining-label");
+    });
     completion.remaining.forEach((activity) => {
-      document.querySelector(`[data-gretel-activity="${activity.id}"]`)?.setAttribute("data-page-remaining", "true");
+      const node = document.querySelector(`[data-gretel-activity="${activity.id}"]`);
+      if (node) {
+        node.setAttribute("data-page-remaining", "true");
+        node.setAttribute("data-page-remaining-label", activity.inlinePrompt);
+      }
     });
     const first = completion.remaining[0];
     const target = first ? document.querySelector<HTMLElement>(`[data-gretel-activity="${first.id}"]`) : null;

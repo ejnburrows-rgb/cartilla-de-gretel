@@ -13,9 +13,9 @@ import { useCanvasContinuity } from "@/lib/use-canvas-continuity";
 import { playCorrectChord } from "@/lib/piano-audio";
 import { holdManualEraser } from "@/lib/pencil-contract";
 
-/** Enough writing to count the page's open-ended task as done (no grading). */
+/** Decision #5 (Dec 23, 2026): require at least one non-whitespace character or stroke; no spelling check. */
 export function isWritingResponseDone(value: string): boolean {
-  return value.trim().split(/\s+/).filter((w) => /\p{L}/u.test(w)).length >= 2;
+  return value.trim().length >= 1;
 }
 
 function canvasHasInk(canvas: HTMLCanvasElement): boolean {

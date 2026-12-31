@@ -47,11 +47,11 @@ describe("Gretel cinematic catalog", () => {
       expect(finish(6, all.filter((n) => n !== 6))).toBe("cartilla-final");
     });
 
-    it("does not reopen when an earlier lesson is repeated, and leaves the milestones alone", () => {
+    it("does not reopen when an earlier lesson is repeated, and removes milestone transitions", () => {
       expect(finish(5, all)).toBeNull();
       expect(finish(24, all)).toBe("cartilla-final");
-      expect(finish(6, [1, 2, 3, 4, 5])).toBe("milestone-6");
-      expect(finish(12, all.slice(0, 11))).toBe("milestone-12");
+      expect(finish(6, [1, 2, 3, 4, 5])).toBeNull();
+      expect(finish(12, all.slice(0, 11))).toBeNull();
       expect(finish(7, all.slice(0, 6))).toBeNull();
     });
   });
