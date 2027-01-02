@@ -12,7 +12,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-a/abanico.webp",
       "/cartilla/art/optimized/flipchart-native/p005-abanico.png",
-      "/cartilla/art/optimized/workbook/leccion-1/abanico.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/abanico.webp"
     ]
   },
   {
@@ -21,7 +21,7 @@
     "images": [
       "/cartilla/art/approved/lesson-3/abeja.jpg",
       "/cartilla/art/faithful/vocal-a/abeja.webp",
-      "/cartilla/art/optimized/workbook/leccion-1/abeja.png"
+      "/cartilla/art/optimized/workbook/leccion-1/abeja.webp"
     ]
   },
   {
@@ -36,7 +36,7 @@
     "name": "abrigo",
     "images": [
       "/cartilla/art/faithful/leccion-1/abrigo.webp",
-      "/cartilla/art/optimized/workbook/leccion-1/abrigo.png"
+      "/cartilla/art/optimized/workbook/leccion-1/abrigo.webp"
     ]
   },
   {
@@ -124,7 +124,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-a/aro.webp",
       "/cartilla/art/optimized/flipchart-native/p005-aro.png",
-      "/cartilla/art/optimized/workbook/leccion-1/aro.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/aro.webp"
     ]
   },
   {
@@ -141,7 +141,7 @@
       "/cartilla/art/faithful/leccion-1/pez.webp",
       "/cartilla/art/faithful/vocal-a/avion.webp",
       "/cartilla/art/optimized/flipchart-native/p003-avion.png",
-      "/cartilla/art/optimized/workbook/leccion-1/avion.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/avion.webp"
     ]
   },
   {
@@ -348,7 +348,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-e/elefante.webp",
       "/cartilla/art/optimized/flipchart-native/p006-elefante.png",
-      "/cartilla/art/optimized/workbook/leccion-1/elefante.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/elefante.webp"
     ]
   },
   {
@@ -362,7 +362,7 @@
     "key": "elote",
     "name": "elote",
     "images": [
-      "/cartilla/art/optimized/workbook/leccion-1/maiz.png",
+      "/cartilla/art/optimized/workbook/leccion-1/maiz.webp",
       "/cartilla/art/faithful/leccion-1/maiz.webp"
     ]
   },
@@ -380,7 +380,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-e/escalera.webp",
       "/cartilla/art/optimized/flipchart-native/p006-escalera.png",
-      "/cartilla/art/optimized/workbook/leccion-1/escalera.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/escalera.webp"
     ]
   },
   {
@@ -395,7 +395,7 @@
     "key": "escuela",
     "name": "escuela",
     "images": [
-      "/cartilla/art/optimized/workbook/leccion-1/escuela.png",
+      "/cartilla/art/optimized/workbook/leccion-1/escuela.webp",
       "/cartilla/art/faithful/vocal-e/escuela.webp"
     ]
   },
@@ -572,7 +572,7 @@
       "/cartilla/art/faithful/vocal-i/iman.webp",
       "/cartilla/art/optimized/flipchart-native/p003-iman.png",
       "/cartilla/art/optimized/flipchart-native/p007-iman.png",
-      "/cartilla/art/optimized/workbook/leccion-1/iman.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/iman.webp"
     ]
   },
   {
@@ -611,7 +611,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-i/isla.webp",
       "/cartilla/art/optimized/flipchart-native/p007-isla.png",
-      "/cartilla/art/optimized/workbook/leccion-1/isla.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/isla.webp"
     ]
   },
   {
@@ -948,7 +948,7 @@
     "key": "ojo",
     "name": "ojo",
     "images": [
-      "/cartilla/art/approved/lesson-3/ojo.png"
+      "/cartilla/art/approved/lesson-3/ojo.webp"
     ]
   },
   {
@@ -1326,7 +1326,7 @@
     "name": "unicornio",
     "images": [
       "/cartilla/art/faithful/vocal-u/unicornio.webp",
-      "/cartilla/art/optimized/flipchart-native/p008-unicornio.png"
+      "/cartilla/art/optimized/flipchart-native/p008-unicornio.webp"
     ]
   },
   {
@@ -1336,7 +1336,7 @@
       "/cartilla/art/faithful/leccion-1/traje.webp",
       "/cartilla/art/faithful/vocal-u/uniforme.webp",
       "/cartilla/art/optimized/flipchart-native/p008-uniforme.png",
-      "/cartilla/art/optimized/workbook/leccion-1/uniforme.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/uniforme.webp"
     ]
   },
   {
@@ -1345,7 +1345,7 @@
     "images": [
       "/cartilla/art/faithful/vocal-u/uno.webp",
       "/cartilla/art/optimized/flipchart-native/p008-uno.png",
-      "/cartilla/art/optimized/workbook/leccion-1/uno.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/uno.webp"
     ]
   },
   {
@@ -1355,7 +1355,7 @@
       "/cartilla/art/faithful/leccion-1/arco.webp",
       "/cartilla/art/faithful/vocal-u/uña.webp",
       "/cartilla/art/optimized/flipchart-native/p003-una.png",
-      "/cartilla/art/optimized/workbook/leccion-1/una.svg"
+      "/cartilla/art/optimized/workbook/leccion-1/una.webp"
     ]
   },
   {
